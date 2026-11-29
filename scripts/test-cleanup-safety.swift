@@ -42,6 +42,21 @@ enum CleanupSafetyTests {
         let inventory = try CleanupInventory.load(folders: [applications.path], entitlements: { _ in ["group.fixture"] })
         precondition(Set(inventory.map(\.appName)) == ["Short", "Pixelmator"])
         precondition(inventory.allSatisfy { $0.entitlements == ["group.fixture"] })
+        // Overlapping configured folders must not duplicate an installed app.
+        let aliasFolder = url("Application Alias")
+        try fileManager.createSymbolicLink(at: aliasFolder, withDestinationURL: applications)
+        let deduplicated = try CleanupInventory.load(folders: [applications.path, aliasFolder.path], entitlements: { _ in nil })
+        precondition(deduplicated.count == 2)
+        // A malformed sibling must invalidate the entire inventory.
+        let broken = applications.appendingPathComponent("Broken.app")
+        try fileManager.createDirectory(at: broken, withIntermediateDirectories: false)
+        do {
+            _ = try CleanupInventory.load(folders: [applications.path], entitlements: { _ in nil })
+            fatalError("Malformed apps must stop the scan")
+        } catch {
+            precondition(error.localizedDescription.contains("Broken.app"))
+        }
+        try fileManager.removeItem(at: broken)
         let empty = url("Empty")
         try fileManager.createDirectory(at: empty, withIntermediateDirectories: true)
         for paths in [[empty.path], [applications.path, url("Missing").path]] {

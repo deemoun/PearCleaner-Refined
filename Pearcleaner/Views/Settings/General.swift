@@ -142,7 +142,7 @@ struct GeneralSettingsTab: View {
                             set: { sensitivityLevel = SearchSensitivityLevel(rawValue: Int($0)) ?? .strict }
                         ), in: 0...Double(SearchSensitivityLevel.allCases.count - 1), step: 1)
                         .tint(sensitivityLevel.color)
-                        .onChange(of: sensitivityLevel) { newLevel in
+                        .onChange(of: sensitivityLevel) { _, newLevel in
                             if newLevel == .deep && !deepLevelAlertShown {
                                 showDeepAlert = true
                             }
@@ -180,7 +180,7 @@ struct GeneralSettingsTab: View {
                         Toggle(isOn: $sentinel, label: {
                         })
                         .toggleStyle(SettingsToggle())
-                        .onChange(of: sentinel) { newValue in
+                        .onChange(of: sentinel) { _, newValue in
                             if newValue {
                                 launchctl(load: true)
                             } else {
@@ -235,7 +235,7 @@ struct GeneralSettingsTab: View {
                             Toggle(isOn: $isCLISymlinked, label: {
                             })
                             .toggleStyle(SettingsToggle())
-                            .onChange(of: isCLISymlinked) { newValue in
+                            .onChange(of: isCLISymlinked) { _, newValue in
                                 if newValue {
                                     manageSymlink(install: true)
                                 } else {

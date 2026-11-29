@@ -51,10 +51,11 @@ struct CleanupInventory {
     // Cleanup needs identities, not application icons or Spotlight metadata.
     static func load(folders: [String], entitlements: (String) -> [String]?) throws -> [Self] {
         var pending = folders.map { URL(fileURLWithPath: $0) }
-        var visited = Set<URL>()
+        var visited = Set<String>()
         var apps: [Self] = []
-        while let directory = pending.popLast() {
-            guard visited.insert(directory.resolvingSymlinksInPath().standardizedFileURL).inserted else { continue }
+        while let candidate = pending.popLast() {
+            let directory = candidate.resolvingSymlinksInPath().standardizedFileURL
+            guard visited.insert(directory.path).inserted else { continue }
             let keys: [URLResourceKey] = [.isDirectoryKey, .isSymbolicLinkKey]
             let children = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: keys)
             for child in children {

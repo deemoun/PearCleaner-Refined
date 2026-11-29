@@ -317,7 +317,6 @@ struct FolderSettingsTab: View {
     private func selectFolder() {
         let dialog = NSOpenPanel()
         dialog.title                   = "Choose a folder"
-        dialog.showsResizeIndicator    = false
         dialog.showsHiddenFiles        = false
         dialog.canChooseDirectories    = true
         dialog.canCreateDirectories    = true
@@ -336,7 +335,6 @@ struct FolderSettingsTab: View {
     private func selectFilesFoldersZ() {
         let dialog = NSOpenPanel()
         dialog.title                   = "Choose files or folders"
-        dialog.showsResizeIndicator    = false
         dialog.showsHiddenFiles        = true
         dialog.canChooseDirectories    = true
         dialog.canCreateDirectories    = false

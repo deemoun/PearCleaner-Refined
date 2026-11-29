@@ -1,0 +1,77 @@
+name: Refined CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: New release tag (for example v1.2.3)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./scripts/test.sh
+
+  draft:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: [self-hosted, macOS, ARM64, macos-27]
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    concurrency:
+      group: refined-release-draft
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify release inputs and toolchain
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]
+          [[ "$(uname -m)" == arm64 && "$(sw_vers -productVersion)" == 27.* ]]
+          [[ "$(xcrun --sdk macosx --show-sdk-version)" == 27.* ]]
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "A release already exists for $TAG" >&2
+            exit 1
+          fi
+          refs=$(git ls-remote --tags origin "refs/tags/$TAG")
+          [[ -z "$refs" ]]
+      - name: Test and build unsigned release
+        run: |
+          ./scripts/test.sh
+          ./scripts/build-release.sh
+      - name: Package one release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=build/Build/Products/Release/Refined.app
+          for binary in Refined RefinedHelper RefinedSentinel; do
+            [[ "$(lipo -archs "$app/Contents/MacOS/$binary")" == arm64 ]]
+          done
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist")" == 27.0 ]]
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/Refined-macOS27-arm64-unsigned.zip"
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release create "$TAG" "$RUNNER_TEMP/Refined-macOS27-arm64-unsigned.zip" \
+            --draft --target "$GITHUB_SHA" --title "Refined $TAG" \
+            --notes 'Unsigned build for macOS 27 on Apple Silicon.'

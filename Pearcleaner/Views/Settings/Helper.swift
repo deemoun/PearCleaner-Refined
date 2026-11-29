@@ -112,7 +112,7 @@ struct HelperSettingsTab: View {
                     }
                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                     .pickerStyle(MenuPickerStyle())
-                    .onChange(of: commandToRun) { newValue in
+                    .onChange(of: commandToRun) { _, newValue in
                         if helperToolManager.isHelperToolInstalled {
                             Task {
                                 let (success, output) = await helperToolManager.runCommand(commandToRun)

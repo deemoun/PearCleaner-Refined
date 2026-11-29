@@ -20,6 +20,14 @@ The unsigned app is at `build/Build/Products/Release/Refined.app`. To check that
 ./build/Build/Products/Release/Refined.app/Contents/MacOS/Refined --help
 ```
 
+Run `./scripts/test.sh` for the non-destructive cleanup tests. Fixtures live in a temporary directory.
+
+### Draft releases
+
+Pull requests and pushes to main run the tests on a GitHub-hosted Mac. To build a release, open **Actions → Refined CI → Run workflow**, select **main**, and enter a new tag such as `v1.2.3`. The workflow tests again on the release Mac, builds with signing disabled, and attaches one ZIP containing `Refined.app` to a draft. Publishing is manual.
+
+The release job requires a self-hosted Apple Silicon runner labeled `macos-27` with macOS 27, Xcode 27 at `/Applications/Xcode.app` selected as the developer directory, and the GitHub CLI on PATH. Only manual runs from main use this runner.
+
 The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. The privileged helper and end-to-end package removal still need runtime testing.
 
 ## Privileged helper and startup connections
