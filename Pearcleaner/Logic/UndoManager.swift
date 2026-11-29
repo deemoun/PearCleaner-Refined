@@ -65,18 +65,14 @@ class FileManagerUndo {
 
     func deleteFiles(at urls: [URL], isCLI: Bool = false, bundleName: String? = nil) -> Bool {
         // Filter out invalid/dangerous paths before deletion
-        let validURLs = urls.filter { validatePath($0.path) }
+        let validURLs = urls.filter { validatePath($0.path) && !CleanupSafety.protected($0) && FileManager.default.fileExists(atPath: $0.path) }
 
         // If no valid paths remain, return early
-        guard !validURLs.isEmpty else {
-            printOS("⚠️ All paths were blocked - no files deleted")
+        guard !validURLs.isEmpty, validURLs.count == urls.count else {
+            printOS("Trash cancelled: a selected path is missing or protected.")
             return false
         }
 
-        // Log if any paths were filtered out
-        if validURLs.count < urls.count {
-            printOS("⚠️ Filtered out \(urls.count - validURLs.count) dangerous path(s)")
-        }
         let trashPath = (NSHomeDirectory() as NSString).appendingPathComponent(".Trash")
         let dispatchSemaphore = DispatchSemaphore(value: 0)  // Semaphore to make it synchronous
         var finalStatus = false  // Store the final success/failure status
@@ -84,7 +80,7 @@ class FileManagerUndo {
         var tempFilePairs: [(trashURL: URL, originalURL: URL)] = []
         var seenFileNames: [String: Int] = [:]
 
-        let hasProtectedFiles = validURLs.contains { $0.isProtected }
+        let hasProtectedFiles = validURLs.contains { $0.isFileLocked || $0.isProtected || $0.deletingLastPathComponent().isProtected }
 
         // Create bundle folder name with app name and timestamp
         let dateFormatter = DateFormatter()
@@ -133,11 +129,20 @@ class FileManagerUndo {
 
             let source = quotedPath(file.path)
             let destination = quotedPath(destinationURL.path)
-            return "/bin/mv \(source) \(destination)"
+            let unlock = file.isFileLocked ? "/usr/bin/chflags nouchg " + source + " && " : ""
+            return unlock + "/bin/mv \(source) \(destination)"
         }.joined(separator: " && ")
 
-        // Combine folder creation and file moves
-        let finalCommands = "\(createFolderCommand) && \(mvCommands)"
+        // The authorization dialog can stay open while files are renamed or replaced.
+        // Check every identity again inside the authorized batch before its first write.
+        var checks: [String] = []
+        for file in validURLs {
+            guard let attributes = try? FileManager.default.attributesOfItem(atPath: file.path),
+                  let device = attributes[.systemNumber] as? NSNumber,
+                  let inode = attributes[.systemFileNumber] as? NSNumber else { return false }
+            checks.append("[ \"$(/usr/bin/stat -f '%d:%i' " + quotedPath(file.path) + ")\" = " + quotedPath(device.stringValue + ":" + inode.stringValue) + " ]")
+        }
+        let finalCommands = (checks + [createFolderCommand, mvCommands]).joined(separator: " && ")
         let filePairs = tempFilePairs
 
         if executeFileCommands(finalCommands, isCLI: isCLI, hasProtectedFiles: hasProtectedFiles) {
@@ -236,34 +241,18 @@ class FileManagerUndo {
         let semaphore = DispatchSemaphore(value: 0)
         var status = false
 
-        // Try privileged wrapper (helper tool or Authorization Services)
+        if !hasProtectedFiles {
+            return runDirectShellCommand(command: commands).0
+        }
         Task {
-            let result = try! await runSUCommand(
-                commands,
-                errorContext: isRestore ? "Undo restore operation failed" : "Undo delete operation failed",
-                throwOnFailure: false
-            )
-            status = result.0
-
-            if !status {
-                printOS(isRestore ? "Restore Error: \(result.1)" : "Trash Error: \(result.1)")
-                updateOnMain {
-                    AppState.shared.trashError = true
-                }
-
-                // Fallback to direct shell if appropriate
-                if isCLI || !hasProtectedFiles {
-                    let shellResult = runDirectShellCommand(command: commands)
-                    status = shellResult.0
-                    if !status {
-                        printOS(isRestore ? "Restore Error: \(shellResult.1)" : "Trash Error: \(shellResult.1)")
-                        updateOnMain {
-                            AppState.shared.trashError = true
-                        }
-                    }
-                }
+            if HelperToolManager.shared.isHelperToolInstalled {
+                status = await HelperToolManager.shared.runCommand(commands).0
+            } else {
+                // Authorization Services reports whether the shell launched. Verify that its batch finished too.
+                let marker = UUID().uuidString
+                let result = performPrivilegedCommands(commands: commands + " && /bin/echo " + marker)
+                status = result.0 && result.1.split(separator: "\n").last.map(String.init) == marker
             }
-
             semaphore.signal()
         }
         semaphore.wait()

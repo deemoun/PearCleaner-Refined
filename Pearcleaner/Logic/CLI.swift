@@ -87,15 +87,11 @@ struct PearCLI: ParsableCommand {
         )
 
         func run() throws {
-            // Get installed apps for filtering
-            let installedApps = getSortedApps(paths: PearCLI.fsm.folderPaths, useStreaming: false)
-
 
             // Find orphaned files
-            let foundPaths = ReversePathsSearcher(
+            let foundPaths = try ReversePathsSearcher(
                 locations: PearCLI.locations,
-                fsm: PearCLI.fsm,
-                sortedApps: installedApps
+                fsm: PearCLI.fsm
             )
                 .reversePathsSearchCLI()
 
@@ -216,31 +212,16 @@ struct PearCLI: ParsableCommand {
 
         func run() throws {
 
-            // Get installed apps for filtering
-            let installedApps = getSortedApps(paths: PearCLI.fsm.folderPaths, useStreaming: false)
-
             // Find orphaned files
-            let foundPaths = ReversePathsSearcher(
+            let foundPaths = try ReversePathsSearcher(
                 locations: PearCLI.locations,
-                fsm: PearCLI.fsm,
-                sortedApps: installedApps
+                fsm: PearCLI.fsm
             )
                 .reversePathsSearchCLI()
 
-            // Check if any file is protected (non-writable)
-            let protectedFiles = foundPaths.filter {
-                !FileManager.default.isWritableFile(atPath: $0.path)
-            }
-
-            // If protected files are found, echo message and exit
-            if !protectedFiles.isEmpty && !HelperToolManager.shared.isHelperToolInstalled {
-                printOS("Protected files detected. Please run this command with sudo:\n")
-                printOS("sudo refined remove-orphaned")
-                printOS("\nProtected files:\n")
-                for file in protectedFiles {
-                    printOS(file.path)
-                }
-                Foundation.exit(1)
+            guard !foundPaths.isEmpty else {
+                print("No orphaned files found.")
+                Foundation.exit(0)
             }
 
             try PearCLI.confirm("Move the listed orphaned files to the Trash?", paths: foundPaths)

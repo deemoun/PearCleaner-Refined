@@ -18,13 +18,13 @@ class ReversePathsSearcher {
     private var fileSize: [URL: Int64] = [:]
     private var fileIcon: [URL: NSImage?] = [:]
     private let dispatchGroup = DispatchGroup()
-    private let sortedApps: [AppInfo]
+    private var sortedApps: [CleanupInventory] = []
     private let streamingMode: Bool
     private var shouldStop = false
 
     // Cached formatted data to avoid repeated .pearFormat() calls
     private lazy var formattedExclusionList: [String] = {
-        fsm.fileFolderPathsZ.map { $0.pearFormat() }
+        fsm.fileFolderPathsZ.filter { !$0.hasPrefix("/") }.map { $0.pearFormat() }
     }()
 
     private struct CachedAppIdentifiers {
@@ -38,20 +38,29 @@ class ReversePathsSearcher {
             CachedAppIdentifiers(
                 formattedBundleId: app.bundleIdentifier.pearFormat(),
                 formattedAppName: app.appName.pearFormat(),
-                formattedEntitlements: app.entitlements?.compactMap { entitlement in
+                formattedEntitlements: app.entitlements.compactMap { entitlement in
                     let formatted = entitlement.pearFormat()
                     return formatted.isEmpty ? nil : formatted
-                } ?? []
+                }
             )
         }
     }()
 
-    init(appState: AppState? = nil, locations: Locations, fsm: FolderSettingsManager, sortedApps: [AppInfo], streamingMode: Bool = true) {
+    init(appState: AppState? = nil, locations: Locations, fsm: FolderSettingsManager, streamingMode: Bool = true) {
         self.appState = appState
         self.locations = locations
         self.fsm = fsm
-        self.sortedApps = sortedApps
         self.streamingMode = streamingMode
+    }
+
+    private func prepareInventory() throws {
+        do {
+            sortedApps = try CleanupInventory.load(folders: fsm.folderPaths, entitlements: getEntitlements)
+        } catch {
+            let detail = (error as NSError).userInfo[NSFilePathErrorKey] as? String
+            let location = detail ?? fsm.folderPaths.joined(separator: ", ")
+            throw NSError(domain: "Refined", code: 1, userInfo: [NSLocalizedDescriptionKey: "Check application folders (" + location + "): " + error.localizedDescription])
+        }
     }
 
     func stop() {
@@ -62,6 +71,20 @@ class ReversePathsSearcher {
         Task(priority: .high) {
             await GlobalConsoleManager.shared.appendOutput("Scanning \(locations.reverse.paths.count) system locations for orphaned files...\n", source: CurrentPage.orphans.title)
 
+            do { try prepareInventory() }
+            catch {
+                await MainActor.run {
+                    self.appState?.zombieFile = .empty
+                    self.appState?.showProgress = false
+                    GlobalConsoleManager.shared.appendOutput(error.localizedDescription + "\n", source: CurrentPage.orphans.title)
+                    let alert = NSAlert()
+                    alert.messageText = "Orphan scan stopped"
+                    alert.informativeText = error.localizedDescription
+                    alert.runModal()
+                }
+                completion()
+                return
+            }
             if streamingMode {
                 await self.processLocationsStreaming()
             } else {
@@ -123,21 +146,7 @@ class ReversePathsSearcher {
     }
 
     private func processItemStreaming(_ scannedItemName: String, scannedItemURL: URL, batch: inout [(url: URL, size: Int64, icon: NSImage?)], batchSize: Int) async {
-        let normalizedItemPath = scannedItemURL.standardizedFileURL.path.pearFormat()
-
-        if formattedExclusionList.contains(normalizedItemPath) || normalizedItemPath.contains("dsstore") || normalizedItemPath.contains("daemonnameoridentifierhere") || formattedExclusionList.first(where: { normalizedItemPath.contains($0) }) != nil {
-            return
-        }
-
-        let normalizedItemName = scannedItemName.pearFormat()
-        guard !isUUIDFormatted(normalizedItemName),
-              !skipReverse.contains(where: { normalizedItemName.contains($0) }),
-              isSupportedFileType(at: scannedItemURL.path),
-              !isRelatedToInstalledApp(scannedItemURL: scannedItemURL),
-        !isExcludedByConditions(normalizedItemPath: normalizedItemPath) else {
-            return
-        }
-
+        guard isCandidate(scannedItemName, scannedItemURL) else { return }
         // Calculate file details immediately
         let size = totalSizeOnDisk(for: scannedItemURL)
         let icon = getIconForFileOrFolderNS(atPath: scannedItemURL)
@@ -172,8 +181,9 @@ class ReversePathsSearcher {
         }
     }
 
-    func reversePathsSearchCLI() -> [URL] {
-            self.processLocationsCLI()
+    func reversePathsSearchCLI() throws -> [URL] {
+        try prepareInventory()
+        processLocations()
         return collection
     }
 
@@ -182,12 +192,6 @@ class ReversePathsSearcher {
             dispatchGroup.enter()
             processLocation(location)
             dispatchGroup.leave()
-        }
-    }
-
-    private func processLocationsCLI() {
-        for location in locations.reverse.paths where fileManager.fileExists(atPath: location) {
-            processLocation(location)
         }
     }
 
@@ -205,10 +209,17 @@ class ReversePathsSearcher {
     }
 
     private func processItem(_ scannedItemName: String, scannedItemURL: URL) {
+        guard isCandidate(scannedItemName, scannedItemURL) else { return }
+        collection.append(scannedItemURL)
+    }
+
+    private func isCandidate(_ scannedItemName: String, _ scannedItemURL: URL) -> Bool {
+        guard !CleanupSafety.protected(scannedItemURL, exclusions: fsm.fileFolderPathsZ),
+              !CleanupSafety.overlaps(scannedItemURL.path, NSHomeDirectory() + "/Library/Containers") else { return false }
         let normalizedItemPath = scannedItemURL.standardizedFileURL.path.pearFormat()
 
         if formattedExclusionList.contains(normalizedItemPath) || normalizedItemPath.contains("dsstore") || normalizedItemPath.contains("daemonnameoridentifierhere") || formattedExclusionList.first(where: { normalizedItemPath.contains($0) }) != nil {
-            return
+            return false
         }
 
         let normalizedItemName = scannedItemName.pearFormat()
@@ -217,11 +228,10 @@ class ReversePathsSearcher {
               isSupportedFileType(at: scannedItemURL.path),
               !isRelatedToInstalledApp(scannedItemURL: scannedItemURL),
         !isExcludedByConditions(normalizedItemPath: normalizedItemPath) else {
-
-            return
+            return false
         }
 
-        collection.append(scannedItemURL)
+        return true
     }
 
     private func isRelatedToInstalledApp(scannedItemURL: URL) -> Bool {

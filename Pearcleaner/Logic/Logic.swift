@@ -431,7 +431,7 @@ func reversePreloader(
     updateOnMain {
         appState.leftoverProgress.0 = String(localized: "Finding orphaned files, please wait...")
     }
-    ReversePathsSearcher(appState: appState, locations: locations, fsm: fsm, sortedApps: allApps)
+    ReversePathsSearcher(appState: appState, locations: locations, fsm: fsm)
         .reversePathsSearch {
             updateOnMain {
                 //            printOS("Reverse search processed successfully")
@@ -477,7 +477,7 @@ func moveFilesToTrash(appState: AppState, at fileURLs: [URL]) -> Bool {
     let validFileURLs = filterValidFiles(fileURLs: fileURLs)  // Filter invalid files
 
     // Check if there are any valid files to delete
-    guard !validFileURLs.isEmpty else {
+    guard !validFileURLs.isEmpty, validFileURLs.count == fileURLs.count else {
         printOS("No valid files to move to Trash.")
         return false
     }
@@ -492,7 +492,7 @@ func moveFilesToTrashCLI(at fileURLs: [URL]) -> Bool {
     let validFileURLs = filterValidFiles(fileURLs: fileURLs)  // Filter invalid files
 
     // Check if there are any valid files to delete
-    guard !validFileURLs.isEmpty else {
+    guard !validFileURLs.isEmpty, validFileURLs.count == fileURLs.count else {
         printOS("No valid files to move to Trash.")
         return false
     }
@@ -512,17 +512,6 @@ func filterValidFiles(fileURLs: [URL]) -> [URL] {
             return false
         }
 
-        // Unlock the file or folder if it is locked
-        if url.isFileLocked {
-            do {
-                try removeImmutableAttribute(from: url)
-                printOS("Unlocked \(url.path).")
-            } catch {
-                printOS("Skipping \(url.path): Failed to unlock file or folder (\(error)).")
-                return false
-            }
-        }
-
         return true
     }
 }
@@ -539,11 +528,6 @@ extension URL {
         }
         return false
     }
-}
-
-func removeImmutableAttribute(from url: URL) throws {
-    let attributes = [FileAttributeKey.immutable: false]
-    try FileManager.default.setAttributes(attributes, ofItemAtPath: url.path)
 }
 
 // Undo trash action

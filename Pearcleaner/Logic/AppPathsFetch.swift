@@ -57,7 +57,7 @@ class AppPathFinder {
 
     // Exclusion list for app file search (computed property to always get current list)
     private var formattedAppExclusionList: [String] {
-        return FolderSettingsManager.shared.fileFolderPathsApps.map { $0.pearFormat() }
+        return FolderSettingsManager.shared.fileFolderPathsApps.filter { !$0.hasPrefix("/") }.map { $0.pearFormat() }
     }
 
     // Computed property to get the effective sensitivity level
@@ -208,26 +208,7 @@ class AppPathFinder {
                     if shouldSkipItem(normalizedItemName, at: scannedItemURL) { continue }
 
                     if specificCondition(normalizedItemName: normalizedItemName, scannedItemURL: scannedItemURL) {
-                        // Determine what to add: matched item or its parent (for vendor folders)
-                        let itemToAdd: URL
-
-                        // For depth=2 matches in Library root searches, check if parent is a vendor folder
-                        if isLibraryRootSearch && currentDepth == 2 {
-                            let parentURL = scannedItemURL.deletingLastPathComponent()
-                            let parentName = parentURL.lastPathComponent
-
-                            // Add parent directory if it's NOT a standard macOS directory
-                            // This captures vendor folders like /Library/Objective-See/ instead of /Library/Objective-See/LuLu/
-                            if !Locations.standardLibrarySubdirectories.contains(parentName) {
-                                itemToAdd = parentURL
-                            } else {
-                                itemToAdd = scannedItemURL
-                            }
-                        } else {
-                            itemToAdd = scannedItemURL
-                        }
-
-                        localResults.append(itemToAdd)
+                        localResults.append(scannedItemURL)
                     }
 
                     // If this is a directory and we haven't reached max depth, mark for recursive search
@@ -624,6 +605,26 @@ class AppPathFinder {
     }
 
     // Finalize the collection for GUI usage
+    private func safeSuggestions(_ urls: [URL]) -> [URL] {
+        let exclusions = FolderSettingsManager.shared.fileFolderPathsApps
+        var otherGroups = Set<String>()
+        if urls.contains(where: { $0.pathComponents.contains("Group Containers") }) {
+            let folders = FolderSettingsManager.shared.folderPaths
+            if let inventory = try? CleanupInventory.load(folders: folders, entitlements: getEntitlements),
+               inventory.contains(where: { $0.path.standardizedFileURL == appInfo.path.standardizedFileURL }) {
+                for app in inventory where app.path.standardizedFileURL != appInfo.path.standardizedFileURL {
+                    otherGroups.formUnion(app.entitlements)
+                }
+            } else {
+                otherGroups.formUnion(appInfo.entitlements ?? [])
+            }
+        }
+        return urls.filter {
+            !CleanupSafety.protected($0, exclusions: exclusions) &&
+            CleanupSafety.matchesOwner($0, bundleID: appInfo.bundleIdentifier, groupIDs: appInfo.entitlements ?? [], otherGroups: otherGroups)
+        }
+    }
+
     private func finalizeCollection() {
         DispatchQueue.global(qos: .userInitiated).async {
             let outliers = self.handleOutliers()
@@ -667,7 +668,7 @@ class AppPathFinder {
                 self.formattedAppExclusionList.contains(where: { normalizedPath.contains($0) })
             }
 
-            let sortedCollection = tempCollection.map { $0.standardizedFileURL }.sorted(by: { $0.path < $1.path })
+            let sortedCollection = self.safeSuggestions(tempCollection).map { $0.standardizedFileURL }.sorted(by: { $0.path < $1.path })
             var filteredCollection: [URL] = []
             for url in sortedCollection {
                 // Remove any existing child paths of the current URL
@@ -715,7 +716,7 @@ class AppPathFinder {
                    formattedAppExclusionList.contains(where: { normalizedPath.contains($0) })
         }
 
-        let sortedCollection = tempCollection.map { $0.standardizedFileURL }.sorted(by: { $0.path < $1.path })
+        let sortedCollection = self.safeSuggestions(tempCollection).map { $0.standardizedFileURL }.sorted(by: { $0.path < $1.path })
         var filteredCollection: [URL] = []
         var previousUrl: URL?
         for url in sortedCollection {
@@ -761,7 +762,7 @@ class AppPathFinder {
         // Fetch associated zombie files and add them to the collection
         var tempCollection = sortedCollection
         let associatedFiles = fetchAssociatedZombieFiles()
-        for file in associatedFiles {
+        for file in safeSuggestions(associatedFiles) {
             if !tempCollection.contains(file) {
                 tempCollection.append(file) // Now it's properly included
             }

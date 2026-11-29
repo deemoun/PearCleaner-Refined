@@ -411,7 +411,7 @@ struct ZombieView: View {
             appState.showProgress = true
             selectedZombieItemsLocal.removeAll()
 
-            let searcher = ReversePathsSearcher(appState: appState, locations: locations, fsm: fsm, sortedApps: appState.sortedApps, streamingMode: true)
+            let searcher = ReversePathsSearcher(appState: appState, locations: locations, fsm: fsm, streamingMode: true)
             currentSearcher = searcher
 
             searcher.reversePathsSearch {

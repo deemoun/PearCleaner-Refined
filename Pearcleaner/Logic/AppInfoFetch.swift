@@ -667,7 +667,7 @@ class SteamAppInfoFetcher {
 
 
 
-private func getEntitlements(for appPath: String) -> [String]? {
+func getEntitlements(for appPath: String) -> [String]? {
     return autoreleasepool { () -> [String]? in
         let appURL = URL(fileURLWithPath: appPath) as CFURL
         var staticCode: SecStaticCode?
