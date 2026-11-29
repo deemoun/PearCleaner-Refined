@@ -575,13 +575,13 @@ struct DaemonView: View {
         var statusMap: [String: (pid: String?, status: String, isLoaded: Bool)] = [:]
         
         // Get user context services
-        let userResult = runDirectShellCommand(command: "launchctl list")
+        let userResult = runLocalProcess("/bin/launchctl", arguments: ["list"])
         if userResult.0 {
             parseStatusOutput(userResult.1, into: &statusMap, context: "user")
         }
         
         // Get system context services (requires sudo for full access)
-        let systemResult = runDirectShellCommand(command: "sudo launchctl list")
+        let systemResult = runLocalProcess("/usr/bin/sudo", arguments: ["launchctl", "list"])
         if systemResult.0 {
             parseStatusOutput(systemResult.1, into: &statusMap, context: "system")
         }
@@ -995,7 +995,7 @@ struct LaunchItemRowView: View {
             } else {
                 // Use direct shell command for user agents
                 let result = await Task.detached {
-                    return runDirectShellCommand(command: command)
+                    return runLocalProcess("/bin/sh", arguments: ["-c", command])
                 }.value
                 success = result.0
                 output = result.1
@@ -1046,23 +1046,3 @@ struct LaunchItemRowView: View {
         return false
     }
 }
-
-// Helper function to run shell commands (similar to the one in UndoManager.swift)
-private func runDirectShellCommand(command: String) -> (Bool, String) {
-    let task = Process()
-    task.launchPath = "/bin/sh"
-    task.arguments = ["-c", command]
-    
-    let pipe = Pipe()
-    task.standardOutput = pipe
-    task.standardError = pipe
-    
-    task.launch()
-    task.waitUntilExit()
-    
-    let data = pipe.fileHandleForReading.readDataToEndOfFile()
-    let output = String(data: data, encoding: .utf8) ?? ""
-    
-    return (task.terminationStatus == 0, output)
-}
-

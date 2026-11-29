@@ -242,7 +242,8 @@ class FileManagerUndo {
         var status = false
 
         if !hasProtectedFiles {
-            return runDirectShellCommand(command: commands).0
+            let result = runLocalProcess("/bin/sh", arguments: ["-c", commands])
+            return result.success && !result.output.localizedCaseInsensitiveContains("permission denied")
         }
         Task {
             if HelperToolManager.shared.isHelperToolInstalled {
@@ -260,28 +261,6 @@ class FileManagerUndo {
         return status
     }
 
-    // Helper to run direct non-privileged shell commands
-    private func runDirectShellCommand(command: String) -> (Bool, String) {
-        let task = Process()
-        task.launchPath = "/bin/sh"
-        task.arguments = ["-c", command]
-
-        let pipe = Pipe()
-        task.standardOutput = pipe
-        task.standardError = pipe
-
-        task.launch()
-        task.waitUntilExit()
-
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        let output = String(data: data, encoding: .utf8) ?? ""
-
-        if output.lowercased().contains("permission denied") {
-            return (false, output)
-        }
-
-        return (task.terminationStatus == 0, output)
-    }
 
 }
 

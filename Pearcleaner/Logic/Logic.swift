@@ -7,6 +7,7 @@
 
 // Modified for the independent Refined fork.
 import AlinFoundation
+import Darwin
 import Foundation
 import ServiceManagement
 import SwiftUI
@@ -350,35 +351,36 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
     }
 }
 
-// Get directory path for darwin cache and temp directories
-func darwinCT() -> (String, String) {
-    let command = "echo $(getconf DARWIN_USER_CACHE_DIR) $(getconf DARWIN_USER_TEMP_DIR)"
-//    let command = "echo $(realpath $(getconf DARWIN_USER_CACHE_DIR)) $(realpath $(getconf DARWIN_USER_TEMP_DIR))"
-    let process = Process()
-    process.launchPath = "/bin/bash"
-    process.arguments = ["-c", command]
-
+// Run synchronously on the caller's queue. Drain both output streams while the child runs.
+func runLocalProcess(_ executable: String, arguments: [String]) -> (success: Bool, output: String) {
+    let task = Process()
+    task.executableURL = URL(fileURLWithPath: executable)
+    task.arguments = arguments
     let pipe = Pipe()
-    process.standardOutput = pipe
-    process.launch()
-
+    task.standardOutput = pipe
+    task.standardError = pipe
+    do {
+        try task.run()
+    } catch {
+        return (false, error.localizedDescription)
+    }
     let data = pipe.fileHandleForReading.readDataToEndOfFile()
-    guard
-        let output = String(data: data, encoding: .utf8)?.trimmingCharacters(
-            in: .whitespacesAndNewlines)
-    else {
-        printOS("Could not get DARWIN_USER_CACHE_DIR or DARWIN_USER_TEMP_DIR")
-        return ("", "")
+    task.waitUntilExit()
+    return (task.terminationStatus == 0, String(decoding: data, as: UTF8.self))
+}
+
+func darwinCT() -> (String, String) {
+    // Locations is initialized during SwiftUI's first update. Resolve paths in-process.
+    func directory(_ key: Int32) -> String {
+        let size = confstr(key, nil, 0)
+        guard size > 0 else { return "" }
+        var buffer = [CChar](repeating: 0, count: size)
+        let length = confstr(key, &buffer, size)
+        guard length > 1, length <= size else { return "" }
+        return FileManager.default.string(withFileSystemRepresentation: buffer, length: length - 1)
     }
 
-    let paths = output.split(separator: " ").map(String.init)
-    guard paths.count >= 2 else {
-        printOS("Could not parse DARWIN_USER_CACHE_DIR or DARWIN_USER_TEMP_DIR")
-        return ("", "")
-    }
-    return (
-        paths[0].trimmingCharacters(in: .whitespaces), paths[1].trimmingCharacters(in: .whitespaces)
-    )
+    return (directory(_CS_DARWIN_USER_CACHE_DIR), directory(_CS_DARWIN_USER_TEMP_DIR))
 }
 
 func listAppSupportDirectories() -> [String] {

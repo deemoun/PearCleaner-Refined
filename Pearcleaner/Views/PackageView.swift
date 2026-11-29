@@ -1199,65 +1199,6 @@ private func getFilteredBomFiles(for package: PackageInfo) -> [String] {
     return existingFiles
 }
 
-// Helper function to run shell commands
-private func runDirectShellCommand(command: String) -> (Bool, String) {
-    let task = Process()
-    task.launchPath = "/bin/sh"
-    task.arguments = ["-c", command]
-    
-    let pipe = Pipe()
-    task.standardOutput = pipe
-    task.standardError = pipe
-    
-    task.launch()
-    task.waitUntilExit()
-    
-    let data = pipe.fileHandleForReading.readDataToEndOfFile()
-    let output = String(data: data, encoding: .utf8) ?? ""
-    
-    return (task.terminationStatus == 0, output)
-}
-
-private func runDirectShellCommandWithTimeout(command: String, timeout: TimeInterval) -> (Bool, String) {
-    let task = Process()
-    task.launchPath = "/bin/bash"
-    task.arguments = ["-c", command]
-    
-    let pipe = Pipe()
-    task.standardOutput = pipe
-    task.standardError = pipe
-    
-    task.launch()
-    
-    let group = DispatchGroup()
-    group.enter()
-    
-    var completed = false
-    var result: (Bool, String) = (false, "")
-    
-    DispatchQueue.global().async {
-        task.waitUntilExit()
-        
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        let output = String(data: data, encoding: .utf8) ?? ""
-        
-        if !completed {
-            result = (task.terminationStatus == 0, output)
-        }
-        completed = true
-        group.leave()
-    }
-    
-    let waitResult = group.wait(timeout: .now() + timeout)
-    
-    if waitResult == .timedOut {
-        task.terminate()
-        return (false, "Command timed out")
-    }
-    
-    return result
-}
-
 private func runFastShellCommand(command: String) -> (Bool, String) {
     let tempFile = "/tmp/refined_getBOMlist_\(UUID().uuidString)"
     let redirectedCommand = "\(command) > \"\(tempFile)\" 2>&1"
