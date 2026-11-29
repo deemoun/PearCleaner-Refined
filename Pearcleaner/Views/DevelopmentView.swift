@@ -640,6 +640,7 @@ struct PathRowView: View {
     }
 
     private func deleteFolderContents(_ matchedPath: String) {
+        guard confirmOperation("Move to Trash?", message: "Move the contents of \(matchedPath) to the Trash?", action: "Move to Trash") else { return }
         let fileManager = FileManager.default
         do {
             let contents = try fileManager.contentsOfDirectory(atPath: matchedPath)
@@ -660,6 +661,7 @@ struct PathRowView: View {
     }
 
     private func deleteFolder(_ matchedPath: String) {
+        guard confirmOperation("Move to Trash?", message: "Move \(matchedPath) and its contents to the Trash?", action: "Move to Trash") else { return }
         let folderName = (matchedPath as NSString).lastPathComponent
         let bundleName = "Development - \(folderName)"
         let url = URL(fileURLWithPath: matchedPath)
@@ -909,6 +911,7 @@ struct WorkspaceStorageCleanerView: View {
     }
     
     private func cleanOrphanedWorkspace(_ workspace: OrphanedWorkspace) {
+        guard confirmOperation("Move to Trash?", message: "Move \(workspace.path) to the Trash?", action: "Move to Trash") else { return }
         let bundleName = "Development - Workspace (\(workspace.name))"
         let url = URL(fileURLWithPath: workspace.path)
         let result = FileManagerUndo.shared.deleteFiles(at: [url], bundleName: bundleName)
@@ -918,6 +921,7 @@ struct WorkspaceStorageCleanerView: View {
     }
 
     private func cleanAllOrphanedWorkspaces() {
+        guard confirmOperation("Move to Trash?", message: "Move all \(orphanedWorkspaces.count) listed workspaces to the Trash?", action: "Move to Trash") else { return }
         let urls = orphanedWorkspaces.map { URL(fileURLWithPath: $0.path) }
         let bundleName = "Development - Workspaces (\(orphanedWorkspaces.count))"
         let result = FileManagerUndo.shared.deleteFiles(at: urls, bundleName: bundleName)
@@ -1059,6 +1063,7 @@ struct PipPackageCleanerView: View {
 
                         if !selectedPackages.isEmpty {
                             Button {
+                                guard confirmOperation("Uninstall Python packages?", message: "Remove \(selectedPackages.count) selected Python packages from this Python environment?", action: "Uninstall") else { return }
                                 Task {
                                     await uninstallSelectedPackages()
                                 }
@@ -1113,6 +1118,7 @@ struct PipPackageCleanerView: View {
                                     }
 
                                     Button {
+                                        guard confirmOperation("Uninstall Python packages?", message: "Remove \(package.name) from this Python environment?", action: "Uninstall") else { return }
                                         Task {
                                             await uninstallPackage(package)
                                         }
@@ -1154,6 +1160,7 @@ struct PipPackageCleanerView: View {
                         Spacer()
 
                         Button("Uninstall All") {
+                            guard confirmOperation("Uninstall Python packages?", message: "Remove all \(packages.count) listed Python packages from this Python environment?", action: "Uninstall") else { return }
                             Task {
                                 await uninstallAllPackages()
                             }

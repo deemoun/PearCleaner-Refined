@@ -6,7 +6,6 @@
 //
 
 import AlinFoundation
-import FinderSync
 import Foundation
 import SwiftUI
 
@@ -34,7 +33,6 @@ class AppState: ObservableObject {
     @Published var showProgress: Bool = false
     @Published var progressStep: Int = 0
     @Published var leftoverProgress: (String, Double) = ("", 0.0)
-    @Published var finderExtensionEnabled: Bool = false
     @Published var externalMode: Bool = false
     @Published var multiMode: Bool = false
     @Published var externalPaths: [URL] = []  // for handling multiple app from drops or deeplinks
@@ -126,21 +124,6 @@ class AppState: ObservableObject {
             fileIcon: [:]
         )
 
-        updateExtensionStatus()
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(updateExtensionStatus),
-            name: NSApplication.didBecomeActiveNotification,
-            object: nil
-        )
-
-    }
-
-    @objc func updateExtensionStatus() {
-        let extensionStatus = FIFinderSyncController.isExtensionEnabled
-        DispatchQueue.main.async {
-            self.finderExtensionEnabled = extensionStatus
-        }
     }
 
     // MARK: - Hidden Pages Management

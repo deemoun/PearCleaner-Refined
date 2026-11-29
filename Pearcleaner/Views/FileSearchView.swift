@@ -722,6 +722,7 @@ struct FileSearchView: View {
     }
 
     private func deleteFile(_ result: FileSearchResult) {
+        guard confirmOperation("Move to Trash?", message: "Move \(result.url.path) to the Trash?", action: "Move to Trash") else { return }
         Task {
             GlobalConsoleManager.shared.appendOutput("Starting deletion of \(result.name)...\n", source: CurrentPage.fileSearch.title)
             let success = await withCheckedContinuation { continuation in
@@ -752,6 +753,7 @@ struct FileSearchView: View {
     private func deleteSelectedItems() {
         let itemsToDelete = results.filter { selectedResults.contains($0.id) }
         let urlsToDelete = itemsToDelete.map { $0.url }
+        guard confirmOperation("Move to Trash?", message: "Move \(urlsToDelete.count) selected search results to the Trash?", action: "Move to Trash") else { return }
 
         Task {
             GlobalConsoleManager.shared.appendOutput("Starting deletion of \(itemsToDelete.count) selected file(s)...\n", source: CurrentPage.fileSearch.title)

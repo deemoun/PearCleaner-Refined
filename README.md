@@ -18,14 +18,19 @@ The unsigned app is at `build/Build/Products/Release/Pearcleaner.app`. To check 
 ./build/Build/Products/Release/Pearcleaner.app/Contents/MacOS/Pearcleaner --help
 ```
 
-The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. Finder integration, the privileged helper, and end-to-end package removal still need runtime testing.
+The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. The privileged helper and end-to-end package removal still need runtime testing.
+
+## Confirming cleanup
+
+Review the selected files before moving them to the Trash. Package uninstallation also removes the installation receipt after the selected files have been moved. **Forget Receipt** removes only the installation record. Removing a Python package or stripping an app architecture modifies the installation directly.
+
+The command-line operations `uninstall`, `uninstall-all`, and `remove-orphaned` display their targets and require typing `YES` in an interactive terminal. Changing the privileged helper state also requires confirmation. Use `list` and `list-orphaned` to inspect candidates.
 
 ## Features
 ### Core
 - **App Uninstall • Orphaned File Search • Development Environment Manager • File Search • App Lipo • PKG Manager • Plugin Manager • Services Manager • Apps Updater**
 - Drag/drop apps, CLI support, and deep link automation [view](https://github.com/alienator88/Pearcleaner/wiki/Deep-Link-Guide)
 - List or Grid view with badges for web/iOS apps
-- Finder Extension for right-click uninstall
 - Pearcleaner self-uninstall and other options
 
 ### Utilities

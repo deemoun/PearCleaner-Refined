@@ -22,6 +22,21 @@ func ifOSBelow(macOS major: Int, _ minor: Int = 0, _ patch: Int = 0) -> Bool {
     }
 }
 
+/// Returns true only when the user selects the named operation. Return and Escape cancel.
+func confirmOperation(_ title: String, message: String, action: String) -> Bool {
+    let alert = NSAlert()
+    alert.alertStyle = .warning
+    alert.messageText = title
+    alert.informativeText = message
+    let cancel = alert.addButton(withTitle: String(localized: "Cancel"))
+    let proceed = alert.addButton(withTitle: action)
+    alert.layout()
+    alert.window.defaultButtonCell = cancel.cell as? NSButtonCell
+    cancel.keyEquivalent = "\r"
+    proceed.keyEquivalent = ""
+    return alert.runModal() == .alertSecondButtonReturn
+}
+
 func playTrashSound(undo: Bool = false) {
     let soundName = undo ? "poof item off dock.aif" : "drag to trash.aif"
     let path = "/System/Library/Components/CoreAudio.component/Contents/SharedSupport/SystemSounds/dock/\(soundName)"
@@ -360,7 +375,7 @@ func thinAppBundleArchitecture(at appBundlePath: URL, of arch: Arch, multi: Bool
 
 
 // Check if app is running before deleting app files
-func killApp(appId: String) async {
+func killApp(appId: String) {
     let runningApps = NSWorkspace.shared.runningApplications
     for app in runningApps {
         if app.bundleIdentifier == appId {

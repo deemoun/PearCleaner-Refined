@@ -87,16 +87,14 @@ struct PearCLI: ParsableCommand {
 
         func run() throws {
             // Get installed apps for filtering
-            DispatchQueue.global(qos: .userInitiated).async {
-                let _ = getSortedApps(paths: PearCLI.fsm.folderPaths, useStreaming: false)
-            }
+            let installedApps = getSortedApps(paths: PearCLI.fsm.folderPaths, useStreaming: false)
 
 
             // Find orphaned files
             let foundPaths = ReversePathsSearcher(
                 locations: PearCLI.locations,
                 fsm: PearCLI.fsm,
-                sortedApps: AppState.shared.sortedApps
+                sortedApps: installedApps
             )
                 .reversePathsSearchCLI()
 
@@ -109,6 +107,15 @@ struct PearCLI: ParsableCommand {
         }
     }
 
+    private static func confirm(_ description: String, paths: [URL] = []) throws {
+        guard isatty(STDIN_FILENO) == 1 else {
+            throw ValidationError("Cancelled. An interactive terminal is required to confirm this operation.")
+        }
+        let targets = paths.map { $0.path.debugDescription }.sorted().joined(separator: "\n")
+        FileHandle.standardError.write(Data("\(description)\n\(targets)\nType YES to proceed: ".utf8))
+        guard readLine() == "YES" else { throw ValidationError("Cancelled.") }
+    }
+
     struct Uninstall: ParsableCommand {
         static var configuration = CommandConfiguration(
             commandName: "uninstall",
@@ -118,7 +125,7 @@ struct PearCLI: ParsableCommand {
         @Argument(help: "Path to the application")
         var path: String
 
-        func run() async throws {
+        func run() throws {
             // Convert the provided string path to a URL
             let url = URL(fileURLWithPath: path)
 
@@ -128,8 +135,8 @@ struct PearCLI: ParsableCommand {
                 Foundation.exit(1)
             }
 
-            // Kill app before deletion
-            await killApp(appId: appInfo.bundleIdentifier)
+            try PearCLI.confirm("Quit this app and move it to the Trash?", paths: [appInfo.path])
+            killApp(appId: appInfo.bundleIdentifier)
 
             let success = moveFilesToTrashCLI(at: [appInfo.path])
 
@@ -152,7 +159,7 @@ struct PearCLI: ParsableCommand {
         @Argument(help: "Path to the application")
         var path: String
 
-        func run() async throws {
+        func run() throws {
             // Convert the provided string path to a URL
             let url = URL(fileURLWithPath: path)
 
@@ -184,8 +191,8 @@ struct PearCLI: ParsableCommand {
                 Foundation.exit(1)
             }
 
-            // Kill app before deletion
-            await killApp(appId: appInfo.bundleIdentifier)
+            try PearCLI.confirm("Quit this app and move the listed files to the Trash?", paths: Array(foundPaths))
+            killApp(appId: appInfo.bundleIdentifier)
 
             let success = moveFilesToTrashCLI(at: Array(foundPaths))
 
@@ -209,15 +216,13 @@ struct PearCLI: ParsableCommand {
         func run() throws {
 
             // Get installed apps for filtering
-            DispatchQueue.global(qos: .userInitiated).async {
-                let _ = getSortedApps(paths: PearCLI.fsm.folderPaths, useStreaming: false)
-            }
+            let installedApps = getSortedApps(paths: PearCLI.fsm.folderPaths, useStreaming: false)
 
             // Find orphaned files
             let foundPaths = ReversePathsSearcher(
                 locations: PearCLI.locations,
                 fsm: PearCLI.fsm,
-                sortedApps: AppState.shared.sortedApps
+                sortedApps: installedApps
             )
                 .reversePathsSearchCLI()
 
@@ -237,6 +242,7 @@ struct PearCLI: ParsableCommand {
                 Foundation.exit(1)
             }
 
+            try PearCLI.confirm("Move the listed orphaned files to the Trash?", paths: foundPaths)
             let success = moveFilesToTrashCLI(at: foundPaths)
             if success {
                 printOS("Orphaned files have been deleted successfully.\n")
@@ -280,6 +286,8 @@ struct PearCLI: ParsableCommand {
                 printOS("Error: Invalid action. Use 'enable', 'disable', or omit for status.\n")
                 Foundation.exit(1)
             }
+
+            try PearCLI.confirm("\(action.capitalized) the privileged helper?")
 
             // Check current status first
             let semaphore1 = DispatchSemaphore(value: 0)

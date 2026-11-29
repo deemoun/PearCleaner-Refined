@@ -293,6 +293,7 @@ class DeeplinkManager {
             reloadAppsList(appState: appState, fsm: fsm)
             break
         case DeepLinkActions.resetSettings:
+            guard confirmOperation("Reset Pearcleaner settings?", message: "This link requests removal of your saved preferences.", action: "Reset Settings") else { return }
             DispatchQueue.global(qos: .background).async {
                 UserDefaults.standard.dictionaryRepresentation().keys.forEach(UserDefaults.standard.removeObject(forKey:))
             }

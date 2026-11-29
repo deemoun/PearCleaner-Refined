@@ -831,7 +831,7 @@ struct LaunchItemRowView: View {
                         
                         if isLoaded {
                             Button("Stop") {
-                                performLaunchctlAction("unload", showConfirmation: true)
+                                performLaunchctlAction("unload")
                             }
                             .buttonStyle(.borderless)
                             .controlSize(.mini)
@@ -840,7 +840,7 @@ struct LaunchItemRowView: View {
                             .help("Unload the service")
                             
                             Button("Restart") {
-                                performLaunchctlAction("kickstart", showConfirmation: false)
+                                performLaunchctlAction("kickstart")
                             }
                             .buttonStyle(.borderless)
                             .controlSize(.mini)
@@ -850,7 +850,7 @@ struct LaunchItemRowView: View {
                             
                         } else {
                             Button("Start") {
-                                performLaunchctlAction("load", showConfirmation: false)
+                                performLaunchctlAction("load")
                             }
                             .buttonStyle(.borderless)
                             .controlSize(.mini)
@@ -860,7 +860,7 @@ struct LaunchItemRowView: View {
                         }
                         
                         Button("Remove") {
-                            performLaunchctlAction("remove", showConfirmation: true)
+                            performLaunchctlAction("remove")
                         }
                         .buttonStyle(.borderless)
                         .controlSize(.mini)
@@ -941,24 +941,11 @@ struct LaunchItemRowView: View {
         return item.status.capitalized
     }
 
-    private func performLaunchctlAction(_ action: String, showConfirmation: Bool) {
-        let actionText = action.capitalized
-        let message = "Are you sure you want to \(action) '\(item.label)'?"
-        
-        if showConfirmation {
-            showCustomAlert(
-                title: "Confirm \(actionText)",
-                message: message,
-                style: .warning,
-                onOk: {
-                    executeLaunchctlCommand(action)
-                }
-            )
-        } else {
-            executeLaunchctlCommand(action)
-        }
+    private func performLaunchctlAction(_ action: String) {
+        guard confirmOperation("\(action.capitalized) service?", message: "Apply this change to \(item.label)?", action: action.capitalized) else { return }
+        executeLaunchctlCommand(action)
     }
-    
+
     private func executeLaunchctlCommand(_ action: String) {
         isPerformingAction = true
 

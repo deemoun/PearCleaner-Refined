@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftUI
-import FinderSync
 import AlinFoundation
 import UniformTypeIdentifiers
 
@@ -17,7 +16,6 @@ struct GeneralSettingsTab: View {
     @Environment(\.colorScheme) var colorScheme
     @AppStorage("settings.sentinel.enable") private var sentinel: Bool = false
     @AppStorage("settings.general.oneshot") private var oneShotMode: Bool = false
-    @AppStorage("settings.general.confirmAlert") private var confirmAlert: Bool = false
     @AppStorage("settings.general.cli") private var isCLISymlinked = false
     @AppStorage("settings.general.namesearchstrict") private var nameSearchStrict = false
     @AppStorage("settings.general.spotlight") private var spotlight = false
@@ -25,7 +23,6 @@ struct GeneralSettingsTab: View {
     @AppStorage("settings.general.deepLevelAlertShown") private var deepLevelAlertShown: Bool = false
     @AppStorage("settings.general.searchTextContent") private var searchTextContent: Bool = false
     @AppStorage("settings.updater.loadOnStartup") private var loadUpdatesOnStartup: Bool = true
-    @State private var showAppIconInMenu = UserDefaults.showAppIconInMenu
     @State private var showDeepAlert: Bool = false
 
     var body: some View {
@@ -36,30 +33,6 @@ struct GeneralSettingsTab: View {
                 header: { Text("Functionality").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2) },
                 content: {
                     VStack {
-                        HStack(spacing: 0) {
-                            Image(systemName: confirmAlert ? "exclamationmark.triangle.fill" : "exclamationmark.triangle")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 15, height: 15)
-                                .padding(.trailing)
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text("Confirmation alerts")
-                                    .font(.callout)
-                                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                            }
-
-                            InfoButton(text: String(localized: "When executing certain write actions, show an alert before proceeding."))
-
-                            Spacer()
-                            Toggle(isOn: $confirmAlert, label: {
-                            })
-                            .toggleStyle(SettingsToggle())
-                        }
-                        .padding(5)
-
-
-
                         HStack(spacing: 0) {
                             Image(systemName: oneShotMode ? "scope" : "circlebadge")
                                 .resizable()
@@ -73,7 +46,7 @@ struct GeneralSettingsTab: View {
                                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                             }
 
-                            InfoButton(text: String(localized: "When this mode is enabled, clicking the Uninstall button to remove an app will also close Pearcleaner right after.\nThis only affects Pearcleaner when it is opened via external means, like Sentinel Trash Monitor, Finder extension or a Deep Link.\nThis allows for single use of the app for a quick uninstall. When Pearcleaner is opened normally, this setting is ignored and will work as usual."))
+                            InfoButton(text: String(localized: "When this mode is enabled, clicking the Uninstall button to remove an app will also close Pearcleaner right after.\nThis only affects Pearcleaner when it is opened via external means, like Sentinel Trash Monitor or a Deep Link.\nThis allows for single use of the app for a quick uninstall. When Pearcleaner is opened normally, this setting is ignored and will work as usual."))
 
                             Spacer()
                             Toggle(isOn: $oneShotMode, label: {
@@ -218,94 +191,6 @@ struct GeneralSettingsTab: View {
                     .padding(5)
                 })
 
-            // === Finder Extension =============================================================================================
-            PearGroupBox(
-                header: { Text("Finder Extension").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2) },
-                content: {
-                    VStack {
-                        HStack(spacing: 0) {
-                            Image(systemName: appState.finderExtensionEnabled ? "puzzlepiece.extension.fill" : "puzzlepiece.extension")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 15, height: 15)
-                                .padding(.trailing)
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-
-                            VStack {
-
-                                HStack(spacing: 0) {
-                                    Text("Enable context menu extension for Finder")
-                                        .font(.callout)
-                                        .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-
-                                    InfoButton(text: String(localized: "Enabling this extension will allow you to right click apps in Finder to quickly uninstall them with Pearcleaner"))
-                                    Spacer()
-                                }
-
-                                HStack(spacing: 0) {
-                                    Text("macOS only enables extensions if the main app is in Applications folder")
-                                        .font(.footnote)
-                                        .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                                    Button {
-                                        FIFinderSyncController.showExtensionManagementInterface()
-                                    } label: {
-                                        Image(systemName: "gear")
-                                    }
-                                    .buttonStyle(.plain)
-                                    .padding(.leading, 5)
-                                    Spacer()
-                                }
-
-
-                            }
-
-
-
-
-                            Spacer()
-
-                            Toggle(isOn: $appState.finderExtensionEnabled, label: {
-                            })
-                            .toggleStyle(SettingsToggle())
-                            .onChange(of: appState.finderExtensionEnabled) { newValue in
-                                if newValue {
-                                    manageFinderPlugin(install: true)
-                                } else {
-                                    manageFinderPlugin(install: false)
-                                }
-                            }
-
-
-                        }
-
-                        if appState.finderExtensionEnabled {
-                            HStack(spacing: 0) {
-                                Image(systemName: "")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 15, height: 15)
-                                    .padding(.trailing)
-                                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                                Text("Enable icon for Finder extension")
-                                    .font(.callout)
-                                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-
-                                Spacer()
-
-                                Toggle(isOn: $showAppIconInMenu, label: {
-                                })
-                                .toggleStyle(SettingsToggle())
-                                .onChange(of: showAppIconInMenu) { newValue in
-                                    UserDefaults.showAppIconInMenu = newValue
-                                }
-                            }
-                        }
-
-                    }
-                    .padding(5)
-
-                })
-
             // === CLI ==========================================================================================================
             PearGroupBox(
                 header: { Text("Command Line").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2) },
@@ -366,7 +251,6 @@ struct GeneralSettingsTab: View {
         }
         .onAppear {
             Task {
-                appState.updateExtensionStatus()
                 fixLegacySymlink()
                 isCLISymlinked = checkCLISymlink()
             }

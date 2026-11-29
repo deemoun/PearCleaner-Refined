@@ -6,7 +6,6 @@
 //
 
 import AlinFoundation
-import FinderSync
 import Foundation
 import SwiftUI
 

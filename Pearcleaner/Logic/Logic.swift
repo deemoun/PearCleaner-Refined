@@ -598,7 +598,7 @@ func handleLaunchMode() {
     let isRunningInTerminal = termType != nil && termType != "dumb"
 
     // Check if any CLI command arguments are present (even if not in terminal)
-    let cliCommands = ["uninstall", "list", "search", "help"]
+    let cliCommands = ["uninstall", "uninstall-all", "remove-orphaned", "list", "list-orphaned", "helper", "search", "help"]
     let hasCLICommand = arguments.dropFirst().contains { arg in
         cliCommands.contains(arg) || arg.hasPrefix("--")
     }
@@ -790,17 +790,6 @@ func pruneLanguages(in appBundlePath: String, showAlert: Bool = false) async thr
             )
         }
     }
-}
-
-// FinderExtension Sequoia Fix
-func manageFinderPlugin(install: Bool) {
-    let task = Process()
-    task.launchPath = "/usr/bin/pluginkit"
-
-    task.arguments = ["-e", "\(install ? "use" : "ignore")", "-i", "com.alienator88.Pearcleaner.FinderOpen"]
-
-    task.launch()
-    task.waitUntilExit()
 }
 
 // Print list of files locally

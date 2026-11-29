@@ -389,6 +389,7 @@ struct PackageView: View {
     
     
     private func forgetPackage(_ package: PackageInfo) {
+        guard confirmOperation("Forget package receipt?", message: "Remove the installation record for \(package.packageId)? Installed files stay in place.", action: "Forget Receipt") else { return }
         GlobalConsoleManager.shared.appendOutput("Starting forget operation for \(package.displayName)...\n", source: CurrentPage.packages.title)
         Task {
             await performPackageForget(package)
@@ -512,7 +513,7 @@ struct PackageView: View {
                     message: "No files found to uninstall for package '\(package.displayName)'.\n\nWould you like to forget this package? This will remove it from system records only.",
                     style: .informational,
                     onOk: {
-                        forgetPackage(package)
+                        Task { await performPackageForget(package) }
                     }
                 )
                 return
@@ -539,12 +540,13 @@ struct PackageView: View {
             files: files,
             selectedFiles: $selectedFilesToUninstall,
             onConfirm: {
+                let confirmedFiles = Array(selectedFilesToUninstall)
                 if let sheetWindow = self.uninstallSheetWindow {
                     parentWindow.endSheet(sheetWindow)
                 }
                 self.uninstallSheetWindow = nil
                 Task {
-                    await performFullUninstall(package, selectedFiles: Array(self.selectedFilesToUninstall))
+                    await performFullUninstall(package, selectedFiles: confirmedFiles)
                 }
             },
             onCancel: {
@@ -601,6 +603,13 @@ struct PackageView: View {
             }
         }
 
+        guard bomFilesSuccess else {
+            await MainActor.run {
+                showCustomAlert(title: "Uninstall incomplete", message: "Some selected files could not be moved. The package receipt was retained.", style: .warning)
+            }
+            return
+        }
+
         // Step 2: Delete receipt files (must use privileged commands as they're system files)
         let receiptsSuccess = await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
@@ -620,7 +629,7 @@ struct PackageView: View {
         }
 
         await MainActor.run {
-            if bomFilesSuccess && receiptsSuccess {
+            if receiptsSuccess {
                 // Remove the package from the local array
                 packages.removeAll { $0.packageId == package.packageId }
                 packageIds.removeAll { $0 == package.packageId }
@@ -629,12 +638,7 @@ struct PackageView: View {
                 expandedPackages.remove(package.packageId)
             } else {
                 var message = "Failed to fully uninstall package '\(package.displayName)'."
-                if !bomFilesSuccess {
-                    message += " Some files could not be deleted."
-                }
-                if !receiptsSuccess {
-                    message += " Receipt files could not be removed."
-                }
+                message += " Receipt files could not be removed."
 
                 showCustomAlert(
                     title: "Uninstall Failed",
@@ -1112,6 +1116,7 @@ struct PackageRowView: View {
     }
 
     private func removeFile(_ filePath: String, from package: PackageInfo) {
+        guard confirmOperation("Remove package file?", message: "Move \(filePath) to the Trash?", action: "Move to Trash") else { return }
         Task {
             await performFileRemoval(filePath, from: package)
         }
@@ -1160,6 +1165,7 @@ struct PackageRowView: View {
     }
 
     private func performBulkFileRemoval(_ filePaths: [String]) async {
+        guard confirmOperation("Remove package files?", message: "Move \(filePaths.count) files belonging to \(package.packageId) to the Trash?", action: "Move to Trash") else { return }
         let success = await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
                 // Use FileManagerUndo to safely delete files to trash
@@ -1524,6 +1530,7 @@ struct PackageUninstallSheet: View {
                         .font(.headline)
                         .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 
+                    Text("Uninstalling also removes this package’s installation receipt.")
                     Text("\(selectedFiles.count) of \(files.count) file\(files.count == 1 ? "" : "s") selected")
                         .font(.caption)
                         .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
@@ -1614,7 +1621,6 @@ struct PackageUninstallSheet: View {
             Button("Move to Trash") {
                 onConfirm()
             }
-            .keyboardShortcut(.defaultAction)
             .disabled(selectedFiles.isEmpty || files.isEmpty)
         }
     }

@@ -21,7 +21,6 @@ struct FilesView: View {
     @AppStorage("settings.interface.fileListViewMode") private var viewMode: FileListViewMode = .simple
     @AppStorage("settings.general.filesWarning") private var warning: Bool = false
     @AppStorage("settings.interface.animationEnabled") private var animationEnabled: Bool = true
-    @AppStorage("settings.general.confirmAlert") private var confirmAlert: Bool = false
     @AppStorage("settings.interface.details") private var detailsEnabled: Bool = true
     @AppStorage("settings.general.oneshot") private var oneShotMode: Bool = false
     @AppStorage("settings.interface.scrollIndicators") private var scrollIndicators: Bool = false
@@ -210,96 +209,95 @@ struct FilesView: View {
 
     // Function to handle the uninstall action
     private func handleUninstallAction() {
-        showCustomAlert(
-            enabled: confirmAlert, title: String(localized: "Warning"),
-            message: String(localized: "Are you sure you want to remove these files?"),
-            style: .warning,
-            onOk: {
-                Task {
-                    GlobalConsoleManager.shared.appendOutput("Starting deletion for \(appState.appInfo.appName)...\n", source: CurrentPage.applications.title)
-                    let selectedItemsArray = Array(appState.selectedItems)
-                    var appWasRemoved = false
+        let selectedItemsArray = Array(appState.selectedItems)
+        guard !selectedItemsArray.isEmpty, confirmOperation("Move to Trash?", message: "Move \(selectedItemsArray.count) selected items for \(appState.appInfo.appName). The app will be asked to quit.", action: "Move to Trash") else { return }
+        Task {
+            GlobalConsoleManager.shared.appendOutput("Starting deletion for \(appState.appInfo.appName)...\n", source: CurrentPage.applications.title)
 
-                    // Stop Sentinel FileWatcher momentarily to ignore .app bundle being sent to Trash
-                    sendStopNotificationFW()
+            var appWasRemoved = false
 
-                    // Kill the app before proceeding
-                    await killApp(appId: appState.appInfo.bundleIdentifier)
+            // Stop Sentinel FileWatcher momentarily to ignore .app bundle being sent to Trash
+            sendStopNotificationFW()
 
-                    // Trash the files
-                    let _ = moveFilesToTrash(appState: appState, at: selectedItemsArray)
+            // Kill the app before proceeding
+            killApp(appId: appState.appInfo.bundleIdentifier)
 
-                    // Always cleanup UI, regardless of whether files physically existed
-                    updateOnMain {
-                        // Remove selected items from app's file list
-                        appState.appInfo.fileSize = appState.appInfo.fileSize.filter {
-                            !selectedItemsArray.contains($0.key)
-                        }
-                        appState.appInfo.fileIcon = appState.appInfo.fileIcon.filter {
-                            !selectedItemsArray.contains($0.key)
-                        }
-                        appState.selectedItems.removeAll()
-                        updateSortedFiles()
-                    }
+            // Trash the files
+            guard moveFilesToTrash(appState: appState, at: selectedItemsArray) else {
+                sendStartNotificationFW()
+                return
+            }
 
-                    // Determine if it's a full delete
-                    let appPath = appState.appInfo.path.absoluteString
-                    let appRemoved = selectedItemsArray.contains(where: {
-                        $0.absoluteString == appPath
-                    })
-
-                    // For wrapped apps, also check if the container is being deleted
-                    let containerRemoved: Bool = {
-                        if appState.appInfo.wrapped {
-                            // Get container path by going up two levels from inner app
-                            // e.g., Container.app/Wrapper/ActualApp.app -> Container.app
-                            let containerPath = appState.appInfo.path
-                                .deletingLastPathComponent()  // Remove ActualApp.app -> Container.app/Wrapper
-                                .deletingLastPathComponent()  // Remove Wrapper -> Container.app
-
-                            return selectedItemsArray.contains(where: {
-                                $0.absoluteString == containerPath.absoluteString
-                            })
-                        }
-                        return false
-                    }()
-
-                    let mainAppRemoved = !appState.appInfo.wrapped && appRemoved
-                    let wrappedAppRemoved = appState.appInfo.wrapped && (appRemoved || containerRemoved)
-
-                    let isInTrash = appState.appInfo.path.path.contains(".Trash")
-
-                    var deleteType: DeleteType
-
-                    if mainAppRemoved || wrappedAppRemoved || isInTrash {
-                        deleteType = .fullDelete
-                    } else {
-                        deleteType = .semiDelete
-                    }
-
-                    switch deleteType {
-                    case .fullDelete:
-                        // The main app bundle is deleted or is already in Trash (Sentinel delete)
-                        appWasRemoved = true
-                        // Remove the app from the app list
-                        await removeApp(appState: appState, withPath: appState.appInfo.path)
-                        GlobalConsoleManager.shared.appendOutput("✓ Completed full deletion for \(appState.appInfo.appName)\n", source: CurrentPage.applications.title)
-
-                    case .semiDelete:
-                        // Some files deleted but main app bundle remains
-                        // App remains in the list; removes only deleted items
-                        GlobalConsoleManager.shared.appendOutput("✓ Completed partial deletion for \(appState.appInfo.appName)\n", source: CurrentPage.applications.title)
-                        break
-                    }
-
-                    // Process the next app if in external mode
-                    processNextExternalApp(
-                        appWasRemoved: appWasRemoved, isInTrash: isInTrash)
-
-                    // Send Sentinel FileWatcher start notification
-                    sendStartNotificationFW()
+            // Refresh the file list after a successful move.
+            updateOnMain {
+                // Remove selected items from app's file list
+                appState.appInfo.fileSize = appState.appInfo.fileSize.filter {
+                    !selectedItemsArray.contains($0.key)
                 }
+                appState.appInfo.fileIcon = appState.appInfo.fileIcon.filter {
+                    !selectedItemsArray.contains($0.key)
+                }
+                appState.selectedItems.removeAll()
+                updateSortedFiles()
+            }
+
+            // Determine if it's a full delete
+            let appPath = appState.appInfo.path.absoluteString
+            let appRemoved = selectedItemsArray.contains(where: {
+                $0.absoluteString == appPath
             })
+
+            // For wrapped apps, also check if the container is being deleted
+            let containerRemoved: Bool = {
+                if appState.appInfo.wrapped {
+                    // Get container path by going up two levels from inner app
+                    // e.g., Container.app/Wrapper/ActualApp.app -> Container.app
+                    let containerPath = appState.appInfo.path
+                        .deletingLastPathComponent()  // Remove ActualApp.app -> Container.app/Wrapper
+                        .deletingLastPathComponent()  // Remove Wrapper -> Container.app
+
+                    return selectedItemsArray.contains(where: {
+                        $0.absoluteString == containerPath.absoluteString
+                    })
+                }
+                return false
+            }()
+
+            let mainAppRemoved = !appState.appInfo.wrapped && appRemoved
+            let wrappedAppRemoved = appState.appInfo.wrapped && (appRemoved || containerRemoved)
+
+            let isInTrash = appState.appInfo.path.path.contains(".Trash")
+
+            var deleteType: DeleteType
+
+            if mainAppRemoved || wrappedAppRemoved || isInTrash {
+                deleteType = .fullDelete
+            } else {
+                deleteType = .semiDelete
+            }
+
+            switch deleteType {
+            case .fullDelete:
+                // The main app bundle is deleted or is already in Trash (Sentinel delete)
+                appWasRemoved = true
+                // Remove the app from the app list
+                await removeApp(appState: appState, withPath: appState.appInfo.path)
+                GlobalConsoleManager.shared.appendOutput("✓ Completed full deletion for \(appState.appInfo.appName)\n", source: CurrentPage.applications.title)
+
+            case .semiDelete:
+                // Some files deleted but main app bundle remains
+                // App remains in the list; removes only deleted items
+                GlobalConsoleManager.shared.appendOutput("✓ Completed partial deletion for \(appState.appInfo.appName)\n", source: CurrentPage.applications.title)
+                break
+            }
+
+            // Process the next app if in external mode
+            processNextExternalApp(
+                appWasRemoved: appWasRemoved, isInTrash: isInTrash)
+
+            // Send Sentinel FileWatcher start notification
+            sendStartNotificationFW()
+        }
     }
 
     // Helper function to process the next external app

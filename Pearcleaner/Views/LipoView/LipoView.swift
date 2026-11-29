@@ -440,6 +440,7 @@ struct LipoView: View {
     }
 
     private func startLipo() {
+        guard confirmOperation("Modify application binaries?", message: "Quit and remove the unused architecture from \(selectedApps.count) selected apps. Restoring their original binaries requires a backup or reinstallation.", action: "Modify Apps") else { return }
         GlobalConsoleManager.shared.appendOutput("Starting lipo operation on \(selectedApps.count) app(s)...\n", source: CurrentPage.lipo.title)
         isProcessing = true
         Task {
@@ -448,7 +449,7 @@ struct LipoView: View {
 
             for app in universalApps where selectedApps.contains(app.path.path) {
                 // Kill app if running before lipo'ing to prevent corruption
-                await killApp(appId: app.bundleIdentifier)
+                killApp(appId: app.bundleIdentifier)
 
                 // Use the updated thinAppBundleArchitecture function with multi=true
                 let (success, sizes) = thinAppBundleArchitecture(

@@ -23,7 +23,6 @@ struct ZombieView: View {
     @AppStorage("settings.interface.animationEnabled") private var animationEnabled: Bool = true
     @AppStorage("settings.general.selectedSort") var selectedSort: SortOptionList = .name
     @AppStorage("settings.interface.zombieListViewMode") private var viewMode: FileListViewMode = .simple
-    @AppStorage("settings.general.confirmAlert") private var confirmAlert: Bool = false
     @AppStorage("settings.interface.scrollIndicators") private var scrollIndicators: Bool = false
     @Environment(\.colorScheme) var colorScheme
     @State private var searchZ: String = ""
@@ -440,42 +439,40 @@ struct ZombieView: View {
     }
 
     private func handleUninstallAction() {
-        showCustomAlert(enabled: confirmAlert, title: String(localized: "Warning"), message: String(localized: "Are you sure you want to remove these files?"), style: .warning, onOk: {
-            Task {
-                GlobalConsoleManager.shared.appendOutput("Starting deletion of \(selectedZombieItemsLocal.count) orphaned file(s)...\n", source: CurrentPage.orphans.title)
+        let selectedItemsArray = Array(selectedZombieItemsLocal)
+        guard !selectedItemsArray.isEmpty, confirmOperation("Move to Trash?", message: "Move \(selectedItemsArray.count) selected items identified as orphaned.", action: "Move to Trash") else { return }
+        Task {
+            GlobalConsoleManager.shared.appendOutput("Starting deletion of \(selectedZombieItemsLocal.count) orphaned file(s)...\n", source: CurrentPage.orphans.title)
 
-                let selectedItemsArray = Array(selectedZombieItemsLocal)
-                let bundleName = "Orphaned Files (\(selectedItemsArray.count))"
+            let bundleName = "Orphaned Files (\(selectedItemsArray.count))"
 
-                let result = FileManagerUndo.shared.deleteFiles(at: selectedItemsArray, bundleName: bundleName)
-                if result {
-                    GlobalConsoleManager.shared.appendOutput("✓ Completed deletion of \(selectedItemsArray.count) orphaned file(s)\n", source: CurrentPage.orphans.title)
+            let result = FileManagerUndo.shared.deleteFiles(at: selectedItemsArray, bundleName: bundleName)
+            if result {
+                GlobalConsoleManager.shared.appendOutput("✓ Completed deletion of \(selectedItemsArray.count) orphaned file(s)\n", source: CurrentPage.orphans.title)
 
-                    if selectedZombieItemsLocal.count == appState.zombieFile.fileSize.keys.count {
-                        updateOnMain {
-                            appState.zombieFile = .empty
-                            searchZ = ""
-                            withAnimation(Animation.easeInOut(duration: animationEnabled ? 0.35 : 0)) {
-                                appState.currentView = .empty
-                            }
-
+                if selectedZombieItemsLocal.count == appState.zombieFile.fileSize.keys.count {
+                    updateOnMain {
+                        appState.zombieFile = .empty
+                        searchZ = ""
+                        withAnimation(Animation.easeInOut(duration: animationEnabled ? 0.35 : 0)) {
+                            appState.currentView = .empty
                         }
-                    } else {
-                        // Remove items from the list
-                        appState.zombieFile.fileSize = appState.zombieFile.fileSize.filter { !selectedZombieItemsLocal.contains($0.key) }
-                        appState.zombieFile.fileIcon = appState.zombieFile.fileIcon.filter { !selectedZombieItemsLocal.contains($0.key) }
 
-                        // Clear the selection
-                        selectedZombieItemsLocal.removeAll()
-
-                        // Update memoized files and total sizes
-                        updateMemoizedFiles(for: searchZ, selectedSort: selectedSort, force: true)
                     }
-                }
+                } else {
+                    // Remove items from the list
+                    appState.zombieFile.fileSize = appState.zombieFile.fileSize.filter { !selectedZombieItemsLocal.contains($0.key) }
+                    appState.zombieFile.fileIcon = appState.zombieFile.fileIcon.filter { !selectedZombieItemsLocal.contains($0.key) }
 
+                    // Clear the selection
+                    selectedZombieItemsLocal.removeAll()
+
+                    // Update memoized files and total sizes
+                    updateMemoizedFiles(for: searchZ, selectedSort: selectedSort, force: true)
+                }
             }
 
-        })
+        }
     }
 
     private func binding(for file: URL) -> Binding<Bool> {

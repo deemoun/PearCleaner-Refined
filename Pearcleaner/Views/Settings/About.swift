@@ -123,6 +123,7 @@ struct AboutSettingsTab: View {
     }
 
     private func resetUserDefaults() {
+        guard confirmOperation("Reset settings?", message: "Restore Pearcleaner preferences to their defaults?", action: "Reset Settings") else { return }
         isResetting = true
         DispatchQueue.global(qos: .background).async {
             let keys = UserDefaults.standard.dictionaryRepresentation().keys
@@ -160,7 +161,8 @@ struct AboutSettingsTab: View {
                   let data = try? Data(contentsOf: url),
                   let dict = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return }
 
-            for (key, value) in dict {
+            guard confirmOperation("Import settings?", message: "Apply saved preferences from \(url.lastPathComponent)? Existing values may be replaced.", action: "Import Settings") else { return }
+            for (key, value) in dict where key.hasPrefix("settings.") {
                 UserDefaults.standard.setValue(value, forKey: key)
             }
         }

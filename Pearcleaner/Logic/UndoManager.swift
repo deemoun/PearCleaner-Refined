@@ -59,6 +59,10 @@ class FileManagerUndo {
         return true
     }
 
+    private func quotedPath(_ path: String) -> String {
+        "'" + path.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+
     func deleteFiles(at urls: [URL], isCLI: Bool = false, bundleName: String? = nil) -> Bool {
         // Filter out invalid/dangerous paths before deletion
         let validURLs = urls.filter { validatePath($0.path) }
@@ -101,12 +105,13 @@ class FileManagerUndo {
             }
         }
 
-        let bundleFolderName = "\(folderName)_\(timestamp)"
+        let safeName = folderName.replacingOccurrences(of: "/", with: "-")
+        let bundleFolderName = "\(safeName)_\(timestamp)_\(UUID().uuidString)"
         let bundleFolderPath = (trashPath as NSString).appendingPathComponent(bundleFolderName)
         let bundleFolderURL = URL(fileURLWithPath: bundleFolderPath)
 
         // Create the bundle folder first
-        let createFolderCommand = "/bin/mkdir -p \"\(bundleFolderPath)\""
+        let createFolderCommand = "/bin/mkdir \(quotedPath(bundleFolderPath))"
 
         let mvCommands = validURLs.map { file -> String in
             let baseName = file.lastPathComponent
@@ -126,13 +131,13 @@ class FileManagerUndo {
             let destinationURL = bundleFolderURL.appendingPathComponent(finalName)
             tempFilePairs.append((trashURL: destinationURL, originalURL: file))
 
-            let source = "\"\(file.path)\""
-            let destination = "\"\(destinationURL.path)\""
+            let source = quotedPath(file.path)
+            let destination = quotedPath(destinationURL.path)
             return "/bin/mv \(source) \(destination)"
-        }.joined(separator: " ; ")
+        }.joined(separator: " && ")
 
         // Combine folder creation and file moves
-        let finalCommands = "\(createFolderCommand) ; \(mvCommands)"
+        let finalCommands = "\(createFolderCommand) && \(mvCommands)"
         let filePairs = tempFilePairs
 
         if executeFileCommands(finalCommands, isCLI: isCLI, hasProtectedFiles: hasProtectedFiles) {
@@ -182,10 +187,10 @@ class FileManagerUndo {
         }
 
         let commands = filePairs.map {
-            let source = "\"\($0.trashURL.path)\""
-            let destination = "\"\($0.originalURL.path)\""
+            let source = quotedPath($0.trashURL.path)
+            let destination = quotedPath($0.originalURL.path)
             return "/bin/mv \(source) \(destination)"
-        }.joined(separator: " ; ")
+        }.joined(separator: " && ")
 
         // Determine the bundle folder to clean up after restore
         var bundleFolderToRemove: String? = nil
@@ -199,7 +204,7 @@ class FileManagerUndo {
 
         // Add bundle folder cleanup command if we have one to remove
         let finalCommands = if let bundleFolder = bundleFolderToRemove {
-            "\(commands) ; /bin/rmdir \"\(bundleFolder)\""
+            "\(commands) && /bin/rmdir \(quotedPath(bundleFolder))"
         } else {
             commands
         }

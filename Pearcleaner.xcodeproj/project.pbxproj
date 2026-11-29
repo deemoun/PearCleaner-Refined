@@ -34,7 +34,6 @@
 		C77B90162AF19377009CC655 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77B90152AF19377009CC655 /* AppState.swift */; };
 		C77B90182AF19382009CC655 /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77B90172AF19382009CC655 /* AppCommands.swift */; };
 		C77B901A2AF1938F009CC655 /* Logic.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77B90192AF1938F009CC655 /* Logic.swift */; };
-		C78121662BC892A000BE06BD /* FinderOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78121652BC892A000BE06BD /* FinderOpen.swift */; };
 		C783F93A2E9039EB003450E7 /* PackageKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C783F9392E9039EB003450E7 /* PackageKit.framework */; };
 		C78733BF2E674510008615F2 /* FileWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78733BC2E674496008615F2 /* FileWatcher.swift */; };
 		C78D7B212D556F1A003DD49F /* AppPathsFetch.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78D7B202D556F16003DD49F /* AppPathsFetch.swift */; };
@@ -43,7 +42,6 @@
 		C7A6DBF12C9DD27200CFA042 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C7A6DBF02C9DD27200CFA042 /* Assets.xcassets */; };
 		C7BB99292E8AF1CB007BBB81 /* PluginsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BB99282E8AF1CB007BBB81 /* PluginsView.swift */; };
 		C7BB992F2E8B225F007BBB81 /* FileSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BB992E2E8B225F007BBB81 /* FileSearchView.swift */; };
-		C7BE91A82C9E37AB009FA129 /* FinderOpen.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C78121632BC892A000BE06BD /* FinderOpen.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C7C90DD32DA81C5D0056769A /* Lipo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C90DD22DA81C590056769A /* Lipo.swift */; };
 		C7CC10E42E94734E0057B7E2 /* ProcessEnv.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CC10E32E9473480057B7E2 /* ProcessEnv.swift */; };
 		C7D31D512AFF00F300C7ED9E /* Locations.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D31D502AFF00F300C7ED9E /* Locations.swift */; };
@@ -55,13 +53,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		C78121692BC892A000BE06BD /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C77B8FF82AF18E2E009CC655 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = C78121622BC892A000BE06BD;
-			remoteInfo = FinderOpen;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -90,17 +81,6 @@
 			dstSubfolderSpec = 1;
 			files = (
 			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		C781216C2BC892A000BE06BD /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				C7BE91A82C9E37AB009FA129 /* FinderOpen.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C7A27E7D2AFD65C400166168 /* CopyFiles */ = {
@@ -153,10 +133,6 @@
 		C77B90172AF19382009CC655 /* AppCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCommands.swift; sourceTree = "<group>"; };
 		C77B90192AF1938F009CC655 /* Logic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logic.swift; sourceTree = "<group>"; };
 		C77B90242AF2D796009CC655 /* Pearcleaner.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = Pearcleaner.entitlements; sourceTree = "<group>"; };
-		C78121632BC892A000BE06BD /* FinderOpen.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FinderOpen.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		C78121652BC892A000BE06BD /* FinderOpen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderOpen.swift; sourceTree = "<group>"; };
-		C78121672BC892A000BE06BD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		C78121682BC892A000BE06BD /* FinderOpen.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FinderOpen.entitlements; sourceTree = "<group>"; };
 		C783F9392E9039EB003450E7 /* PackageKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PackageKit.framework; path = ../../../../System/Library/PrivateFrameworks/PackageKit.framework; sourceTree = "<group>"; };
 		C786F1A72C29E599001B3800 /* Builds */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Builds; sourceTree = SOURCE_ROOT; };
 		C78733BC2E674496008615F2 /* FileWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileWatcher.swift; sourceTree = "<group>"; };
@@ -189,27 +165,6 @@
 			);
 			target = C77B8FFF2AF18E2E009CC655 /* Pearcleaner */;
 		};
-		C75E82E12E8C585D0090C3B1 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				AppGroupDefaults.swift,
-			);
-			target = C73545EF2D849A1B00A3DC0C /* PearcleanerHelper */;
-		};
-		C75E82E42E8C58620090C3B1 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				AppGroupDefaults.swift,
-			);
-			target = C77B8FFF2AF18E2E009CC655 /* Pearcleaner */;
-		};
-		C75E82E52E8C58620090C3B1 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				AppGroupDefaults.swift,
-			);
-			target = C78121622BC892A000BE06BD /* FinderOpen */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -236,7 +191,6 @@
 		C74649EE2E4800BB002D1C63 /* AppsView */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = AppsView; sourceTree = "<group>"; };
 		C74649EF2E480111002D1C63 /* Style */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C74649F02E480128002D1C63 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Style; sourceTree = "<group>"; };
 		C74649FA2E48076B002D1C63 /* Settings */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Settings; sourceTree = "<group>"; };
-		C75E82DD2E8C58380090C3B1 /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (C75E82E42E8C58620090C3B1 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C75E82E52E8C58620090C3B1 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C75E82E12E8C585D0090C3B1 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
 		C76073F32E3C1C2C003957A7 /* FilesView */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = FilesView; sourceTree = "<group>"; };
 		C783F8FD2E903707003450E7 /* FileSearch */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = FileSearch; sourceTree = "<group>"; };
 		C783F9492E903B53003450E7 /* PKG */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PKG; sourceTree = "<group>"; };
@@ -269,13 +223,6 @@
 				C7A2A4D92DDB95C4006E05E4 /* ArgumentParser in Frameworks */,
 				C783F93A2E9039EB003450E7 /* PackageKit.framework in Frameworks */,
 				C7736E4F2C49A44200917293 /* AlinFoundation in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		C78121602BC892A000BE06BD /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -344,10 +291,8 @@
 		C77B8FF72AF18E2E009CC655 = {
 			isa = PBXGroup;
 			children = (
-				C75E82DD2E8C58380090C3B1 /* Shared */,
 				C77B90022AF18E2E009CC655 /* Pearcleaner */,
 				C72893102AFD51EA00C8C1CD /* PearcleanerSentinel */,
-				C78121642BC892A000BE06BD /* FinderOpen */,
 				C73545F12D849A1B00A3DC0C /* PearcleanerHelper */,
 				C77B90012AF18E2E009CC655 /* Products */,
 				C72893162AFD531500C8C1CD /* Frameworks */,
@@ -359,7 +304,6 @@
 			children = (
 				C77B90002AF18E2E009CC655 /* Pearcleaner.app */,
 				C728930F2AFD51EA00C8C1CD /* PearcleanerSentinel */,
-				C78121632BC892A000BE06BD /* FinderOpen.appex */,
 				C73545F02D849A1B00A3DC0C /* PearcleanerHelper */,
 			);
 			name = Products;
@@ -400,18 +344,6 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		C78121642BC892A000BE06BD /* FinderOpen */ = {
-			isa = PBXGroup;
-			children = (
-				C78121652BC892A000BE06BD /* FinderOpen.swift */,
-				C78121672BC892A000BE06BD /* Info.plist */,
-				C78121682BC892A000BE06BD /* FinderOpen.entitlements */,
-				C7A6DBF02C9DD27200CFA042 /* Assets.xcassets */,
-				C7149E782E68DE7E00A15356 /* Localizable.xcstrings */,
-			);
-			path = FinderOpen;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -448,7 +380,6 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C73545F12D849A1B00A3DC0C /* PearcleanerHelper */,
-				C75E82DD2E8C58380090C3B1 /* Shared */,
 			);
 			name = PearcleanerHelper;
 			packageProductDependencies = (
@@ -466,14 +397,12 @@
 				C77B8FFD2AF18E2E009CC655 /* Frameworks */,
 				C77B8FFE2AF18E2E009CC655 /* Resources */,
 				C7A27E7D2AFD65C400166168 /* CopyFiles */,
-				C781216C2BC892A000BE06BD /* Embed Foundation Extensions */,
 				C7B3AB0B2D83910400D829C5 /* CopyFiles */,
 				C73545FA2D849B6900A3DC0C /* CopyFiles */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				C781216A2BC892A000BE06BD /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C71B87562EF49C58009C5B07 /* TCC */,
@@ -499,23 +428,6 @@
 			productReference = C77B90002AF18E2E009CC655 /* Pearcleaner.app */;
 			productType = "com.apple.product-type.application";
 		};
-		C78121622BC892A000BE06BD /* FinderOpen */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = C781216F2BC892A000BE06BD /* Build configuration list for PBXNativeTarget "FinderOpen" */;
-			buildPhases = (
-				C781215F2BC892A000BE06BD /* Sources */,
-				C78121602BC892A000BE06BD /* Frameworks */,
-				C78121612BC892A000BE06BD /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = FinderOpen;
-			productName = FinderOpen;
-			productReference = C78121632BC892A000BE06BD /* FinderOpen.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -535,9 +447,6 @@
 					};
 					C77B8FFF2AF18E2E009CC655 = {
 						CreatedOnToolsVersion = 15.0.1;
-					};
-					C78121622BC892A000BE06BD = {
-						CreatedOnToolsVersion = 15.3;
 					};
 				};
 			};
@@ -580,7 +489,6 @@
 			targets = (
 				C77B8FFF2AF18E2E009CC655 /* Pearcleaner */,
 				C728930E2AFD51EA00C8C1CD /* PearcleanerSentinel */,
-				C78121622BC892A000BE06BD /* FinderOpen */,
 				C73545EF2D849A1B00A3DC0C /* PearcleanerHelper */,
 			);
 		};
@@ -594,15 +502,6 @@
 				C770B6ED2E78DF9D005A0ABD /* Glass.icon in Resources */,
 				C74206E52E79E47400BDDB6A /* Assets.xcassets in Resources */,
 				C7F8436B2CBF066F00E3E30A /* Localizable.xcstrings in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		C78121612BC892A000BE06BD /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				C7149E792E68DE7E00A15356 /* Localizable.xcstrings in Resources */,
-				C7A6DBF12C9DD27200CFA042 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -660,22 +559,9 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C781215F2BC892A000BE06BD /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				C78121662BC892A000BE06BD /* FinderOpen.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		C781216A2BC892A000BE06BD /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = C78121622BC892A000BE06BD /* FinderOpen */;
-			targetProxy = C78121692BC892A000BE06BD /* PBXContainerItemProxy */;
-		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -951,7 +837,6 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSSystemAdministrationUsageDescription = "Pearcleaner requires full disk access to be able to delete files in locations with no permission";
-				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "Pearcleaner requires this permission for the Finder Extension";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -1015,7 +900,6 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSSystemAdministrationUsageDescription = "Pearcleaner requires full disk access to be able to delete files in locations with no permission";
-				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "Pearcleaner requires this permission for the Finder Extension";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -1043,83 +927,6 @@
 					"$(inherited)",
 					"$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks",
 				);
-			};
-			name = Release;
-		};
-		C781216D2BC892A000BE06BD /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APP_BUILD = "$(APP_BUILD)";
-				APP_VERSION = "$(APP_VERSION)";
-				CODE_SIGN_ENTITLEMENTS = FinderOpen/FinderOpen.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
-				CODE_SIGN_STYLE = Manual;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = "$(APP_BUILD)";
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BK8443AXLU;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FinderOpen/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = FinderOpen;
-				INFOPLIST_KEY_LSApplicationCategoryType = "";
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				ARCHS = arm64;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = "$(APP_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.alienator88.Pearcleaner.FinderOpen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Pearcleaner Finder Extension";
-				REGISTER_APP_GROUPS = YES;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		C781216E2BC892A000BE06BD /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APP_BUILD = "$(APP_BUILD)";
-				APP_VERSION = "$(APP_VERSION)";
-				CODE_SIGN_ENTITLEMENTS = FinderOpen/FinderOpen.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
-				CODE_SIGN_STYLE = Manual;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = "$(APP_BUILD)";
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BK8443AXLU;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GCC_OPTIMIZATION_LEVEL = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FinderOpen/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = FinderOpen;
-				INFOPLIST_KEY_LSApplicationCategoryType = "";
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				ARCHS = arm64;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = "$(APP_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.alienator88.Pearcleaner.FinderOpen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Pearcleaner Finder Extension";
-				REGISTER_APP_GROUPS = YES;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -1158,15 +965,6 @@
 			buildConfigurations = (
 				C77B90102AF18E2F009CC655 /* Debug */,
 				C77B90112AF18E2F009CC655 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		C781216F2BC892A000BE06BD /* Build configuration list for PBXNativeTarget "FinderOpen" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				C781216D2BC892A000BE06BD /* Debug */,
-				C781216E2BC892A000BE06BD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

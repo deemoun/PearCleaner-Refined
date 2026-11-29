@@ -529,6 +529,7 @@ struct PluginsView: View {
 
 
     private func removePlugin(_ plugin: PluginInfo) {
+        guard confirmOperation("Move to Trash?", message: "Move \(plugin.path) to the Trash?", action: "Move to Trash") else { return }
         Task {
             await performPluginRemoval(plugin)
         }
@@ -570,6 +571,7 @@ struct PluginsView: View {
     private func deleteSelectedItems() {
         let pluginsToDelete = allPlugins.filter { selectedPlugins.contains($0.id) }
         let urlsToDelete = pluginsToDelete.map { URL(fileURLWithPath: $0.path) }
+        guard confirmOperation("Move to Trash?", message: "Move \(urlsToDelete.count) selected plugins to the Trash?", action: "Move to Trash") else { return }
 
         Task {
             GlobalConsoleManager.shared.appendOutput("Starting deletion of \(pluginsToDelete.count) selected plugin(s)...\n", source: CurrentPage.plugins.title)
@@ -1441,6 +1443,7 @@ struct AudioPluginRowView: View {
     }
 
     private func deletePluginAndRelatedFiles() {
+        guard confirmOperation("Move to Trash?", message: "Move \(plugin.path) and the selected related files to the Trash?", action: "Move to Trash") else { return }
         isPerformingAction = true
 
         Task {
@@ -1487,6 +1490,7 @@ struct AudioPluginRowView: View {
     }
 
     private func deleteRelatedFile(_ file: FileSearchResult) {
+        guard confirmOperation("Move to Trash?", message: "Move \(file.url.path) to the Trash?", action: "Move to Trash") else { return }
         Task {
             let success = await withCheckedContinuation { continuation in
                 DispatchQueue.global(qos: .userInitiated).async {

@@ -258,7 +258,7 @@ struct ExtraOptions: View {
                         showCustomAlert(title: title, message: message, style: .informational, onOk: {
                             Task {
                                 // Kill app if running before lipo'ing to prevent corruption
-                                await killApp(appId: appState.appInfo.bundleIdentifier)
+                                killApp(appId: appState.appInfo.bundleIdentifier)
                                 let _ = thinAppBundleArchitecture(at: appState.appInfo.path, of: appState.appInfo.arch)
                             }
                         })
