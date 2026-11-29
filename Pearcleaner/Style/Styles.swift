@@ -620,86 +620,44 @@ struct TahoeToolbarItem<Content: View>: ToolbarContent {
 }
 
 
-struct ifGlassAvailable: ViewModifier {
-    @AppStorage("settings.general.glassEffect") private var glassEffect: String = "Regular"
+enum PanelGlassStyle: String, CaseIterable {
+    case regular = "Regular"
+    case clear = "Clear"
+    case solid = "Solid"
+}
+
+private struct PanelGlass: ViewModifier {
+    var sidebar = false
+    @AppStorage("settings.general.glassEffect") private var style: PanelGlassStyle = .regular
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
-        if #available(macOS 26.0, *) {
-            content
-                .glassEffect(glassEffect == "Regular" ? .regular : .clear, in: .rect(cornerRadius: 20))
-        }
-        else {
-            content
-        }
+        let solid = reduceTransparency || style == .solid
+        let shape = RoundedRectangle(cornerRadius: 20)
+        content
+            .background {
+                if solid {
+                    shape.fill(Color(nsColor: .windowBackgroundColor))
+                } else if sidebar && style == .clear {
+                    shape.fill(.ultraThinMaterial).opacity(0.7)
+                }
+            }
+            .glassEffect(solid ? .identity : (style == .clear ? .clear : .regular), in: shape)
+            .overlay {
+                if sidebar && colorScheme == .light {
+                    shape.strokeBorder(ThemeColors.shared(for: colorScheme).primaryText.opacity(0.2))
+                        .allowsHitTesting(false)
+                }
+            }
     }
 }
 
 extension View {
-    func ifGlass() -> some View {
-        self.modifier(ifGlassAvailable())
-    }
-}
-
-
-struct ifGlassAvailableMain: ViewModifier {
-    @AppStorage("settings.general.glassEffect") private var glassEffect: String = "Regular"
-    @AppStorage("settings.general.glass") private var glass: Bool = false
-    @Environment(\.colorScheme) var colorScheme
-
-    func body(content: Content) -> some View {
-        if #available(macOS 26.0, *) {
-            content
-                .glassEffect(glassEffect == "Regular" ? .regular : .clear, in: .rect(cornerRadius: 20))
-        }
-        else {
-            content
-                .background(backgroundView(color: ThemeColors.shared(for: colorScheme).secondaryBG, glass: glass))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 8)
-                        .strokeBorder(ThemeColors.shared(for: colorScheme).primaryText.opacity(0.2), lineWidth: 1)
-                }
-        }
-    }
-}
-
-extension View {
-    func ifGlassMain() -> some View {
-        self.modifier(ifGlassAvailableMain())
-    }
-}
-
-
-struct ifGlassAvailableSidebar: ViewModifier {
-    @Environment(\.colorScheme) var colorScheme
-    @AppStorage("settings.general.glassEffect") private var glassEffect: String = "Regular"
-
-    func body(content: Content) -> some View {
-        if #available(macOS 26.0, *) {
-            content
-                .background(.ultraThinMaterial.opacity(glassEffect == "Regular" ? 0 : 0.7))
-                .glassEffect(glassEffect == "Regular" ? .regular : .clear, in: .rect(cornerRadius: 20))
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 20)
-                        .strokeBorder(ThemeColors.shared(for: colorScheme).primaryText.opacity(0.2), lineWidth: colorScheme == .light ? 1 : 0)
-                }
-        }
-        else {
-            content
-                .background(.ultraThinMaterial)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 8)
-                        .strokeBorder(ThemeColors.shared(for: colorScheme).primaryText.opacity(0.2), lineWidth: 1)
-                }
-        }
-    }
-}
-
-extension View {
+    func ifGlass() -> some View { modifier(PanelGlass()) }
+    func ifGlassMain() -> some View { modifier(PanelGlass()) }
     func ifGlassSidebar() -> some View {
-        self.modifier(ifGlassAvailableSidebar())
+        modifier(PanelGlass(sidebar: true)).clipShape(RoundedRectangle(cornerRadius: 20))
     }
 }
 

@@ -18,8 +18,7 @@ struct InterfaceSettingsTab: View {
     @EnvironmentObject var permissionManager: PermissionManager
     @EnvironmentObject var fsm: FolderSettingsManager
     @Environment(\.colorScheme) var colorScheme
-    @AppStorage("settings.general.glass") private var glass: Bool = false
-    @AppStorage("settings.general.glassEffect") private var glassEffect: String = "Regular"
+    @AppStorage("settings.general.glassEffect") private var glassEffect: PanelGlassStyle = .regular
     @AppStorage("settings.interface.animationEnabled") private var animationEnabled: Bool = true
     @AppStorage("settings.interface.minimalist") private var minimalEnabled: Bool = true
     @AppStorage("settings.interface.scrollIndicators") private var scrollIndicators: Bool = false
@@ -39,52 +38,17 @@ struct InterfaceSettingsTab: View {
                          content: {
                 VStack {
 
-                    if #unavailable(macOS 26.0) {
-                        HStack(spacing: 0) {
-                            Image(systemName: glass ? "cube.transparent" : "cube.transparent.fill")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 15, height: 15)
-                                .padding(.trailing)
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text("Transparent sidebar")
-                                    .font(.callout)
-                                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                            }
-                            Spacer()
-                            Toggle(isOn: $glass, label: {
-                            })
-                            .toggleStyle(SettingsToggle())
+                    HStack {
+                        Image(systemName: "cube.transparent")
+                            .accessibilityHidden(true)
+                        Picker("Panel appearance", selection: $glassEffect) {
+                            Text("Regular glass").tag(PanelGlassStyle.regular)
+                            Text("Clear glass").tag(PanelGlassStyle.clear)
+                            Text("Solid").tag(PanelGlassStyle.solid)
                         }
-                        .padding(5)
-                    } else {
-                        HStack(spacing: 0) {
-                            Image(systemName: "cube.transparent")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 15, height: 15)
-                                .padding(.trailing)
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text("Glass Effect")
-                                    .font(.callout)
-                                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                            }
-                            Spacer()
-                            Picker(selection: $glassEffect) {
-                                Text("Regular")
-                                    .tag("Regular")
-                                Text("Clear")
-                                    .tag("Clear")
-                            } label: { EmptyView() }
-                                .buttonStyle(.borderless)
-                        }
-                        .padding(5)
+                        .help("Choose a surface for Refined’s panels. Reduce Transparency uses solid panels.")
                     }
-
-
-
+                    .padding(5)
 
                     HStack(spacing: 0) {
                         Image(systemName: animationEnabled ? "play" : "play.slash")
