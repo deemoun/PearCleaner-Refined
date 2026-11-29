@@ -69,7 +69,7 @@ class AppState: ObservableObject {
                 if let index = self.sortedApps.firstIndex(where: { $0.path == appInfo.path }) {
                     var updatedAppInfo = self.sortedApps[index]
                     updatedAppInfo.bundleSize = calculatedSize
-                    updatedAppInfo.arch = isOSArm() ? .arm : .intel
+                    updatedAppInfo.arch = .arm
                     self.sortedApps[index] = updatedAppInfo
                 }
             }

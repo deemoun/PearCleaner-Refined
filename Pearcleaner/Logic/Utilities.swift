@@ -332,7 +332,7 @@ func thinAppBundleArchitecture(at appBundlePath: URL, of arch: Arch, multi: Bool
                     var updatedAppInfo = AppState.shared.appInfo
                     updatedAppInfo.bundleSize = newSize
                     updatedAppInfo.fileSize[AppState.shared.appInfo.path] = newFileSize
-                    updatedAppInfo.arch = isOSArm() ? .arm : .intel
+                    updatedAppInfo.arch = .arm
                     // Replace the whole appInfo object
                     AppState.shared.appInfo = updatedAppInfo
 
@@ -356,7 +356,7 @@ func thinAppBundleArchitecture(at appBundlePath: URL, of arch: Arch, multi: Bool
                 if let index = AppState.shared.sortedApps.firstIndex(where: { $0.path == appBundlePath }) {
                     var updatedAppInfo = AppState.shared.sortedApps[index]
                     updatedAppInfo.bundleSize = calculatedSize
-                    updatedAppInfo.arch = isOSArm() ? .arm : .intel
+                    updatedAppInfo.arch = .arm
                     AppState.shared.sortedApps[index] = updatedAppInfo
                 }
             }
@@ -607,11 +607,7 @@ extension URL {
 extension View {
     @ViewBuilder
     func removeSidebarToggle() -> some View {
-        if #available(macOS 14.0, *) {
-            self.toolbar(removing: .sidebarToggle)
-        } else {
-            self
-        }
+        self.toolbar(removing: .sidebarToggle)
     }
 }
 
@@ -765,13 +761,7 @@ func getSystemDebugString() -> String {
     let pcBundleID = Bundle.main.bundleIdentifier ?? "unknown"
 
     // Architecture info
-    #if arch(arm64)
     let archRunning = "arm64 (Apple Silicon)"
-    #elseif arch(x86_64)
-    let archRunning = "x86_64 (Intel)"
-    #else
-    let archRunning = "unknown"
-    #endif
 
     // Memory info
     let physicalMemory = processInfo.physicalMemory

@@ -558,24 +558,12 @@ func backgroundView(color: Color, glass: Bool = false) -> some View {
 
 struct preTahoeSidebar: ViewModifier {
     @Environment(\.colorScheme) var colorScheme
-    @AppStorage("settings.general.glass") private var glass: Bool = false
 
     func body(content: Content) -> some View {
-        if #available(macOS 26.0, *) {
-            content
-                .background {
-                    LinearGradient(colors: [ThemeColors.shared(for: colorScheme).secondaryBG, ThemeColors.shared(for: colorScheme).primaryBG], startPoint: .leading, endPoint: .trailing)
-                }
-        } else {
-            content
-                .background(backgroundView(color: ThemeColors.shared(for: colorScheme).secondaryBG, glass: glass))
-                .overlay(
-                    Rectangle()
-                        .fill(ThemeColors.shared(for: colorScheme).primaryText.opacity(0.1))
-                        .frame(width: 1)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                )
-        }
+        content
+            .background {
+                LinearGradient(colors: [ThemeColors.shared(for: colorScheme).secondaryBG, ThemeColors.shared(for: colorScheme).primaryBG], startPoint: .leading, endPoint: .trailing)
+            }
     }
 }
 
@@ -593,27 +581,15 @@ struct TahoeToolbarItem<Content: View>: ToolbarContent {
 
     var body: some ToolbarContent {
         if isGroup {
-            if #available(macOS 26.0, *) {
-                ToolbarItemGroup(placement: placement) { content() }
+            ToolbarItemGroup(placement: placement) { content() }
+                .sharedBackgroundVisibility(.hidden)
+        } else {
+            if let id {
+                ToolbarItem(id: id, placement: placement) { content() }
                     .sharedBackgroundVisibility(.hidden)
             } else {
-                ToolbarItemGroup(placement: placement) { content() }
-            }
-        } else {
-            if #available(macOS 26.0, *) {
-                if let id {
-                    ToolbarItem(id: id, placement: placement) { content() }
-                        .sharedBackgroundVisibility(.hidden)
-                } else {
-                    ToolbarItem(placement: placement) { content() }
-                        .sharedBackgroundVisibility(.hidden)
-                }
-            } else {
-                if let id {
-                    ToolbarItem(id: id, placement: placement) { content() }
-                } else {
-                    ToolbarItem(placement: placement) { content() }
-                }
+                ToolbarItem(placement: placement) { content() }
+                    .sharedBackgroundVisibility(.hidden)
             }
         }
     }

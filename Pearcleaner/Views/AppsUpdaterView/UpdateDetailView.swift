@@ -115,17 +115,10 @@ struct UpdateDetailView: View {
 
                             // Pre-release indicator (Sparkle only)
                             if app.source == .sparkle && app.isPreRelease {
-                                if #available(macOS 14.0, *) {
-                                    Image(systemName: "flask.fill")
-                                        .font(.title3)
-                                        .foregroundStyle(.green)
-                                        .help("Pre-release")
-                                } else {
-                                    Image(systemName: "testtube.2")
-                                        .font(.title3)
-                                        .foregroundStyle(.green)
-                                        .help("Pre-release")
-                                }
+                                Image(systemName: "flask.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(.green)
+                                    .help("Pre-release")
                             }
 
                             // App Store button (App Store only)

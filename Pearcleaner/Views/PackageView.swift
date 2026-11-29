@@ -319,31 +319,26 @@ struct PackageView: View {
     private func loadBOMFiles(for packageId: String) async -> [String] {
         return await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
-                if #available(macOS 10.5, *) {
-                    // Find the package by ID
-                    guard let package = self.packages.first(where: { $0.packageId == packageId }) else {
-                        continuation.resume(returning: [])
-                        return
-                    }
-
-                    // Get all receipts to find the one matching this package ID
-                    let receipts = PKGManager.getAllPackages(volume: "/")
-                    guard let receipt = receipts.first(where: { ($0.packageIdentifier() as? String) == packageId }) else {
-                        continuation.resume(returning: [])
-                        return
-                    }
-
-                    // Use PKG API to get files from BOM
-                    let files = PKGManager.getPackageFiles(receipt: receipt, installLocation: package.installLocation)
-
-                    // Filter out app bundle internals, keep only top-level .app paths
-                    let filteredFiles = filterAppBundleInternals(files)
-
-                    continuation.resume(returning: filteredFiles)
-                } else {
-                    // Fallback for older macOS
+                // Find the package by ID
+                guard let package = self.packages.first(where: { $0.packageId == packageId }) else {
                     continuation.resume(returning: [])
+                    return
                 }
+
+                // Get all receipts to find the one matching this package ID
+                let receipts = PKGManager.getAllPackages(volume: "/")
+                guard let receipt = receipts.first(where: { ($0.packageIdentifier() as? String) == packageId }) else {
+                    continuation.resume(returning: [])
+                    return
+                }
+
+                // Use PKG API to get files from BOM
+                let files = PKGManager.getPackageFiles(receipt: receipt, installLocation: package.installLocation)
+
+                // Filter out app bundle internals, keep only top-level .app paths
+                let filteredFiles = filterAppBundleInternals(files)
+
+                continuation.resume(returning: filteredFiles)
             }
         }
     }
@@ -370,20 +365,15 @@ struct PackageView: View {
     private func loadPackagesFromPKGAPI() async -> [PackageInfo] {
         return await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
-                if #available(macOS 10.5, *) {
-                    // Use private PKG API to get all receipts
-                    let receipts = PKGManager.getAllPackages(volume: "/")
+                // Use private PKG API to get all receipts
+                let receipts = PKGManager.getAllPackages(volume: "/")
 
-                    // Convert receipts to PackageInfo objects
-                    let packages = receipts.compactMap { receipt in
-                        PKGManager.getPackageInfo(from: receipt)
-                    }
-
-                    continuation.resume(returning: packages)
-                } else {
-                    // Fallback for older macOS (shouldn't happen)
-                    continuation.resume(returning: [])
+                // Convert receipts to PackageInfo objects
+                let packages = receipts.compactMap { receipt in
+                    PKGManager.getPackageInfo(from: receipt)
                 }
+
+                continuation.resume(returning: packages)
             }
         }
     }

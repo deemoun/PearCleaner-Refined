@@ -110,11 +110,7 @@ func recursivelyThinBundle(at path: URL, dryRun: Bool = false) -> (success: Bool
                                 do {
                                     if let sizes = try getArchitectureSliceSizes(from: fileURL.path) {
                                         totalPreSize += preSize
-#if arch(arm64)
                                         let removedSize = UInt64(sizes.intel)
-#else
-                                        let removedSize = UInt64(sizes.arm)
-#endif
                                         let estimatedPostSize = preSize > removedSize ? preSize - removedSize : preSize
                                         totalPostSize += estimatedPostSize
                                         processedFiles.append(fileURL.path)
@@ -239,14 +235,6 @@ public func isExecutableBinary(_ url: URL) -> Bool {
 
 // Helper function to thin a binary using Mach-O APIs
 public func thinBinaryUsingMachO(executablePath: String) -> Bool {
-    // Determine the target architecture based on the current OS
-    var targetArch: String
-#if arch(arm64)
-    targetArch = "arm64"
-#else
-    targetArch = "x86_64"
-#endif
-
     // Find the app bundle path by searching up the directory tree
     let executableURL = URL(fileURLWithPath: executablePath)
     let appBundlePath = findAppBundlePath(from: executableURL)
@@ -298,7 +286,7 @@ public func thinBinaryUsingMachO(executablePath: String) -> Bool {
                 }
 
                 let cpuType = arch.cpuType
-                if (targetArch == "arm64" && cpuType == 0x100000C) || (targetArch == "x86_64" && cpuType == 0x01000007) {
+                if cpuType == UInt32(CPU_TYPE_ARM64) {
                     foundArch = arch
                     break
                 }
@@ -307,7 +295,6 @@ public func thinBinaryUsingMachO(executablePath: String) -> Bool {
             }
 
             guard let targetArchData = foundArch else {
-    //            printOS("Mach-O Error: Target architecture \(targetArch) not found in binary.")
                 return false
             }
 
