@@ -26,7 +26,7 @@ Run `./scripts/test.sh` for the non-destructive cleanup tests. Fixtures live in 
 
 ### Draft releases
 
-Pull requests and pushes to main run the tests on a GitHub-hosted Mac. To build a release, open **Actions → Refined CI → Run workflow**, select **main**, and enter a new tag such as `v6.0.0`. The workflow tests again on the release Mac, builds with signing disabled, and attaches one ZIP containing `Refined.app` to a draft. Publishing is manual.
+To create a draft, sign in as `deemoun`, open **Actions → Refined CI → Run workflow**, select **main**, and enter an unused release tag. The workflow runs only on manual dispatch. Both the original run and any rerun require the `deemoun` account to execute the release job. It tests, builds with signing disabled, and attaches `Refined-macOS27-arm64-unsigned.zip` to a draft for review. Publishing is manual.
 
 The release job requires a self-hosted Apple Silicon runner labeled `macos-27` with macOS 27, Xcode 27 at `/Applications/Xcode.app` selected as the developer directory, and the GitHub CLI on PATH. Only manual runs from main use this runner.
 
