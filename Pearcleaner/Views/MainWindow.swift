@@ -34,8 +34,12 @@ struct MainWindow: View {
     @State private var isFullscreen = false
 
     // Badges
+    @ObservedObject private var helperManager = HelperToolManager.shared
+    @AppStorage("settings.interface.helperNoticeDismissed") private var helperNoticeDismissed = false
+    @AppStorage("settings.interface.badgeOverlaysEnabled") private var badgeOverlaysEnabled = true
     @State private var showUpdateView = false
     @State private var showFeatureView = false
+    @AppStorage("settings.interface.permissionNoticeDismissed") private var permissionNoticeDismissed = false
     @State private var showPermissionList = false
     @State private var glowRadius = 0.0
 
@@ -187,6 +191,28 @@ struct MainWindow: View {
                 consoleStateData = encoded
             }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            let showHelper = helperManager.shouldShowHelperBadge && !helperNoticeDismissed
+            let showPermissions = permissionManager.shouldShowPermissionWarning && !permissionNoticeDismissed
+            if badgeOverlaysEnabled && (showHelper || showPermissions) {
+                HStack(spacing: 8) {
+                    Spacer()
+                    if showHelper {
+                        reminder("Helper settings", icon: "gearshape.fill", tint: .teal, dismissLabel: "Dismiss helper reminder") {
+                            openAppSettingsWindow(tab: .helper, updater: updater)
+                        } dismiss: { helperNoticeDismissed = true }
+                    }
+                    if showPermissions {
+                        reminder("Full Disk Access", icon: "lock.shield.fill", tint: .orange, dismissLabel: "Dismiss permission reminder") {
+                            showPermissionList = true
+                        } dismiss: { permissionNoticeDismissed = true }
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 5)
+            }
+        }
+        .sheet(isPresented: $showPermissionList) { PermissionsSheetView() }
         .toolbar {
             TahoeToolbarItem(placement: .navigation, isGroup: true) {
 
@@ -289,30 +315,42 @@ struct MainWindow: View {
                     .sheet(isPresented: $showFeatureView) {
                         updater.getAnnouncementView()
                     }
-                } else if permissionManager.shouldShowPermissionWarning {
-                    noticeButton(
-                        image: "lock.slash.fill",
-                        color: .red,
-                        help: "Permissions Missing"
-                    ) {
-                        showPermissionList.toggle()
-                    }
-                    .sheet(isPresented: $showPermissionList) {
-                        PermissionsSheetView()
-                    }
-                } else if HelperToolManager.shared.shouldShowHelperBadge {
-                    noticeButton(
-                        image: "gear",
-                        color: .orange,
-                        help: "Helper Not Installed"
-                    ) {
-                        openAppSettingsWindow(tab: .helper, updater: updater)
-                    }
                 }
 
             }
 
         }
+    }
+
+    private func reminder(_ title: LocalizedStringKey, icon: String, tint: Color, dismissLabel: LocalizedStringKey,
+                          action: @escaping () -> Void, dismiss: @escaping () -> Void) -> some View {
+        HStack(spacing: 0) {
+            Button(action: action) {
+                Label {
+                    Text(title).foregroundStyle(.primary)
+                } icon: {
+                    Image(systemName: icon).foregroundStyle(tint)
+                }
+                .padding(.leading, 10)
+                .padding(.trailing, 7)
+                .frame(minHeight: 28)
+                .contentShape(Rectangle())
+            }
+            Divider().frame(height: 12)
+            Button(action: dismiss) {
+                Image(systemName: "xmark")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 26, height: 28)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text(dismissLabel))
+            .help(Text(dismissLabel))
+        }
+        .font(.callout.weight(.medium))
+        .buttonStyle(.plain)
+        .background(tint.opacity(0.12), in: Capsule())
+        .overlay { Capsule().strokeBorder(tint.opacity(0.4)).allowsHitTesting(false) }
     }
 
     @ViewBuilder
