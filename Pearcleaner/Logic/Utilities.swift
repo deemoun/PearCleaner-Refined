@@ -27,6 +27,9 @@ func ifOSBelow(macOS major: Int, _ minor: Int = 0, _ patch: Int = 0) -> Bool {
 func confirmOperation(_ title: String, message: String, action: String) -> Bool {
     let alert = NSAlert()
     alert.alertStyle = .warning
+    if action == "Move to Trash" {
+        alert.icon = NSImage(systemSymbolName: "trash.fill", accessibilityDescription: action)
+    }
     alert.messageText = title
     alert.informativeText = message
     let cancel = alert.addButton(withTitle: String(localized: "Cancel"))
