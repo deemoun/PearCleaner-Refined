@@ -74,14 +74,6 @@ For a problem specific to this fork, include your macOS version, Xcode version, 
 
 This fork supports Apple Silicon Macs running macOS 27.x Golden Gate.
 
-## Translations
-If you are able to contribute to translations for the app, please see this discussion: https://github.com/deemoun/PearCleaner-Refined/pulls
-
 ## License and credits
 
 Refined is based on Pearcleaner by Alin Lupascu (alienator88). The fork retains the upstream Apache 2.0 license with the Commons Clause condition. The app includes the full license in its Resources folder. [License and attribution](LICENSE.md)
-
-## Thanks
-
-- Much appreciation to [Freemacsoft's AppCleaner](https://freemacsoft.net/appcleaner/) and [Sun Knudsen's app-cleaner script](https://github.com/sunknudsen/guides/tree/main/archive/how-to-clean-uninstall-macos-apps-using-appcleaner-open-source-alternative) for the inspiration
-- [DharsanB](https://github.com/dharsanb) for sponsoring the upstream author’s Apple Developer account
