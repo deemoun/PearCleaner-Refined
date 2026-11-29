@@ -33,7 +33,7 @@ struct AboutSettingsTab: View {
                 }
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 
-                Text("PearCleaner Refined by deemoun · Based on Pearcleaner by Alin Lupascu").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.footnote)
+                Text("PearCleaner Refined by Dmitry Yarygin · Based on Pearcleaner by Alin Lupascu").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.footnote)
 
             }
             .padding(.vertical, 50)
