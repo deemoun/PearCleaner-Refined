@@ -52,7 +52,8 @@ private func getCurrentOSCodename() -> String {
     case 13: return "ventura"
     case 14: return "sonoma"
     case 15: return "sequoia"
-    case 26...: return "tahoe"
+    case 26: return "tahoe"
+    case 27...: return "golden_gate"
     default: return "ventura" // fallback for unsupported versions
     }
 }

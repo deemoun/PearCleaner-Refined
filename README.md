@@ -1,52 +1,28 @@
-# Pearcleaner
+# PearCleaner-Refined
 
-### Website
-The only legitimate website owned by me is https://itsalin.com. Anything else offering Pearcleaner downloads is either a scam or not affiliated with me.
-More details [HERE](https://www.reddit.com/r/macapps/comments/1ucstzy/psa_pearcleanercom_is_a_fake_site_pushing_macos/).
+PearCleaner-Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). Its focus is keeping Pearcleaner useful on modern Macs as macOS, Xcode, and Homebrew evolve. The first changes correct Homebrew package lookups on macOS 27 and let Xcode build the app from any checkout location.
 
-### Project Status: On Hold
-> As you may have noticed, development on the app has basically stopped since end of 2025, so I wanted to provide some context.
->
-> Between a new job, joining a friend who is building a SaaS company, and other life priorities, I no longer have the time needed to actively maintain or continue development on the project.
->
-> Another major reason is that I previously relied on my work MacBook for development. After changing jobs, I no longer have access to a Mac device that I can use for personal development work, which means I’m currently unable to build, test, or release updates for the app.
->
-> Because of that, issue responses, feature work, PR reviews, and new releases are effectively on hold indefinitely for now.
->
-> The project is not abandoned entirely, and I’d still like to return to it someday if circumstances change. For now though, I want to be transparent that active development is no longer possible on my end.
->
-> Thank you to everyone who has used the app, reported issues, submitted ideas, or contributed. I genuinely appreciate all of the support the project has received.
+## Build from source
 
+Install the full Xcode app and open it once to finish setup. The steps below use Xcode installed in `/Applications`. The first build needs internet access to fetch the project's pinned Swift packages.
 
-<br>
+```sh
+git clone https://github.com/deemoun/PearCleaner-Refined.git
+cd PearCleaner-Refined
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+xcodebuild -project Pearcleaner.xcodeproj \
+  -scheme 'Pearcleaner Release' -configuration Release \
+  -derivedDataPath build -onlyUsePackageVersionsFromResolvedFile \
+  CODE_SIGNING_ALLOWED=NO clean build
+```
 
-<p align="center">
-<!--    <img src="https://github.com/alienator88/Pearcleaner/assets/91337119/165f6961-f4fc-4199-bc68-580bacff6eaf" align="center" width="128" height="128" /> -->
-   <img src="https://github.com/user-attachments/assets/62cd5fcb-92d3-4d3a-9664-161a7deabd46" align="center" width="160" height="160" />
+The unsigned app is at `build/Build/Products/Release/Pearcleaner.app`. To check that the executable starts:
 
-   <br />
-   <strong>Status: </strong>On Hold
-   <br />
-   <strong>Version: </strong>5.4.3
-   <br />
-   <a href="https://github.com/alienator88/Pearcleaner/releases"><strong>Download</strong></a>
-    · 
-   <a href="https://github.com/alienator88/Pearcleaner/commits">Commits</a>
-  </p>
-</p>
-</br>
+```sh
+./build/Build/Products/Release/Pearcleaner.app/Contents/MacOS/Pearcleaner --help
+```
 
-
-A free, source-available and fair-code licensed Mac app cleaner inspired by [Freemacsoft's AppCleaner](https://freemacsoft.net/appcleaner/) and [Sun Knudsen's Privacy Guides](https://github.com/sunknudsen/guides/tree/main/archive/how-to-clean-uninstall-macos-apps-using-appcleaner-open-source-alternative) post on his app-cleaner script.
-This project was born out of wanting to learn more on how macOS deals with app installation/uninstallation and getting more Swift experience. If you have suggestions I'm open to hearing them, submit a feature request!
-
-
-### Table of Contents:
-[Features](#features) | [Screenshots](#screenshots) | [Issues](#issues) | [Requirements](#requirements) | [Download](#getting-pearcleaner) | [Translations](#translations) | [License](#license) | [Thanks](#thanks) | [Other Apps](#other-apps)
-
-<br>
-
-
+The release build, command-line startup, and Homebrew version lookup have been verified on macOS 27.2.1 with Xcode 27.2. Finder integration, the privileged helper, and end-to-end package removal still need runtime testing.
 
 ## Features
 ### Core
@@ -78,15 +54,14 @@ This project was born out of wanting to learn more on how macOS deals with app i
 
 
 ## Issues
-> [!WARNING]
-> - When submitting issues, please use the appropriate issue template corresponding with your problem [HERE](https://github.com/alienator88/Pearcleaner/issues/new/choose)
-> - Issues with no template will be closed
-> - This is a personal/hobby app, therefore the project is fairly opinionated. Opinion-based requests (e.g., “the layout would look better this way”) will not be considered.
+For a problem specific to this fork, include your macOS version, Xcode version, and steps to reproduce it in a [pull request](https://github.com/deemoun/PearCleaner-Refined/pulls).
 
 ## Requirements
 > [!NOTE]
 > - Full Disk permission to search for files
 > - Privileged Helper to perform actions on system folders
+
+Upstream lists the following platform support. The fork’s macOS 27 checks are described above.
 
 | macOS Version | Codename | Supported |
 |---------------|----------|-----------|
@@ -97,22 +72,9 @@ This project was born out of wanting to learn more on how macOS deals with app i
 | TBD           | Beta     | ❌        |
 > Versions prior to macOS 13.0 are not supported due to missing Swift/SwiftUI APIs required by the app.
 
-## Getting Pearcleaner
+## Upstream downloads
 
-<details>
-  <summary>Releases</summary>
-
-Pre-compiled, always up-to-date versions are available from my [releases](https://github.com/alienator88/Pearcleaner/releases) page.
-</details>
-
-<details>
-  <summary>Homebrew</summary>
-
-You can add the app via Homebrew:
-```
-brew install --cask pearcleaner
-```
-</details>
+To install the original app, use the [upstream releases](https://github.com/alienator88/Pearcleaner/releases) or `brew install --cask pearcleaner`. For PearCleaner-Refined, follow the [build instructions](#build-from-source).
 
 ## Translations
 If you are able to contribute to translations for the app, please see this discussion: https://github.com/alienator88/Pearcleaner/discussions/137
@@ -124,9 +86,9 @@ If you are able to contribute to translations for the app, please see this discu
 ## Thanks
 
 - Much appreciation to [Freemacsoft's AppCleaner](https://freemacsoft.net/appcleaner/) and [Sun Knudsen's app-cleaner script](https://github.com/sunknudsen/guides/tree/main/archive/how-to-clean-uninstall-macos-apps-using-appcleaner-open-source-alternative) for the inspiration
-- [DharsanB](https://github.com/dharsanb) for sponsoring my Apple Developer account
+- [DharsanB](https://github.com/dharsanb) for sponsoring the upstream author’s Apple Developer account
 
-## Some of my apps
+## Other apps by the upstream author
 
 [Pearcleaner](https://github.com/alienator88/Pearcleaner) - An opensource app cleaner with privacy in mind
 
