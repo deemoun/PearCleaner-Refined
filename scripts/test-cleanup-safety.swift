@@ -42,6 +42,46 @@ enum CleanupSafetyTests {
         let inventory = try CleanupInventory.load(folders: [applications.path], entitlements: { _ in ["group.fixture"] })
         precondition(Set(inventory.map(\.appName)) == ["Short", "Pixelmator"])
         precondition(inventory.allSatisfy { $0.entitlements == ["group.fixture"] })
+        let fixtureHome = root.resolvingSymlinksInPath()
+        let id = "org.fixture.Pixelmator"
+        let pluginID = id + ".preview"
+        let target = inventory.first { $0.bundleIdentifier == id }!
+        let other = inventory.first { $0.bundleIdentifier != id }!
+        func addExtension(to bundle: URL, id: String) throws {
+            let contents = bundle.appendingPathComponent("Contents/PlugIns/Preview.appex/Contents")
+            try fileManager.createDirectory(at: contents, withIntermediateDirectories: true)
+            let data = try PropertyListSerialization.data(fromPropertyList: ["CFBundleIdentifier": id], format: .xml, options: 0)
+            try data.write(to: contents.appendingPathComponent("Info.plist"))
+        }
+        try addExtension(to: target.path, id: pluginID)
+        let container = fixtureHome.appendingPathComponent("Library/Containers/" + pluginID)
+        let recent = fixtureHome.appendingPathComponent(AppDataOwnership.recentRelativePath)
+        let list = recent.appendingPathComponent(id + ".sfl4")
+        try fileManager.createDirectory(at: container, withIntermediateDirectories: true)
+        try fileManager.createDirectory(at: recent, withIntermediateDirectories: true)
+        try Data("Recent documents fixture".utf8).write(to: list)
+        func policy(_ apps: [CleanupInventory]?) -> AppDataOwnership {
+            AppDataOwnership(app: target.path, bundleID: id, inventory: apps, home: fixtureHome)
+        }
+        let unique = policy(inventory)
+        precondition(unique.verified == [container.path, list.path])
+        precondition(unique.decision(for: container) == true && unique.decision(for: list) == true)
+        precondition(unique.decision(for: recent.appendingPathComponent(id + ".sfl4.bak")) == false)
+        precondition(unique.decision(for: container.appendingPathComponent("child")) == false)
+        precondition(CleanupSafety.protected(recent.deletingLastPathComponent(), home: fixtureHome.path))
+        precondition(CleanupSafety.protected(list, exclusions: [recent.path], home: fixtureHome.path))
+        precondition(policy(nil).verified.isEmpty)
+        let duplicate = CleanupInventory(path: other.path, bundleIdentifier: id, appName: "Copy", entitlements: [])
+        precondition(policy([target, duplicate]).verified.isEmpty)
+        try addExtension(to: other.path, id: pluginID)
+        precondition(policy(inventory).verified == [list.path])
+        try fileManager.removeItem(at: list)
+        try fileManager.createSymbolicLink(at: list, withDestinationURL: root)
+        precondition(unique.decision(for: list) == false && policy(inventory).verified.isEmpty)
+        try fileManager.removeItem(at: container)
+        try fileManager.createSymbolicLink(at: container, withDestinationURL: root)
+        precondition(policy([target]).verified.isEmpty)
+
         // Overlapping configured folders must not duplicate an installed app.
         let aliasFolder = url("Application Alias")
         try fileManager.createSymbolicLink(at: aliasFolder, withDestinationURL: applications)

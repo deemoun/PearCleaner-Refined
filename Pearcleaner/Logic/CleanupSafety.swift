@@ -18,6 +18,8 @@ enum CleanupSafety {
                      "Documents", "Public"].map { home + "/" + $0 }
         let paths = [url.standardizedFileURL.path, url.resolvingSymlinksInPath().standardizedFileURL.path]
         return paths.contains { path in
+            let recentRoot = URL(fileURLWithPath: home).appendingPathComponent(AppDataOwnership.recentRelativePath)
+            if recentRoot.pathComponents.map({ $0.lowercased() }).starts(with: URL(fileURLWithPath: path).pathComponents.map({ $0.lowercased() })) { return true }
             let parts = URL(fileURLWithPath: path).pathComponents.map { $0.lowercased() }
             if parts.contains("library"), let caches = parts.firstIndex(of: "caches"),
                caches + 1 < parts.count, parts[caches + 1].hasPrefix("com.apple.") { return true }
@@ -83,5 +85,90 @@ struct CleanupInventory {
             throw NSError(domain: "Refined", code: 2, userInfo: [NSLocalizedDescriptionKey: "No installed apps found. Check application folders: " + folders.joined(separator: ", ")])
         }
         return apps
+    }
+}
+
+// Exact per-app data that cannot be attributed safely by a filename fragment.
+struct AppDataOwnership {
+    let home: URL
+    let bundleID: String
+    private(set) var verified = Set<String>()
+
+    var containers: URL { home.appendingPathComponent("Library/Containers") }
+    var sharedLists: URL { home.appendingPathComponent("Library/Application Support/com.apple.sharedfilelist") }
+    static let recentRelativePath = "Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments"
+    var recent: URL { home.appendingPathComponent(Self.recentRelativePath) }
+
+    init(app: URL, bundleID: String, inventory: [CleanupInventory]?, home: URL = FileManager.default.homeDirectoryForCurrentUser) {
+        self.home = home.resolvingSymlinksInPath()
+        self.bundleID = bundleID
+        guard Self.isType(app, .typeDirectory, beneath: app.deletingLastPathComponent()),
+              Self.validID(bundleID), let inventory,
+              let target = inventory.first(where: { $0.path.resolvingSymlinksInPath().path == app.resolvingSymlinksInPath().path }),
+              target.bundleIdentifier == bundleID else { return }
+        do {
+            var claimed = Set<String>()
+            let extensions = try Self.extensions(in: target.path)
+            for other in inventory where other.path.resolvingSymlinksInPath().path != target.path.resolvingSymlinksInPath().path {
+                guard other.bundleIdentifier.caseInsensitiveCompare(bundleID) != .orderedSame else { return }
+                claimed.insert(other.bundleIdentifier.lowercased())
+                claimed.formUnion(try Self.extensions(in: other.path.resolvingSymlinksInPath()).map { $0.lowercased() })
+            }
+            for id in extensions where !claimed.contains(id.lowercased()) {
+                let url = containers.appendingPathComponent(id)
+                if Self.isType(url, .typeDirectory, beneath: self.home) { verified.insert(url.path) }
+            }
+            let url = recent.appendingPathComponent(bundleID + ".sfl4")
+            if !claimed.contains(bundleID.lowercased()), Self.isType(url, .typeRegular, beneath: self.home) { verified.insert(url.path) }
+        } catch {
+            // An unreadable plug-in bundle leaves its ownership unknown.
+        }
+    }
+
+    private static func validID(_ id: String) -> Bool {
+        id.range(of: #"^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$"#, options: .regularExpression) != nil
+    }
+
+    private static func isType(_ url: URL, _ type: FileAttributeType, beneath root: URL? = nil) -> Bool {
+        var component = url
+        while component.path != "/" && component.path != root?.path {
+            var metadata = stat()
+            guard lstat(component.path, &metadata) == 0, metadata.st_mode & S_IFMT != S_IFLNK else { return false }
+            component.deleteLastPathComponent()
+        }
+        return (try? FileManager.default.attributesOfItem(atPath: url.path)[.type] as? FileAttributeType) == type
+    }
+
+    private static func extensions(in app: URL) throws -> Set<String> {
+        let dir = app.appendingPathComponent("Contents/PlugIns")
+        var info = stat()
+        if lstat(dir.path, &info) != 0 {
+            if errno == ENOENT { return [] }
+            throw CocoaError(.fileReadNoPermission)
+        }
+        guard isType(dir, .typeDirectory, beneath: app) else { throw CocoaError(.fileReadUnknown) }
+        var ids = Set<String>()
+        for ext in try FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)
+            where ext.pathExtension.lowercased() == "appex" {
+            let plist = ext.appendingPathComponent("Contents/Info.plist")
+            guard isType(plist, .typeRegular, beneath: app),
+                  let metadata = try PropertyListSerialization.propertyList(from: Data(contentsOf: plist), format: nil) as? [String: Any],
+                  let id = metadata["CFBundleIdentifier"] as? String, validID(id) else { throw CocoaError(.fileReadCorruptFile) }
+            ids.insert(id)
+        }
+        return ids
+    }
+
+    // nil delegates ordinary items to the existing uninstall ownership rules.
+    func decision(for url: URL) -> Bool? {
+        for candidate in [url.standardizedFileURL, url.resolvingSymlinksInPath().standardizedFileURL] {
+            let path = candidate.path
+            if CleanupSafety.overlaps(path, sharedLists.path) ||
+                (CleanupSafety.overlaps(path, containers.path) && !path.hasPrefix(containers.path + "/" + bundleID + "/") &&
+                 path != containers.appendingPathComponent(bundleID).path) {
+                return verified.contains(url.path) && Self.isType(url, path.hasPrefix(recent.path + "/") ? .typeRegular : .typeDirectory, beneath: home)
+            }
+        }
+        return nil
     }
 }

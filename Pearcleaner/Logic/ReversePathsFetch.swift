@@ -214,7 +214,8 @@ class ReversePathsSearcher {
     }
 
     private func isCandidate(_ scannedItemName: String, _ scannedItemURL: URL) -> Bool {
-        guard !CleanupSafety.protected(scannedItemURL, exclusions: fsm.fileFolderPathsZ),
+        guard !CleanupSafety.overlaps(scannedItemURL.path, NSHomeDirectory() + "/" + AppDataOwnership.recentRelativePath),
+              !CleanupSafety.protected(scannedItemURL, exclusions: fsm.fileFolderPathsZ),
               !CleanupSafety.overlaps(scannedItemURL.path, NSHomeDirectory() + "/Library/Containers") else { return false }
         let normalizedItemPath = scannedItemURL.standardizedFileURL.path.pearFormat()
 

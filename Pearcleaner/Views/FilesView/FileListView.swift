@@ -260,7 +260,10 @@ struct FileListView: View {
                                     handleUninstallAction()
                                 } label: {
                                     Label {
-                                        Text("Delete \(totalSelectedSize)")
+                                        HStack(spacing: 4) {
+                                            Text("Move to Trash")
+                                            Text(verbatim: "(\(totalSelectedSize))")
+                                        }
                                     } icon: {
                                         Image(systemName: "trash")
                                     }

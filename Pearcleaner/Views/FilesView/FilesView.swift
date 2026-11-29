@@ -210,11 +210,19 @@ struct FilesView: View {
 
     // Function to handle the uninstall action
     private func handleUninstallAction() {
+        let target = appState.appInfo
         let selectedItemsArray = Array(appState.selectedItems)
-        guard !selectedItemsArray.isEmpty, confirmOperation("Move to Trash?", message: "Move \(selectedItemsArray.count) selected items for \(appState.appInfo.appName). The app will be asked to quit.", action: "Move to Trash") else { return }
+        guard !selectedItemsArray.isEmpty, confirmOperation("Move to Trash?", message: "Move \(selectedItemsArray.count) selected items for \(target.appName) to the Trash. The app will be asked to quit.", action: "Move to Trash") else { return }
         Task {
-            GlobalConsoleManager.shared.appendOutput("Starting deletion for \(appState.appInfo.appName)...\n", source: CurrentPage.applications.title)
+            GlobalConsoleManager.shared.appendOutput("Preparing to move selected items for \(target.appName) to the Trash...\n", source: CurrentPage.applications.title)
 
+            guard AppPathFinder(appInfo: target, locations: locations).selectionStillSafe(selectedItemsArray) else {
+                let alert = NSAlert()
+                alert.messageText = "Cleanup selection changed"
+                alert.informativeText = "Scan the app again to review the files it currently owns."
+                alert.runModal()
+                return
+            }
             var appWasRemoved = false
 
             // Stop Sentinel FileWatcher momentarily to ignore .app bundle being sent to Trash

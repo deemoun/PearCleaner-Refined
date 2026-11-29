@@ -189,6 +189,9 @@ struct PearCLI: ParsableCommand {
             }
 
             try PearCLI.confirm("Quit this app and move the listed files to the Trash?", paths: Array(foundPaths))
+            guard AppPathFinder(appInfo: appInfo, locations: PearCLI.locations).selectionStillSafe(Array(foundPaths)) else {
+                throw ValidationError("Cleanup selection changed. Scan the app again.")
+            }
             killApp(appId: appInfo.bundleIdentifier)
 
             let success = moveFilesToTrashCLI(at: Array(foundPaths))

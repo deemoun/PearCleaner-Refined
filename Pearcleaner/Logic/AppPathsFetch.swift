@@ -604,14 +604,20 @@ class AppPathFinder {
         return results
     }
 
-    // Finalize the collection for GUI usage
+    private lazy var inventory = try? CleanupInventory.load(folders: FolderSettingsManager.shared.folderPaths, entitlements: getEntitlements)
+    private lazy var appData = AppDataOwnership(app: appInfo.path, bundleID: appInfo.bundleIdentifier, inventory: inventory)
+
+    // Construct a fresh finder after confirmation so changes in ownership and exclusions are observed.
+    func selectionStillSafe(_ urls: [URL]) -> Bool {
+        safeSuggestions(urls).count == urls.count
+    }
+
     private func safeSuggestions(_ urls: [URL]) -> [URL] {
         let exclusions = FolderSettingsManager.shared.fileFolderPathsApps
+        let keywords = formattedAppExclusionList
         var otherGroups = Set<String>()
         if urls.contains(where: { $0.pathComponents.contains("Group Containers") }) {
-            let folders = FolderSettingsManager.shared.folderPaths
-            if let inventory = try? CleanupInventory.load(folders: folders, entitlements: getEntitlements),
-               inventory.contains(where: { $0.path.standardizedFileURL == appInfo.path.standardizedFileURL }) {
+            if let inventory, inventory.contains(where: { $0.path.standardizedFileURL == appInfo.path.standardizedFileURL }) {
                 for app in inventory where app.path.standardizedFileURL != appInfo.path.standardizedFileURL {
                     otherGroups.formUnion(app.entitlements)
                 }
@@ -619,9 +625,10 @@ class AppPathFinder {
                 otherGroups.formUnion(appInfo.entitlements ?? [])
             }
         }
-        return urls.filter {
-            !CleanupSafety.protected($0, exclusions: exclusions) &&
-            CleanupSafety.matchesOwner($0, bundleID: appInfo.bundleIdentifier, groupIDs: appInfo.entitlements ?? [], otherGroups: otherGroups)
+        return urls.filter { url in
+            guard !CleanupSafety.protected(url, exclusions: exclusions),
+                  !keywords.contains(where: { url.path.pearFormat().contains($0) }) else { return false }
+            return appData.decision(for: url) ?? CleanupSafety.matchesOwner(url, bundleID: appInfo.bundleIdentifier, groupIDs: appInfo.entitlements ?? [], otherGroups: otherGroups)
         }
     }
 
@@ -640,6 +647,7 @@ class AppPathFinder {
 
             tempCollection.append(contentsOf: self.containerCollection)
             tempCollection.append(contentsOf: outliers)
+            tempCollection.append(contentsOf: self.appData.verified.map { URL(fileURLWithPath: $0) })
 
             // Insert spotlight results before sorting and filtering
             Task { @MainActor in
@@ -698,6 +706,7 @@ class AppPathFinder {
         }
         tempCollection.append(contentsOf: self.containerCollection)
         tempCollection.append(contentsOf: outliers)
+        tempCollection.append(contentsOf: self.appData.verified.map { URL(fileURLWithPath: $0) })
         // Insert spotlight results before sorting and filtering
         let spotlightResults = self.spotlightSupplementalPaths()
         let spotlightOnly = spotlightResults.filter { !self.collectionSet.contains($0) }
