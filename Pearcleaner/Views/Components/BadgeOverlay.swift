@@ -149,7 +149,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("The privileged helper is a local service that performs administrator-level tasks for Refined. Enable it in Helper settings when you need to change protected files or system services.")
+                        Text("The privileged helper is a local service that performs administrator-level tasks for PearCleaner Refined. Enable it in Helper settings when you need to change protected files or system services.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -251,7 +251,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("Refined requires permissions to search all system locations comprehensively.")
+                        Text("PearCleaner Refined requires permissions to search all system locations comprehensively.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -367,7 +367,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("A new version of Refined is available for download.")
+                        Text("A new version of PearCleaner Refined is available for download.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -447,7 +447,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("Check out the latest additions to Refined.")
+                        Text("Check out the latest additions to PearCleaner Refined.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)

@@ -46,7 +46,7 @@ struct InterfaceSettingsTab: View {
                             Text("Clear glass").tag(PanelGlassStyle.clear)
                             Text("Solid").tag(PanelGlassStyle.solid)
                         }
-                        .help("Choose a surface for Refined’s panels. Reduce Transparency uses solid panels.")
+                        .help("Choose a surface for PearCleaner Refined’s panels. Reduce Transparency uses solid panels.")
                     }
                     .padding(5)
 

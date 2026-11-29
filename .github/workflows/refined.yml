@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: New release tag (for example v1.2.3)
+        description: New release tag (for example v6.0.0)
         required: true
         type: string
 
@@ -73,5 +73,5 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           gh release create "$TAG" "$RUNNER_TEMP/Refined-macOS27-arm64-unsigned.zip" \
-            --draft --target "$GITHUB_SHA" --title "Refined $TAG" \
-            --notes 'Unsigned build for macOS 27 on Apple Silicon.'
+            --draft --target "$GITHUB_SHA" --title "PearCleaner Refined $TAG" \
+            --notes-file Builds/changes.md

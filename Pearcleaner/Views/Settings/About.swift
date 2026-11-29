@@ -33,7 +33,7 @@ struct AboutSettingsTab: View {
                 }
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 
-                Text("Refined by deemoun · Based on Pearcleaner by Alin Lupascu").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.footnote)
+                Text("PearCleaner Refined by deemoun · Based on Pearcleaner by Alin Lupascu").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.footnote)
 
             }
             .padding(.vertical, 50)
@@ -86,7 +86,7 @@ struct AboutSettingsTab: View {
     }
 
     private func resetUserDefaults() {
-        guard confirmOperation("Reset settings?", message: "Restore Refined preferences to their defaults?", action: "Reset Settings") else { return }
+        guard confirmOperation("Reset settings?", message: "Restore PearCleaner Refined preferences to their defaults?", action: "Reset Settings") else { return }
         isResetting = true
         DispatchQueue.global(qos: .background).async {
             let keys = UserDefaults.standard.dictionaryRepresentation().keys

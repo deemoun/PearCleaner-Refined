@@ -57,7 +57,7 @@ struct AppCommands: Commands {
             Button {
                 showCustomAlert(
                     title: "Warning!",
-                    message: "Refined and all of its files will be cleanly removed, are you sure?",
+                    message: "PearCleaner Refined and all of its files will be cleanly removed, are you sure?",
                     okText: "Uninstall",
                     style: .warning,
                     onOk: {
@@ -65,7 +65,7 @@ struct AppCommands: Commands {
                     }
                 )
             } label: {
-                Label("Uninstall Refined", systemImage: "trash.fill")
+                Label("Uninstall PearCleaner Refined", systemImage: "trash.fill")
             }
 
         }

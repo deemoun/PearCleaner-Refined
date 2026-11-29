@@ -1,8 +1,10 @@
-# Refined
+# PearCleaner Refined
 
-Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
+PearCleaner Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
 
-Refined uses the bundle ID `com.deemoun.Refined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
+PearCleaner Refined uses the bundle ID `com.deemoun.Refined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
+
+[Release notes for 6.0.0](Builds/changes.md)
 
 ## Build from source
 
@@ -24,7 +26,7 @@ Run `./scripts/test.sh` for the non-destructive cleanup tests. Fixtures live in 
 
 ### Draft releases
 
-Pull requests and pushes to main run the tests on a GitHub-hosted Mac. To build a release, open **Actions → Refined CI → Run workflow**, select **main**, and enter a new tag such as `v1.2.3`. The workflow tests again on the release Mac, builds with signing disabled, and attaches one ZIP containing `Refined.app` to a draft. Publishing is manual.
+Pull requests and pushes to main run the tests on a GitHub-hosted Mac. To build a release, open **Actions → Refined CI → Run workflow**, select **main**, and enter a new tag such as `v6.0.0`. The workflow tests again on the release Mac, builds with signing disabled, and attaches one ZIP containing `Refined.app` to a draft. Publishing is manual.
 
 The release job requires a self-hosted Apple Silicon runner labeled `macos-27` with macOS 27, Xcode 27 at `/Applications/Xcode.app` selected as the developer directory, and the GitHub CLI on PATH. Only manual runs from main use this runner.
 
@@ -34,7 +36,7 @@ The release build and command-line startup have been verified on macOS 27.2.1 wi
 
 The optional privileged helper (`com.deemoun.Refined.Helper`) is a local macOS service that runs commands as root for Refined. It handles tasks such as moving protected files and managing system services. Enable or disable it in Helper settings. macOS manages approval, and the helper verifies the calling app’s signing identity. The unsigned local build supports browsing and update checks; testing helper operations requires a signed build.
 
-Refined’s updater reads [releases](https://api.github.com/repos/deemoun/PearCleaner-Refined/releases) and [announcements](https://api.github.com/repos/deemoun/PearCleaner-Refined/contents/announcements.json) from this repository. Checks are manual by default. In **Update Frequency**, use **Refresh** or **Announcement** to request information, or choose **Daily**, **Weekly**, or **Monthly** to enable automatic checks. With automatic checks enabled, launching between scheduled checks still fetches release notes. Choose **Never** under **Update Frequency** to disable both automatic requests.
+PearCleaner Refined’s updater reads [releases](https://api.github.com/repos/deemoun/PearCleaner-Refined/releases) and [announcements](https://api.github.com/repos/deemoun/PearCleaner-Refined/contents/announcements.json) from this repository. Checks are manual by default. In **Update Frequency**, use **Refresh** or **Announcement** to request information, or choose **Daily**, **Weekly**, or **Monthly** to enable automatic checks. With automatic checks enabled, launching between scheduled checks still fetches release notes. Choose **Never** under **Update Frequency** to disable both automatic requests.
 
 **General → Load app updates on startup** is off by default and separately controls the launch scan for other installed apps. Opening Updates, scrolling, and selecting a result use local data. **Check Selected** lets you choose installed apps to check. **Check All** checks all eligible apps using the enabled sources. Inline notes appear with the result. Click **Load release notes** to contact the displayed publisher host for external notes. The update scan uses the App Store and the publishers’ Sparkle feeds, which can include other GitHub repositories.
 
@@ -84,4 +86,4 @@ This fork supports Apple Silicon Macs running macOS 27.x Golden Gate.
 
 ## License and credits
 
-Refined is based on Pearcleaner by Alin Lupascu (alienator88). The fork retains the upstream Apache 2.0 license with the Commons Clause condition. The app includes the full license in its Resources folder. [License and attribution](LICENSE.md)
+PearCleaner Refined is based on Pearcleaner by Alin Lupascu (alienator88). The fork retains the upstream Apache 2.0 license with the Commons Clause condition. The app includes the full license in its Resources folder. [License and attribution](LICENSE.md)

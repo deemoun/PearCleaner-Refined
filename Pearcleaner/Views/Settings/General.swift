@@ -47,7 +47,7 @@ struct GeneralSettingsTab: View {
                                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                             }
 
-                            InfoButton(text: String(localized: "When this mode is enabled, clicking the Uninstall button to remove an app will also close Refined right after.\nThis only affects Refined when it is opened via external means, like Sentinel Trash Monitor or a Deep Link.\nThis allows for single use of the app for a quick uninstall. When Refined is opened normally, this setting is ignored and will work as usual."))
+                            InfoButton(text: String(localized: "When this mode is enabled, clicking the Uninstall button to remove an app will also close PearCleaner Refined right after.\nThis only affects PearCleaner Refined when it is opened via external means, like Sentinel Trash Monitor or a Deep Link.\nThis allows for single use of the app for a quick uninstall. When PearCleaner Refined is opened normally, this setting is ignored and will work as usual."))
 
                             Spacer()
                             Toggle(isOn: $oneShotMode, label: {
@@ -71,7 +71,7 @@ struct GeneralSettingsTab: View {
                                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                             }
 
-                            InfoButton(text: String(localized: "Scan installed apps for updates at launch using the App Store and each app’s Sparkle feed. Some apps host their feeds on GitHub. Refined’s own checks are configured under Update Frequency."))
+                            InfoButton(text: String(localized: "Scan installed apps for updates at launch using the App Store and each app’s Sparkle feed. Some apps host their feeds on GitHub. PearCleaner Refined’s own checks are configured under Update Frequency."))
 
                             Spacer()
                             Toggle(isOn: $loadUpdatesOnStartup, label: {
@@ -174,7 +174,7 @@ struct GeneralSettingsTab: View {
                         Text("Detect when apps are moved to Trash")
                             .font(.callout)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                        InfoButton(text: String(localized: "When applications are moved to Trash, Refined will launch and find related files and folders for deletion."))
+                        InfoButton(text: String(localized: "When applications are moved to Trash, PearCleaner Refined will launch and find related files and folders for deletion."))
                         Spacer()
 
                         Toggle(isOn: $sentinel, label: {
@@ -207,10 +207,10 @@ struct GeneralSettingsTab: View {
                             VStack {
 
                                 HStack {
-                                    Text("Refined CLI support")
+                                    Text("PearCleaner Refined CLI support")
                                         .font(.callout)
                                         .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                                    InfoButton(text: String(localized: "Enabling the CLI will allow you to execute Refined actions from the Terminal. This will add refined command into /usr/local/bin so it's available directly from your PATH environment variable. Try it after enabling:\n\n> refined --help"))
+                                    InfoButton(text: String(localized: "Enabling the CLI will allow you to execute PearCleaner Refined actions from the Terminal. This will add refined command into /usr/local/bin so it's available directly from your PATH environment variable. Try it after enabling:\n\n> refined --help"))
                                     Spacer()
                                 }
 

@@ -10,7 +10,7 @@ import UniformTypeIdentifiers
 struct PearCLI: ParsableCommand {
     static var configuration = CommandConfiguration(
         commandName: "refined",
-        abstract: "Command-line interface for the Refined app",
+        abstract: "Command-line interface for the PearCleaner Refined app",
         subcommands: [
 //            Run.self,
             List.self,
@@ -207,7 +207,7 @@ struct PearCLI: ParsableCommand {
         static var configuration = CommandConfiguration(
             commandName: "remove-orphaned",
             abstract:
-                "Remove ALL orphaned files (To ignore files, add them to the exception list within Refined settings)"
+                "Remove ALL orphaned files (To ignore files, add them to the exception list within PearCleaner Refined settings)"
         )
 
         func run() throws {

@@ -1,8 +1,8 @@
 {
   "fill" : {
     "linear-gradient" : [
-      "display-p3:0.93159,0.94081,0.94081,1.00000",
-      "display-p3:0.75900,0.75900,0.75900,1.00000"
+      "display-p3:0.12500,0.19500,0.21000,1.00000",
+      "display-p3:0.03500,0.07500,0.09000,1.00000"
     ]
   },
   "groups" : [
@@ -34,13 +34,13 @@
             }
           ],
           "hidden" : false,
-          "image-name" : "pear.heic",
+          "image-name" : "cyber-pear.png",
           "name" : "pear",
           "position" : {
-            "scale" : 1.5,
+            "scale" : 0.75,
             "translation-in-points" : [
-              11.3046875,
-              3.296875
+              0,
+              0
             ]
           }
         }

@@ -1,15 +1,8 @@
-### What's New
+# PearCleaner Refined 6.0.0
 
-- [x] Ability to hide unused utility pages from global menu in Settings > Interface > Startup View - #476
-- [x] "Update All" button now shows progress in toolbar for Updater view
-- [x] Add pinyin sorting to homebrew view and updater view - #479
-- [x] Warn if updating MAS app with a different source as it can break MAS connection - #484
+The first release of PearCleaner Refined targets Apple Silicon Macs running macOS 27.
 
-### Fixes
-
-- [x] Fix pear list-orphaned cli command - #472
-- [x] Fix owner of receipt to root:wheel for installd workaround - #475
-- [x] Add contentShape around sidebar toggle icons - #485
-- [x] Fix computed property not refreshing action buttons in some cases for Updater view
-- [x] Reorder some layout components in Updater view
-- [x] Translations
+- Cleanup checks installed app ownership and protects shared profiles, model stores, and excluded folders. An incomplete app inventory stops the orphan scan.
+- Update checks are manual by default. Check selected apps or all eligible apps, and load external release notes on demand.
+- Choose regular glass, clear glass, or solid panels. Reduce Transparency uses solid panels automatically.
+- A retro cybertech pear icon identifies the app in Finder, the Dock, and About.

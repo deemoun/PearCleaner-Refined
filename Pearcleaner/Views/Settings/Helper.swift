@@ -91,9 +91,9 @@ struct HelperSettingsTab: View {
                 Text("Information").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2)
             }, content: {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("The helper is a local macOS background service that runs commands as the administrator (root) on Refined’s behalf. For example, it can move protected files to the Trash, remove package receipts, and manage system services.")
+                    Text("The helper is a local macOS background service that runs commands as the administrator (root) on PearCleaner Refined’s behalf. For example, it can move protected files to the Trash, remove package receipts, and manage system services.")
                     Text("Enable it when you need those operations. macOS may ask you to approve the background service in System Settings. Once approved, it can work without a password prompt for each action. You can turn it off here.")
-                    Text("The helper checks Refined’s signing identity. Using it requires a signed build. You can browse apps and check for updates with the helper turned off.")
+                    Text("The helper checks PearCleaner Refined’s signing identity. Using it requires a signed build. You can browse apps and check for updates with the helper turned off.")
                 }
                 .font(.body)
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)

@@ -4875,42 +4875,42 @@
         }
       }
     },
-    "A new version of Refined is available for download." : {
+    "A new version of PearCleaner Refined is available for download." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine neue Version von Refined steht zum Download bereit."
+            "value" : "Eine neue Version von PearCleaner Refined steht zum Download bereit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una nueva versión de Refined está disponible para descargar."
+            "value" : "Una nueva versión de PearCleaner Refined está disponible para descargar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une nouvelle version de Refined est disponible au téléchargement."
+            "value" : "Une nouvelle version de PearCleaner Refined est disponible au téléchargement."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versi baru dari Refined tersedia untuk diunduh."
+            "value" : "Versi baru dari PearCleaner Refined tersedia untuk diunduh."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una nuova versione di Refined è disponibile per il download."
+            "value" : "Una nuova versione di PearCleaner Refined è disponibile per il download."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined の新しいバージョンがダウンロード可能です。"
+            "value" : "PearCleaner Refined の新しいバージョンがダウンロード可能です。"
           }
         },
         "ko" : {
@@ -4922,73 +4922,73 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nowa wersja Refined jest dostępna do pobrania."
+            "value" : "Nowa wersja PearCleaner Refined jest dostępna do pobrania."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma nova versão do Refined está disponível para download."
+            "value" : "Uma nova versão do PearCleaner Refined está disponível para download."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma nova versão do Refined está disponível para download."
+            "value" : "Uma nova versão do PearCleaner Refined está disponível para download."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступна новая версия Refined для загрузки."
+            "value" : "Доступна новая версия PearCleaner Refined для загрузки."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nová verzia Refined je k dispozícii na stiahnutie."
+            "value" : "Nová verzia PearCleaner Refined je k dispozícii na stiahnutie."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na voljo je nova različica Refined za prenos."
+            "value" : "Na voljo je nova različica PearCleaner Refined za prenos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined'ın yeni bir sürümü indirilebilir durumda."
+            "value" : "PearCleaner Refined'ın yeni bir sürümü indirilebilir durumda."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступна нова версія Refined для завантаження."
+            "value" : "Доступна нова версія PearCleaner Refined для завантаження."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Một phiên bản mới của Refined có sẵn để tải xuống."
+            "value" : "Một phiên bản mới của PearCleaner Refined có sẵn để tải xuống."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可下载新版本的 Refined。"
+            "value" : "可下载新版本的 PearCleaner Refined。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可下載新版本的 Refined。"
+            "value" : "可下載新版本的 PearCleaner Refined。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可下載新版本的 Refined。"
+            "value" : "可下載新版本的 PearCleaner Refined。"
           }
         }
       }
@@ -8656,43 +8656,43 @@
         }
       }
     },
-    "Always confirm the files marked for removal. In rare cases, unrelated files may be found when app names are too similar.\n\nNOTE: Refined uses AppleScript to remove files. Currently macOS does not allow AppleScript to authenticate using the fingerprint sensor, only password authentication is supported." : {
+    "Always confirm the files marked for removal. In rare cases, unrelated files may be found when app names are too similar.\n\nNOTE: PearCleaner Refined uses AppleScript to remove files. Currently macOS does not allow AppleScript to authenticate using the fingerprint sensor, only password authentication is supported." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bestätigen Sie immer die zum Entfernen markierten Dateien. In seltenen Fällen können nicht verwandte Dateien gefunden werden, wenn die Namen der Anwendungen zu ähnlich sind.\n\nHINWEIS: Refined verwendet AppleScript, um Dateien zu entfernen. Derzeit erlaubt macOS nicht, dass AppleScript sich mit dem Fingerabdrucksensor authentifiziert, nur die Passwortauthentifizierung wird unterstützt."
+            "value" : "Bestätigen Sie immer die zum Entfernen markierten Dateien. In seltenen Fällen können nicht verwandte Dateien gefunden werden, wenn die Namen der Anwendungen zu ähnlich sind.\n\nHINWEIS: PearCleaner Refined verwendet AppleScript, um Dateien zu entfernen. Derzeit erlaubt macOS nicht, dass AppleScript sich mit dem Fingerabdrucksensor authentifiziert, nur die Passwortauthentifizierung wird unterstützt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Siempre confirme los archivos marcados para su eliminación. En casos raros, se pueden encontrar archivos no relacionados cuando los nombres de las aplicaciones son demasiado similares\n\nNOTA: Refined utiliza AppleScript para eliminar archivos. Actualmente macOS no permite que AppleScript se autentique usando el sensor de huellas dactilares, solo se admite la autenticación con contraseña"
+            "value" : "Siempre confirme los archivos marcados para su eliminación. En casos raros, se pueden encontrar archivos no relacionados cuando los nombres de las aplicaciones son demasiado similares\n\nNOTA: PearCleaner Refined utiliza AppleScript para eliminar archivos. Actualmente macOS no permite que AppleScript se autentique usando el sensor de huellas dactilares, solo se admite la autenticación con contraseña"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demande toujours de confirmer avant la suppression de potentiel fichiers. Dans de rares cas, des fichiers sans rapport peuvent être trouvés lorsque des noms d'applications sont trop similaires.\n\nREMARQUE : Refined utilise AppleScript pour supprimer les fichiers trouvés et comme macOS ne permet pas à AppleScript de s'authentifier à l'aide du capteur d'empreinte digitale, seule l'authentification par mot de passe est prise en charge."
+            "value" : "Demande toujours de confirmer avant la suppression de potentiel fichiers. Dans de rares cas, des fichiers sans rapport peuvent être trouvés lorsque des noms d'applications sont trop similaires.\n\nREMARQUE : PearCleaner Refined utilise AppleScript pour supprimer les fichiers trouvés et comme macOS ne permet pas à AppleScript de s'authentifier à l'aide du capteur d'empreinte digitale, seule l'authentification par mot de passe est prise en charge."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selalu konfirmasi file yang ditandai untuk dihapus. Dalam kasus yang jarang, file yang tidak terkait mungkin ditemukan ketika nama aplikasi terlalu mirip.\n\nCATATAN: Refined menggunakan AppleScript untuk menghapus file. Saat ini macOS tidak mengizinkan AppleScript untuk mengautentikasi menggunakan sensor sidik jari, hanya mendukung autentikasi melalui kata sandi."
+            "value" : "Selalu konfirmasi file yang ditandai untuk dihapus. Dalam kasus yang jarang, file yang tidak terkait mungkin ditemukan ketika nama aplikasi terlalu mirip.\n\nCATATAN: PearCleaner Refined menggunakan AppleScript untuk menghapus file. Saat ini macOS tidak mengizinkan AppleScript untuk mengautentikasi menggunakan sensor sidik jari, hanya mendukung autentikasi melalui kata sandi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conferma sempre i file contrassegnati per la rimozione. In rari casi, possono essere trovati file non correlati quando i nomi delle app sono troppo simili.\n\nNOTA: Refined utilizza AppleScript per rimuovere i file. Attualmente macOS non consente ad AppleScript di autenticarsi utilizzando il sensore di impronte digitali, è supportata solo l'autenticazione tramite password."
+            "value" : "Conferma sempre i file contrassegnati per la rimozione. In rari casi, possono essere trovati file non correlati quando i nomi delle app sono troppo simili.\n\nNOTA: PearCleaner Refined utilizza AppleScript per rimuovere i file. Attualmente macOS non consente ad AppleScript di autenticarsi utilizzando il sensore di impronte digitali, è supportata solo l'autenticazione tramite password."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "削除対象としてマークされたファイルを常に確認してください。稀に、アプリ名が似すぎる場合、関係のないファイルが見つかることがあります。\\n\\n注意: Refined はファイルを削除するために AppleScript を使用します。現在、macOS では AppleScript が指紋センサーを使用して認証することはできません。パスワード認証のみがサポートされています。"
+            "value" : "削除対象としてマークされたファイルを常に確認してください。稀に、アプリ名が似すぎる場合、関係のないファイルが見つかることがあります。\\n\\n注意: PearCleaner Refined はファイルを削除するために AppleScript を使用します。現在、macOS では AppleScript が指紋センサーを使用して認証することはできません。パスワード認証のみがサポートされています。"
           }
         },
         "ko" : {
@@ -8704,73 +8704,73 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zawsze potwierdzaj pliki zaznaczone do usunięcia. W rzadkich przypadkach mogą zostać znalezione niepowiązane pliki, gdy nazwy aplikacji są zbyt podobne.\n\nUWAGA: Refined używa AppleScript do usuwania plików. Obecnie system macOS nie pozwala AppleScript na uwierzytelnianie za pomocą czytnika linii papilarnych, obsługiwane jest tylko uwierzytelnianie hasłem."
+            "value" : "Zawsze potwierdzaj pliki zaznaczone do usunięcia. W rzadkich przypadkach mogą zostać znalezione niepowiązane pliki, gdy nazwy aplikacji są zbyt podobne.\n\nUWAGA: PearCleaner Refined używa AppleScript do usuwania plików. Obecnie system macOS nie pozwala AppleScript na uwierzytelnianie za pomocą czytnika linii papilarnych, obsługiwane jest tylko uwierzytelnianie hasłem."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sempre confirme os arquivos marcados para remoção. Em casos raros, arquivos não relacionados podem ser encontrados quando os nomes dos aplicativos são muito semelhantes\n\nNOTA: O Refined usa AppleScript para remover arquivos. Atualmente o macOS não permite que o AppleScript autentique usando o sensor de impressão digital, apenas a autenticação por senha é suportada"
+            "value" : "Sempre confirme os arquivos marcados para remoção. Em casos raros, arquivos não relacionados podem ser encontrados quando os nomes dos aplicativos são muito semelhantes\n\nNOTA: O PearCleaner Refined usa AppleScript para remover arquivos. Atualmente o macOS não permite que o AppleScript autentique usando o sensor de impressão digital, apenas a autenticação por senha é suportada"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirme sempre os ficheiros marcados para remoção. Em casos raros, ficheiros não relacionados podem ser encontrados quando os nomes das aplicações são muito semelhantes.\n\nNOTA: O Refined utiliza AppleScript para remover ficheiros. Atualmente, o macOS não permite que o AppleScript autentique usando o sensor de impressões digitais, apenas a autenticação por palavra-passe é suportada."
+            "value" : "Confirme sempre os ficheiros marcados para remoção. Em casos raros, ficheiros não relacionados podem ser encontrados quando os nomes das aplicações são muito semelhantes.\n\nNOTA: O PearCleaner Refined utiliza AppleScript para remover ficheiros. Atualmente, o macOS não permite que o AppleScript autentique usando o sensor de impressões digitais, apenas a autenticação por palavra-passe é suportada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Всегда проверяйте файлы, отмеченные для удаления. В редких случаях могут быть найдены посторонние файлы, если названия приложений слишком похожи.\n\nПРИМЕЧАНИЕ: Refined использует AppleScript для удаления файлов. В настоящее время macOS не позволяет AppleScript проходить аутентификацию с помощью отпечатка пальцев, поддерживается только пароль."
+            "value" : "Всегда проверяйте файлы, отмеченные для удаления. В редких случаях могут быть найдены посторонние файлы, если названия приложений слишком похожи.\n\nПРИМЕЧАНИЕ: PearCleaner Refined использует AppleScript для удаления файлов. В настоящее время macOS не позволяет AppleScript проходить аутентификацию с помощью отпечатка пальцев, поддерживается только пароль."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vždy potvrď súbory označené na odstránenie. V zriedkavých prípadoch sa môžu nájsť nesúvisiace súbory, keď sú názvy aplikácií príliš podobné.\n\nPOZNÁMKA: Refined používa na odstránenie súborov AppleScript. V súčasnosti macOS neumožňuje AppleScriptu autentifikovať pomocou snímača odtlačkov prstov, podporované je iba overenie heslom."
+            "value" : "Vždy potvrď súbory označené na odstránenie. V zriedkavých prípadoch sa môžu nájsť nesúvisiace súbory, keď sú názvy aplikácií príliš podobné.\n\nPOZNÁMKA: PearCleaner Refined používa na odstránenie súborov AppleScript. V súčasnosti macOS neumožňuje AppleScriptu autentifikovať pomocou snímača odtlačkov prstov, podporované je iba overenie heslom."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vedno potrdite datoteke, označene za odstranitev. V redkih primerih se lahko najdejo nepovezane datoteke, ko so imena aplikacij preveč podobna.\n\nOPOMBA: Refined uporablja AppleScript za odstranjevanje datotek. Trenutno macOS ne omogoča, da bi AppleScript preverjal pristnost z uporabo senzorja prstnih odtisov, podprta je le avtentikacija z geslom."
+            "value" : "Vedno potrdite datoteke, označene za odstranitev. V redkih primerih se lahko najdejo nepovezane datoteke, ko so imena aplikacij preveč podobna.\n\nOPOMBA: PearCleaner Refined uporablja AppleScript za odstranjevanje datotek. Trenutno macOS ne omogoča, da bi AppleScript preverjal pristnost z uporabo senzorja prstnih odtisov, podprta je le avtentikacija z geslom."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaldırmak üzere işaretlenmiş dosyaları her zaman kontrol edin. Nadir durumlarda, uygulama adları birbirine çok benzer ise alakasız dosyalar bulunabilir.\n\nNOT: Refined dosyaları kaldırmak için AppleScript kullanır. Şimdilik macOS, AppleScript’in parmak izi sensörü ile doğrulama yapmasına izin vermiyor, sadece şifre ile doğrulama mümkün."
+            "value" : "Kaldırmak üzere işaretlenmiş dosyaları her zaman kontrol edin. Nadir durumlarda, uygulama adları birbirine çok benzer ise alakasız dosyalar bulunabilir.\n\nNOT: PearCleaner Refined dosyaları kaldırmak için AppleScript kullanır. Şimdilik macOS, AppleScript’in parmak izi sensörü ile doğrulama yapmasına izin vermiyor, sadece şifre ile doğrulama mümkün."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завжди перевіряйте файли, позначені для видалення. У рідкісних випадках можуть бути знайдені не пов'язані файли, якщо назви програм занадто схожі.\n\nПРИМІТКА: Refined використовує AppleScript для видалення файлів. Наразі macOS не дозволяє AppleScript автентифікуватися за допомогою сканера відбитків пальців, підтримується лише автентифікація за допомогою пароля."
+            "value" : "Завжди перевіряйте файли, позначені для видалення. У рідкісних випадках можуть бути знайдені не пов'язані файли, якщо назви програм занадто схожі.\n\nПРИМІТКА: PearCleaner Refined використовує AppleScript для видалення файлів. Наразі macOS не дозволяє AppleScript автентифікуватися за допомогою сканера відбитків пальців, підтримується лише автентифікація за допомогою пароля."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luôn xác nhận các tệp được đánh dấu để xóa. Trong một số trường hợp hiếm hoi, có thể tìm thấy các tệp không liên quan khi tên ứng dụng quá giống nhau.\n\nLưu ý: Refined sử dụng AppleScript để xóa tệp tin. Hiện tại macOS không cho phép AppleScript xác thực bằng cảm biến vân tay, chỉ hỗ trợ xác thực bằng mật khẩu."
+            "value" : "Luôn xác nhận các tệp được đánh dấu để xóa. Trong một số trường hợp hiếm hoi, có thể tìm thấy các tệp không liên quan khi tên ứng dụng quá giống nhau.\n\nLưu ý: PearCleaner Refined sử dụng AppleScript để xóa tệp tin. Hiện tại macOS không cho phép AppleScript xác thực bằng cảm biến vân tay, chỉ hỗ trợ xác thực bằng mật khẩu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请始终确认标记为删除的文件。某些情况下,当应用名称过于相似时，可能会找到无关的文件。\n\n注意：Refined 使用 AppleScript 删除文件。目前 macOS 不允许 AppleScript 使用指纹传感器进行身份验证，仅支持密码验证。"
+            "value" : "请始终确认标记为删除的文件。某些情况下,当应用名称过于相似时，可能会找到无关的文件。\n\n注意：PearCleaner Refined 使用 AppleScript 删除文件。目前 macOS 不允许 AppleScript 使用指纹传感器进行身份验证，仅支持密码验证。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "總是確認標記為移除的檔案。在少數個案中，當應用程式名稱太相似時，可能會找到不相關的檔案。\n\n注意：Refined 使用 AppleScript 來移除檔案。現時 macOS 不允許 AppleScript 使用指紋感應器進行身分認證，只支援密碼身分認證。"
+            "value" : "總是確認標記為移除的檔案。在少數個案中，當應用程式名稱太相似時，可能會找到不相關的檔案。\n\n注意：PearCleaner Refined 使用 AppleScript 來移除檔案。現時 macOS 不允許 AppleScript 使用指紋感應器進行身分認證，只支援密碼身分認證。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "總是確認標記為移除的檔案。在少數個案中，當應用程式名稱太相似時，可能會找到不相關的檔案。\n\n注意：Refined 使用 AppleScript 來移除檔案。現時 macOS 不允許 AppleScript 使用指紋感應器進行身分認證，只支援密碼身分認證。"
+            "value" : "總是確認標記為移除的檔案。在少數個案中，當應用程式名稱太相似時，可能會找到不相關的檔案。\n\n注意：PearCleaner Refined 使用 AppleScript 來移除檔案。現時 macOS 不允許 AppleScript 使用指紋感應器進行身分認證，只支援密碼身分認證。"
           }
         }
       }
@@ -10550,42 +10550,42 @@
         }
       }
     },
-    "Application file is nested within subdirectories. To prevent deleting incorrect folders, Refined will leave these alone. You may manually delete the remaining folders if required." : {
+    "Application file is nested within subdirectories. To prevent deleting incorrect folders, PearCleaner Refined will leave these alone. You may manually delete the remaining folders if required." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Programmdatei ist in Unterverzeichnissen verschachtelt. Um zu verhindern, dass falsche Ordner gelöscht werden, lässt Refined diese aus. Sie können die übrigen Ordner bei Bedarf manuell löschen."
+            "value" : "Die Programmdatei ist in Unterverzeichnissen verschachtelt. Um zu verhindern, dass falsche Ordner gelöscht werden, lässt PearCleaner Refined diese aus. Sie können die übrigen Ordner bei Bedarf manuell löschen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El archivo de la aplicación está anidado dentro de subdirectorios. Para evitar eliminar carpetas incorrectas, Refined las dejará en paz. Puede eliminar manualmente las carpetas restantes si es necesario."
+            "value" : "El archivo de la aplicación está anidado dentro de subdirectorios. Para evitar eliminar carpetas incorrectas, PearCleaner Refined las dejará en paz. Puede eliminar manualmente las carpetas restantes si es necesario."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fichier d'application est imbriqué dans des sous-répertoires. Pour éviter de supprimer des dossiers incorrects, Refined les laissera seuls. Vous pourrez supprimer les dossiers restants si nécessaire manuellement."
+            "value" : "Le fichier d'application est imbriqué dans des sous-répertoires. Pour éviter de supprimer des dossiers incorrects, PearCleaner Refined les laissera seuls. Vous pourrez supprimer les dossiers restants si nécessaire manuellement."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File aplikasi berada dalam subdirektori. Untuk mencegah kesalahan penghapusan folder, Refined akan mengabaikannya. Anda dapat menghapus folder yang tersisa secara mandiri jika diperlukan."
+            "value" : "File aplikasi berada dalam subdirektori. Untuk mencegah kesalahan penghapusan folder, PearCleaner Refined akan mengabaikannya. Anda dapat menghapus folder yang tersisa secara mandiri jika diperlukan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il file dell'applicazione è annidato all'interno di sottodirectory. Per evitare di eliminare cartelle errate, Refined lascerà queste da sole. Puoi eliminare manualmente le cartelle rimanenti se necessario."
+            "value" : "Il file dell'applicazione è annidato all'interno di sottodirectory. Per evitare di eliminare cartelle errate, PearCleaner Refined lascerà queste da sole. Puoi eliminare manualmente le cartelle rimanenti se necessario."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリケーションファイルはサブディレクトリに入れ子になっています。間違ったフォルダを削除しないように、Refined はこれらをそのままにします。必要に応じて、残りのフォルダを手動で削除することができます。"
+            "value" : "アプリケーションファイルはサブディレクトリに入れ子になっています。間違ったフォルダを削除しないように、PearCleaner Refined はこれらをそのままにします。必要に応じて、残りのフォルダを手動で削除することができます。"
           }
         },
         "ko" : {
@@ -10597,73 +10597,73 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plik aplikacji jest zagnieżdżony w podfolderach. Aby zapobiec usunięciu nieprawidłowych folderów, Refined zostawi je. W razie potrzeby można ręcznie usunąć pozostałe foldery."
+            "value" : "Plik aplikacji jest zagnieżdżony w podfolderach. Aby zapobiec usunięciu nieprawidłowych folderów, PearCleaner Refined zostawi je. W razie potrzeby można ręcznie usunąć pozostałe foldery."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O arquivo do aplicativo está aninhado dentro de subdiretórios. Para evitar a exclusão de pastas incorretas, o Refined deixará essas pastas como estão. Você pode excluir manualmente as pastas restantes, se necessário."
+            "value" : "O arquivo do aplicativo está aninhado dentro de subdiretórios. Para evitar a exclusão de pastas incorretas, o PearCleaner Refined deixará essas pastas como estão. Você pode excluir manualmente as pastas restantes, se necessário."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O ficheiro da aplicação está aninhado dentro de subdiretórios. Para evitar a eliminação de pastas incorretas, o Refined deixará estas em paz. Pode eliminar manualmente as pastas restantes, se necessário."
+            "value" : "O ficheiro da aplicação está aninhado dentro de subdiretórios. Para evitar a eliminação de pastas incorretas, o PearCleaner Refined deixará estas em paz. Pode eliminar manualmente as pastas restantes, se necessário."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Файл приложения находится в подпапках. Чтобы избежать удаления неправильных папок, Refined оставит их без изменений. При необходимости вы можете вручную удалить оставшиеся папки."
+            "value" : "Файл приложения находится в подпапках. Чтобы избежать удаления неправильных папок, PearCleaner Refined оставит их без изменений. При необходимости вы можете вручную удалить оставшиеся папки."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Súbor aplikácie je vnorený do podadresárov. Aby sa predišlo odstráneniu nesprávnych priečinkov, Refined ich nechá tak. V prípade potreby môžeš zostávajúce priečinky manuálne odstrániť."
+            "value" : "Súbor aplikácie je vnorený do podadresárov. Aby sa predišlo odstráneniu nesprávnych priečinkov, PearCleaner Refined ich nechá tak. V prípade potreby môžeš zostávajúce priečinky manuálne odstrániť."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Datoteka aplikacije je ugnezdena v podimenikih. Da preprečite brisanje napačnih map, jih bo Refined pustil pri miru. Preostale mape lahko po potrebi izbrišete ročno."
+            "value" : "Datoteka aplikacije je ugnezdena v podimenikih. Da preprečite brisanje napačnih map, jih bo PearCleaner Refined pustil pri miru. Preostale mape lahko po potrebi izbrišete ročno."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulama dosyası alt dizinler içinde bulunuyor. Yanlış dosyaların silinmesini önlemek için Refined bunlara müdahale etmeyecek. Gerekirse kalan klasörleri manuel olarak silebilirsiniz."
+            "value" : "Uygulama dosyası alt dizinler içinde bulunuyor. Yanlış dosyaların silinmesini önlemek için PearCleaner Refined bunlara müdahale etmeyecek. Gerekirse kalan klasörleri manuel olarak silebilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Файл програми вкладено у підпапки. Щоб запобігти видаленню неправильних папок, Refined залишить їх без змін. За потреби ви можете вручну видалити решту папок."
+            "value" : "Файл програми вкладено у підпапки. Щоб запобігти видаленню неправильних папок, PearCleaner Refined залишить їх без змін. За потреби ви можете вручну видалити решту папок."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp ứng dụng nằm trong các thư mục con. Để tránh xóa nhầm các thư mục, Refined sẽ bỏ qua chúng. Bạn có thể xóa các thư mục còn lại thủ công nếu cần."
+            "value" : "Tệp ứng dụng nằm trong các thư mục con. Để tránh xóa nhầm các thư mục, PearCleaner Refined sẽ bỏ qua chúng. Bạn có thể xóa các thư mục còn lại thủ công nếu cần."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应用程序文件嵌套在子目录中。为了防止删除错误的文件夹，Refined 将保留这些文件夹。如果需要，您可以手动删除剩余的文件夹。"
+            "value" : "应用程序文件嵌套在子目录中。为了防止删除错误的文件夹，PearCleaner Refined 将保留这些文件夹。如果需要，您可以手动删除剩余的文件夹。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "應用程式檔案包藏在子目錄中。為了避免刪除不正確的資料夾，Refined 會保留這些。如有要求，你可以手動刪除剩餘的資料夾。"
+            "value" : "應用程式檔案包藏在子目錄中。為了避免刪除不正確的資料夾，PearCleaner Refined 會保留這些。如有要求，你可以手動刪除剩餘的資料夾。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "應用程式檔案包藏在子目錄中。為了避免刪除不正確的資料夾，Refined 會保留這些。如有要求，你可以手動刪除剩餘的資料夾。"
+            "value" : "應用程式檔案包藏在子目錄中。為了避免刪除不正確的資料夾，PearCleaner Refined 會保留這些。如有要求，你可以手動刪除剩餘的資料夾。"
           }
         }
       }
@@ -15276,42 +15276,42 @@
         }
       }
     },
-    "Check out the latest additions to Refined." : {
+    "Check out the latest additions to PearCleaner Refined." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schauen Sie sich die neuesten Ergänzungen zu Refined an."
+            "value" : "Schauen Sie sich die neuesten Ergänzungen zu PearCleaner Refined an."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descubre las últimas incorporaciones a Refined."
+            "value" : "Descubre las últimas incorporaciones a PearCleaner Refined."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Découvrez les dernières nouveautés de Refined."
+            "value" : "Découvrez les dernières nouveautés de PearCleaner Refined."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat tambahan terbaru di Refined."
+            "value" : "Lihat tambahan terbaru di PearCleaner Refined."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scopri le ultime aggiunte a Refined."
+            "value" : "Scopri le ultime aggiunte a PearCleaner Refined."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined の最新の追加機能をチェックしてください。"
+            "value" : "PearCleaner Refined の最新の追加機能をチェックしてください。"
           }
         },
         "ko" : {
@@ -15323,31 +15323,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sprawdź najnowsze dodatki do Refined."
+            "value" : "Sprawdź najnowsze dodatki do PearCleaner Refined."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confira as últimas adições ao Refined."
+            "value" : "Confira as últimas adições ao PearCleaner Refined."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confira as últimas adições ao Refined."
+            "value" : "Confira as últimas adições ao PearCleaner Refined."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ознакомьтесь с последними дополнениями к Refined."
+            "value" : "Ознакомьтесь с последними дополнениями к PearCleaner Refined."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozrite si najnovšie prírastky do Refined."
+            "value" : "Pozrite si najnovšie prírastky do PearCleaner Refined."
           }
         },
         "sl" : {
@@ -15359,37 +15359,37 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined'a en son eklenenleri inceleyin."
+            "value" : "PearCleaner Refined'a en son eklenenleri inceleyin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ознайомтеся з останніми доповненнями до Refined."
+            "value" : "Ознайомтеся з останніми доповненнями до PearCleaner Refined."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xem các bổ sung mới nhất cho Refined."
+            "value" : "Xem các bổ sung mới nhất cho PearCleaner Refined."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看 Refined 的最新添加内容。"
+            "value" : "查看 PearCleaner Refined 的最新添加内容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看 Refined 的最新新增功能。"
+            "value" : "查看 PearCleaner Refined 的最新新增功能。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看 Refined 的最新新增功能。"
+            "value" : "查看 PearCleaner Refined 的最新新增功能。"
           }
         }
       }
@@ -25560,7 +25560,7 @@
         }
       }
     },
-    "Enabling the CLI will allow you to execute Refined actions from the Terminal. This will add refined command into /usr/local/bin so it's available directly from your PATH environment variable. Try it after enabling:\n\n> refined --help" : {
+    "Enabling the CLI will allow you to execute PearCleaner Refined actions from the Terminal. This will add refined command into /usr/local/bin so it's available directly from your PATH environment variable. Try it after enabling:\n\n> refined --help" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -25571,25 +25571,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Habilitar la CLI te permitirá ejecutar acciones de Refined desde el Terminal. Esto añadirá el comando pearcleaner en /usr/local/bin para que esté disponible directamente desde tu variable de entorno PATH. Inténtalo después de habilitar:\n\n> refined --help"
+            "value" : "Habilitar la CLI te permitirá ejecutar acciones de PearCleaner Refined desde el Terminal. Esto añadirá el comando pearcleaner en /usr/local/bin para que esté disponible directamente desde tu variable de entorno PATH. Inténtalo después de habilitar:\n\n> refined --help"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ceci active l’option d’interface de ligne de commande vous permettant d'exécuter des actions liées à Refined à partir du terminal de macOS en ajoutant la commande \"pearcleaner\" dans /usr/local/bin afin qu'elle soit disponible directement à partir de votre variable d'environnement PATH. Après avoir activer cette option, essayez par vous même en tapant \"refined --help\" dans le terminal."
+            "value" : "Ceci active l’option d’interface de ligne de commande vous permettant d'exécuter des actions liées à PearCleaner Refined à partir du terminal de macOS en ajoutant la commande \"pearcleaner\" dans /usr/local/bin afin qu'elle soit disponible directement à partir de votre variable d'environnement PATH. Après avoir activer cette option, essayez par vous même en tapant \"refined --help\" dans le terminal."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mengaktifkan CLI/Baris Perintah akan memungkinkan Anda menjalankan tindakan Refined dari Terminal. Ini akan menambahkan perintah pearcleaner ke dalam /usr/local/bin sehingga tersedia langsung dari variabel lingkungan PATH Anda. Coba perintah di bawah ini setelah mengaktifkan:\n\n> refined --help"
+            "value" : "Mengaktifkan CLI/Baris Perintah akan memungkinkan Anda menjalankan tindakan PearCleaner Refined dari Terminal. Ini akan menambahkan perintah pearcleaner ke dalam /usr/local/bin sehingga tersedia langsung dari variabel lingkungan PATH Anda. Coba perintah di bawah ini setelah mengaktifkan:\n\n> refined --help"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abilitare la CLI ti permetterà di eseguire azioni di Refined dal Terminale. Questo aggiungerà il comando pearcleaner in /usr/local/bin rendendolo disponibile direttamente dalla tua variabile d'ambiente PATH. Provalo dopo averlo abilitato:\n\n> refined --help"
+            "value" : "Abilitare la CLI ti permetterà di eseguire azioni di PearCleaner Refined dal Terminale. Questo aggiungerà il comando pearcleaner in /usr/local/bin rendendolo disponibile direttamente dalla tua variabile d'ambiente PATH. Provalo dopo averlo abilitato:\n\n> refined --help"
           }
         },
         "ja" : {
@@ -25601,31 +25601,31 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pearclaner CLI를 활성화하면 터미널에서 Refined 작업을 실행할 수 있습니다. 이는 pearcleaner 명령을 /usr/local/bin에 추가하여 PATH 환경 변수에서 직접 사용할 수 있게 합니다. 활성화 후 시도해 보세요:\n\n> refined --help"
+            "value" : "Pearclaner CLI를 활성화하면 터미널에서 PearCleaner Refined 작업을 실행할 수 있습니다. 이는 pearcleaner 명령을 /usr/local/bin에 추가하여 PATH 환경 변수에서 직접 사용할 수 있게 합니다. 활성화 후 시도해 보세요:\n\n> refined --help"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Włączenie CLI umożliwi wykonywanie działań Refined z poziomu terminala. Spowoduje to dodanie polecenia pearcleaner do katalogu /usr/local/bin, dzięki czemu będzie ono dostępne bezpośrednio z poziomu zmiennej środowiskowej PATH. Po włączeniu spróbuj wykonać polecenie:\n\n> refined --help"
+            "value" : "Włączenie CLI umożliwi wykonywanie działań PearCleaner Refined z poziomu terminala. Spowoduje to dodanie polecenia pearcleaner do katalogu /usr/local/bin, dzięki czemu będzie ono dostępne bezpośrednio z poziomu zmiennej środowiskowej PATH. Po włączeniu spróbuj wykonać polecenie:\n\n> refined --help"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Habilitar a CLI permitirá que você execute ações do Refined a partir do Terminal. Isso adicionará o comando pearcleaner em /usr/local/bin, tornando-o disponível diretamente a partir da sua variável de ambiente PATH. Experimente depois de habilitar:\n\n> refined --help"
+            "value" : "Habilitar a CLI permitirá que você execute ações do PearCleaner Refined a partir do Terminal. Isso adicionará o comando pearcleaner em /usr/local/bin, tornando-o disponível diretamente a partir da sua variável de ambiente PATH. Experimente depois de habilitar:\n\n> refined --help"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ativar a CLI permitirá que execute ações do Refined a partir do Terminal. Isto adicionará o comando pearcleaner em /usr/local/bin para que esteja disponível diretamente a partir da sua variável de ambiente PATH. Experimente após ativar:\n\n> refined --help"
+            "value" : "Ativar a CLI permitirá que execute ações do PearCleaner Refined a partir do Terminal. Isto adicionará o comando pearcleaner em /usr/local/bin para que esteja disponível diretamente a partir da sua variável de ambiente PATH. Experimente após ativar:\n\n> refined --help"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включение CLI позволит вам выполнять действия с Refined из терминала. Это добавит команду pearcleaner в /usr/local/bin, чтобы она была доступна непосредственно из вашей переменной окружения PATH. Попробуйте ее после включения:\n\n> pear —help"
+            "value" : "Включение CLI позволит вам выполнять действия с PearCleaner Refined из терминала. Это добавит команду pearcleaner в /usr/local/bin, чтобы она была доступна непосредственно из вашей переменной окружения PATH. Попробуйте ее после включения:\n\n> pear —help"
           }
         },
         "sk" : {
@@ -25637,43 +25637,43 @@
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omogočanje CLI vam bo omogočilo izvajanje dejanj Refined iz terminala. To bo dodalo ukaz pearcleaner v /usr/local/bin, tako da bo neposredno na voljo iz vaše spremenljivke okolja PATH. Poskusite po omogočitvi:\n\n> refined --help"
+            "value" : "Omogočanje CLI vam bo omogočilo izvajanje dejanj PearCleaner Refined iz terminala. To bo dodalo ukaz pearcleaner v /usr/local/bin, tako da bo neposredno na voljo iz vaše spremenljivke okolja PATH. Poskusite po omogočitvi:\n\n> refined --help"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CLI’yı etkinleştirmek Refined işlevlerini Terminal’den gerçekleştirmenize imkan sağlar. Bu, pearcleaner komutunu PATH ortam değişkeninizden direkt olarak ulaşılabilir olması için /usr/local/bin içine ekleyecektir. Etkinleştirdikten sonra deneyin:\n\n> refined --help"
+            "value" : "CLI’yı etkinleştirmek PearCleaner Refined işlevlerini Terminal’den gerçekleştirmenize imkan sağlar. Bu, pearcleaner komutunu PATH ortam değişkeninizden direkt olarak ulaşılabilir olması için /usr/local/bin içine ekleyecektir. Etkinleştirdikten sonra deneyin:\n\n> refined --help"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Увімкнення CLI дозволить вам виконувати дії Refined з терміналу. Це додасть команду pearcleaner до /usr/local/bin, щоб вона була доступна безпосередньо з вашої змінної оточення PATH. Спробуйте після увімкнення:\n\n> refined --help"
+            "value" : "Увімкнення CLI дозволить вам виконувати дії PearCleaner Refined з терміналу. Це додасть команду pearcleaner до /usr/local/bin, щоб вона була доступна безпосередньо з вашої змінної оточення PATH. Спробуйте після увімкнення:\n\n> refined --help"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bật sử dụng dòng lệnh (CLI) sẽ cho phép thực thi các hành động của Refined từ Terminal. Việc này sẽ thêm lệnh pearcleaner vào thư mục /usr/local/bin, có thể gọi lệnh trực tiếp thông qua biến môi trường (PATH). Hãy thử lệnh này sau khi bật:\n\n> refined --help"
+            "value" : "Bật sử dụng dòng lệnh (CLI) sẽ cho phép thực thi các hành động của PearCleaner Refined từ Terminal. Việc này sẽ thêm lệnh pearcleaner vào thư mục /usr/local/bin, có thể gọi lệnh trực tiếp thông qua biến môi trường (PATH). Hãy thử lệnh này sau khi bật:\n\n> refined --help"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启用 CLI 后,您可以从终端执行 Refined 操作。这将把 pearcleaner 命令添加到 /usr/local/bin 中，使其可以直接从 PATH 环境变量中访问。启用后尝试：\n\n> refined --help"
+            "value" : "启用 CLI 后,您可以从终端执行 PearCleaner Refined 操作。这将把 pearcleaner 命令添加到 /usr/local/bin 中，使其可以直接从 PATH 环境变量中访问。启用后尝试：\n\n> refined --help"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啟用命令列介面（CLI）會允許你透過終端機執行 Refined 動作。這樣會將 pearcleaner 命令加至 /usr/local/bin 下，以便直接從你的 PATH 環境變數使用。當你啟用之後，就可以嘗試它：\n\n> refined --help"
+            "value" : "啟用命令列介面（CLI）會允許你透過終端機執行 PearCleaner Refined 動作。這樣會將 pearcleaner 命令加至 /usr/local/bin 下，以便直接從你的 PATH 環境變數使用。當你啟用之後，就可以嘗試它：\n\n> refined --help"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啟用命令列介面（CLI）會允許你透過終端機執行 Refined 動作。這樣會將 pearcleaner 命令加至 /usr/local/bin 下，以便直接從你的 PATH 環境變數使用。當你啟用之後，就可以嘗試它：\n\n> refined --help"
+            "value" : "啟用命令列介面（CLI）會允許你透過終端機執行 PearCleaner Refined 動作。這樣會將 pearcleaner 命令加至 /usr/local/bin 下，以便直接從你的 PATH 環境變數使用。當你啟用之後，就可以嘗試它：\n\n> refined --help"
           }
         }
       }
@@ -37148,37 +37148,37 @@
         }
       }
     },
-    "Launch Refined at login" : {
+    "Launch PearCleaner Refined at login" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starte Refined beim Start"
+            "value" : "Starte PearCleaner Refined beim Start"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Refined al iniciar sesión"
+            "value" : "Iniciar PearCleaner Refined al iniciar sesión"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Démarrer Refined au démarrage "
+            "value" : "Démarrer PearCleaner Refined au démarrage "
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luncurkan Refined saat masuk"
+            "value" : "Luncurkan PearCleaner Refined saat masuk"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avvia Refined all'accesso"
+            "value" : "Avvia PearCleaner Refined all'accesso"
           }
         },
         "ja" : {
@@ -37190,79 +37190,79 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "로그인 시 Refined 실행"
+            "value" : "로그인 시 PearCleaner Refined 실행"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uruchom Refined podczas logowania"
+            "value" : "Uruchom PearCleaner Refined podczas logowania"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Refined no login"
+            "value" : "Iniciar PearCleaner Refined no login"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar Refined ao iniciar sessão"
+            "value" : "Iniciar PearCleaner Refined ao iniciar sessão"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запускать Refined при входе в систему"
+            "value" : "Запускать PearCleaner Refined при входе в систему"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spustiť Refined pri prihlásení"
+            "value" : "Spustiť PearCleaner Refined pri prihlásení"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaženi Refined ob prijavi"
+            "value" : "Zaženi PearCleaner Refined ob prijavi"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oturum açıldığında Refined’ı başlat"
+            "value" : "Oturum açıldığında PearCleaner Refined’ı başlat"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запускати Refined після логіну"
+            "value" : "Запускати PearCleaner Refined після логіну"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Refined khi đăng nhập"
+            "value" : "Mở PearCleaner Refined khi đăng nhập"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在登录时启动 Refined"
+            "value" : "在登录时启动 PearCleaner Refined"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登入時啟動 Refined"
+            "value" : "登入時啟動 PearCleaner Refined"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登入時啟動 Refined"
+            "value" : "登入時啟動 PearCleaner Refined"
           }
         }
       }
@@ -50272,43 +50272,43 @@
         }
       }
     },
-    "Refined and all of its files will be cleanly removed, are you sure?" : {
+    "PearCleaner Refined and all of its files will be cleanly removed, are you sure?" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined und alle seine Dateien werden sauber entfernt, sind Sie sicher?"
+            "value" : "PearCleaner Refined und alle seine Dateien werden sauber entfernt, sind Sie sicher?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Está seguro de que desea eliminar Refined y todos sus archivos?"
+            "value" : "¿Está seguro de que desea eliminar PearCleaner Refined y todos sus archivos?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined et tous ses fichiers seront supprimés, êtes-vous sûr(e) ?"
+            "value" : "PearCleaner Refined et tous ses fichiers seront supprimés, êtes-vous sûr(e) ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined dan semua filenya akan dihapus dengan bersih, apakah Anda yakin?"
+            "value" : "PearCleaner Refined dan semua filenya akan dihapus dengan bersih, apakah Anda yakin?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined e tutti i suoi file verranno rimossi completamente, sei sicuro?"
+            "value" : "PearCleaner Refined e tutti i suoi file verranno rimossi completamente, sei sicuro?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined とそのすべてのファイルが完全に削除されます。よろしいですか？"
+            "value" : "PearCleaner Refined とそのすべてのファイルが完全に削除されます。よろしいですか？"
           }
         },
         "ko" : {
@@ -50320,232 +50320,232 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined i wszystkie jego pliki zostaną całkowicie usunięte. Czy na pewno chcesz to zrobić?"
+            "value" : "PearCleaner Refined i wszystkie jego pliki zostaną całkowicie usunięte. Czy na pewno chcesz to zrobić?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Refined e todos os seus arquivos serão removidos de forma limpa, tem certeza?"
+            "value" : "O PearCleaner Refined e todos os seus arquivos serão removidos de forma limpa, tem certeza?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Refined e todos os seus ficheiros serão removidos de forma limpa, tem a certeza?"
+            "value" : "O PearCleaner Refined e todos os seus ficheiros serão removidos de forma limpa, tem a certeza?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined и все его файлы будут полностью удалены, вы уверены?"
+            "value" : "PearCleaner Refined и все его файлы будут полностью удалены, вы уверены?"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined a všetky jeho súbory budú úplne odstránené, si si istý?"
+            "value" : "PearCleaner Refined a všetky jeho súbory budú úplne odstránené, si si istý?"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined in vse njegove datoteke bodo čisto odstranjene, ste prepričani?"
+            "value" : "PearCleaner Refined in vse njegove datoteke bodo čisto odstranjene, ste prepričani?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined ve onun tüm dosyaları tamamen kaldırılacak, emin misiniz?"
+            "value" : "PearCleaner Refined ve onun tüm dosyaları tamamen kaldırılacak, emin misiniz?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined і всі його файли буде повністю видалено, ви впевнені?"
+            "value" : "PearCleaner Refined і всі його файли буде повністю видалено, ви впевнені?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined và tất cả các tệp của nó sẽ bị gỡ bỏ sạch sẽ, bạn có chắc chắn không?"
+            "value" : "PearCleaner Refined và tất cả các tệp của nó sẽ bị gỡ bỏ sạch sẽ, bạn có chắc chắn không?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 及其所有文件将被干净地移除，您确定吗？"
+            "value" : "PearCleaner Refined 及其所有文件将被干净地移除，您确定吗？"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 及其全部檔案將會完全移除，你確定嗎？"
+            "value" : "PearCleaner Refined 及其全部檔案將會完全移除，你確定嗎？"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 及其全部檔案將會完全移除，你確定嗎？"
+            "value" : "PearCleaner Refined 及其全部檔案將會完全移除，你確定嗎？"
           }
         }
       }
     },
-    "Refined CLI support" : {
+    "PearCleaner Refined CLI support" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined CLI Unterstützung"
+            "value" : "PearCleaner Refined CLI Unterstützung"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soporte para Refined CLI"
+            "value" : "Soporte para PearCleaner Refined CLI"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajouter Refined à l’interface de ligne de commande"
+            "value" : "Ajouter PearCleaner Refined à l’interface de ligne de commande"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dukungan CLI/Baris Perintah Refined"
+            "value" : "Dukungan CLI/Baris Perintah PearCleaner Refined"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supporto CLI Refined"
+            "value" : "Supporto CLI PearCleaner Refined"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined CLI サポート"
+            "value" : "PearCleaner Refined CLI サポート"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined CLI 지원"
+            "value" : "PearCleaner Refined CLI 지원"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obsługa Refined CLI"
+            "value" : "Obsługa PearCleaner Refined CLI"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suporte CLI do Refined"
+            "value" : "Suporte CLI do PearCleaner Refined"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suporte CLI do Refined"
+            "value" : "Suporte CLI do PearCleaner Refined"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поддержка CLI Refined"
+            "value" : "Поддержка CLI PearCleaner Refined"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined CLI podpora"
+            "value" : "PearCleaner Refined CLI podpora"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podpora za Refined CLI"
+            "value" : "Podpora za PearCleaner Refined CLI"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined CLI desteği"
+            "value" : "PearCleaner Refined CLI desteği"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Підтримка Refined CLI"
+            "value" : "Підтримка PearCleaner Refined CLI"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hỗ trợ sử dụng Refined bằng dòng lệnh"
+            "value" : "Hỗ trợ sử dụng PearCleaner Refined bằng dòng lệnh"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined CLI 支持"
+            "value" : "PearCleaner Refined CLI 支持"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 命令列介面（CLI）支援"
+            "value" : "PearCleaner Refined 命令列介面（CLI）支援"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 命令列介面（CLI）支援"
+            "value" : "PearCleaner Refined 命令列介面（CLI）支援"
           }
         }
       }
     },
-    "Refined requires permissions to search all system locations comprehensively." : {
+    "PearCleaner Refined requires permissions to search all system locations comprehensively." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined benötigt Berechtigungen, um alle Systemstandorte umfassend zu durchsuchen."
+            "value" : "PearCleaner Refined benötigt Berechtigungen, um alle Systemstandorte umfassend zu durchsuchen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined requiere permisos para buscar en todas las ubicaciones del sistema de manera exhaustiva."
+            "value" : "PearCleaner Refined requiere permisos para buscar en todas las ubicaciones del sistema de manera exhaustiva."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined nécessite des autorisations pour rechercher de manière exhaustive tous les emplacements système."
+            "value" : "PearCleaner Refined nécessite des autorisations pour rechercher de manière exhaustive tous les emplacements système."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined memerlukan izin untuk mencari semua lokasi sistem secara menyeluruh."
+            "value" : "PearCleaner Refined memerlukan izin untuk mencari semua lokasi sistem secara menyeluruh."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined richiede autorizzazioni per cercare in modo completo tutte le posizioni di sistema."
+            "value" : "PearCleaner Refined richiede autorizzazioni per cercare in modo completo tutte le posizioni di sistema."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined はすべてのシステムの場所を包括的に検索するための権限が必要です。"
+            "value" : "PearCleaner Refined はすべてのシステムの場所を包括的に検索するための権限が必要です。"
           }
         },
         "ko" : {
@@ -50557,109 +50557,109 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined wymaga uprawnień do kompleksowego przeszukiwania wszystkich lokalizacji systemowych."
+            "value" : "PearCleaner Refined wymaga uprawnień do kompleksowego przeszukiwania wszystkich lokalizacji systemowych."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined requer permissões para pesquisar de forma abrangente todos os locais do sistema."
+            "value" : "PearCleaner Refined requer permissões para pesquisar de forma abrangente todos os locais do sistema."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined requer permissões para pesquisar todos os locais do sistema de forma abrangente."
+            "value" : "PearCleaner Refined requer permissões para pesquisar todos os locais do sistema de forma abrangente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined требует разрешений для всестороннего поиска по всем системным местоположениям."
+            "value" : "PearCleaner Refined требует разрешений для всестороннего поиска по всем системным местоположениям."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined vyžaduje povolenia na komplexné prehľadávanie všetkých systémových umiestnení."
+            "value" : "PearCleaner Refined vyžaduje povolenia na komplexné prehľadávanie všetkých systémových umiestnení."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined potrebuje dovoljenja za celovito iskanje po vseh sistemskih lokacijah."
+            "value" : "PearCleaner Refined potrebuje dovoljenja za celovito iskanje po vseh sistemskih lokacijah."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined, tüm sistem konumlarını kapsamlı bir şekilde aramak için izin gerektirir."
+            "value" : "PearCleaner Refined, tüm sistem konumlarını kapsamlı bir şekilde aramak için izin gerektirir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined потребує дозволів для всебічного пошуку у всіх системних місцях."
+            "value" : "PearCleaner Refined потребує дозволів для всебічного пошуку у всіх системних місцях."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined yêu cầu quyền để tìm kiếm toàn diện tất cả các vị trí hệ thống."
+            "value" : "PearCleaner Refined yêu cầu quyền để tìm kiếm toàn diện tất cả các vị trí hệ thống."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 需要权限来全面搜索所有系统位置。"
+            "value" : "PearCleaner Refined 需要权限来全面搜索所有系统位置。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 需要權限來全面搜索所有系統位置。"
+            "value" : "PearCleaner Refined 需要權限來全面搜索所有系統位置。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 需要權限來全面搜尋所有系統位置。"
+            "value" : "PearCleaner Refined 需要權限來全面搜尋所有系統位置。"
           }
         }
       }
     },
-    "Refined Uninstall" : {
-      "comment" : "Right click context menu item when using the Finder extension to uninstall using Refined",
+    "PearCleaner Refined Uninstall" : {
+      "comment" : "Right click context menu item when using the Finder extension to uninstall using PearCleaner Refined",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined Deinstallation"
+            "value" : "PearCleaner Refined Deinstallation"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desinstalar Refined"
+            "value" : "Desinstalar PearCleaner Refined"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Désinstaller avec Refined"
+            "value" : "Désinstaller avec PearCleaner Refined"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copot Refined"
+            "value" : "Copot PearCleaner Refined"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disinstalla Refined"
+            "value" : "Disinstalla PearCleaner Refined"
           }
         },
         "ja" : {
@@ -50671,31 +50671,31 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 제거"
+            "value" : "PearCleaner Refined 제거"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odinstaluj za pomocą Refined"
+            "value" : "Odinstaluj za pomocą PearCleaner Refined"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desinstalar o Refined"
+            "value" : "Desinstalar o PearCleaner Refined"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desinstalar Refined"
+            "value" : "Desinstalar PearCleaner Refined"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить через Refined"
+            "value" : "Удалить через PearCleaner Refined"
           }
         },
         "sk" : {
@@ -50707,83 +50707,83 @@
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odstrani Refined"
+            "value" : "Odstrani PearCleaner Refined"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined ile Kaldırma"
+            "value" : "PearCleaner Refined ile Kaldırma"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалити через Refined"
+            "value" : "Видалити через PearCleaner Refined"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gỡ cài đặt Refined"
+            "value" : "Gỡ cài đặt PearCleaner Refined"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 卸载"
+            "value" : "PearCleaner Refined 卸载"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 解除安裝"
+            "value" : "PearCleaner Refined 解除安裝"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 解除安裝"
+            "value" : "PearCleaner Refined 解除安裝"
           }
         }
       }
     },
-    "Refined will ask you to enter your password once to enable the helper, then all subsequent privileged operations will run without any other prompts as long as the helper stays enabled in Settings > Login Items. This authorization is all managed by macOS via SMAppService." : {
+    "PearCleaner Refined will ask you to enter your password once to enable the helper, then all subsequent privileged operations will run without any other prompts as long as the helper stays enabled in Settings > Login Items. This authorization is all managed by macOS via SMAppService." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined wird Sie einmal nach Ihrem Passwort fragen, um den Helfer zu aktivieren, dann werden alle nachfolgenden privilegierten Operationen ohne weitere Aufforderungen ausgeführt, solange der Helfer in Einstellungen > Anmeldeobjekte aktiviert bleibt. Diese Autorisierung wird von macOS über SMAppService verwaltet."
+            "value" : "PearCleaner Refined wird Sie einmal nach Ihrem Passwort fragen, um den Helfer zu aktivieren, dann werden alle nachfolgenden privilegierten Operationen ohne weitere Aufforderungen ausgeführt, solange der Helfer in Einstellungen > Anmeldeobjekte aktiviert bleibt. Diese Autorisierung wird von macOS über SMAppService verwaltet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined te pedirá que ingreses tu contraseña una vez para habilitar el asistente, luego todas las operaciones privilegiadas posteriores se ejecutarán sin ningún otro aviso mientras el asistente permanezca habilitado en Configuración > Elementos de inicio de sesión. Esta autorización es gestionada por macOS a través de SMAppService."
+            "value" : "PearCleaner Refined te pedirá que ingreses tu contraseña una vez para habilitar el asistente, luego todas las operaciones privilegiadas posteriores se ejecutarán sin ningún otro aviso mientras el asistente permanezca habilitado en Configuración > Elementos de inicio de sesión. Esta autorización es gestionada por macOS a través de SMAppService."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined vous demandera de saisir votre mot de passe une fois pour activer l'assistant, puis toutes les opérations privilégiées suivantes s'exécuteront sans aucune autre invite tant que l'assistant reste activé dans Réglages > Éléments de connexion. Cette autorisation est gérée par macOS via SMAppService."
+            "value" : "PearCleaner Refined vous demandera de saisir votre mot de passe une fois pour activer l'assistant, puis toutes les opérations privilégiées suivantes s'exécuteront sans aucune autre invite tant que l'assistant reste activé dans Réglages > Éléments de connexion. Cette autorisation est gérée par macOS via SMAppService."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined akan meminta Anda memasukkan kata sandi sekali untuk mengaktifkan pembantu, kemudian semua operasi istimewa berikutnya akan berjalan tanpa permintaan lain selama pembantu tetap diaktifkan di Pengaturan > Item Masuk. Otorisasi ini dikelola oleh macOS melalui SMAppService."
+            "value" : "PearCleaner Refined akan meminta Anda memasukkan kata sandi sekali untuk mengaktifkan pembantu, kemudian semua operasi istimewa berikutnya akan berjalan tanpa permintaan lain selama pembantu tetap diaktifkan di Pengaturan > Item Masuk. Otorisasi ini dikelola oleh macOS melalui SMAppService."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined ti chiederà di inserire la tua password una volta per abilitare l'assistente, quindi tutte le operazioni privilegiate successive verranno eseguite senza altri avvisi finché l'assistente rimane abilitato in Impostazioni > Elementi di accesso. Questa autorizzazione è gestita da macOS tramite SMAppService."
+            "value" : "PearCleaner Refined ti chiederà di inserire la tua password una volta per abilitare l'assistente, quindi tutte le operazioni privilegiate successive verranno eseguite senza altri avvisi finché l'assistente rimane abilitato in Impostazioni > Elementi di accesso. Questa autorizzazione è gestita da macOS tramite SMAppService."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined は、ヘルパーを有効にするために一度だけパスワードを入力するよう求め、その後、ヘルパーが設定 > ログイン項目で有効なままである限り、すべての後続の特権操作は他のプロンプトなしで実行されます。この承認は macOS によって SMAppService 経由で管理されます。"
+            "value" : "PearCleaner Refined は、ヘルパーを有効にするために一度だけパスワードを入力するよう求め、その後、ヘルパーが設定 > ログイン項目で有効なままである限り、すべての後続の特権操作は他のプロンプトなしで実行されます。この承認は macOS によって SMAppService 経由で管理されます。"
           }
         },
         "ko" : {
@@ -50795,108 +50795,108 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined poprosi Cię o podanie hasła raz, aby włączyć pomocnika, a następnie wszystkie kolejne operacje uprzywilejowane będą działać bez żadnych innych monitów, dopóki pomocnik pozostaje włączony w Ustawieniach > Elementy logowania. Ta autoryzacja jest zarządzana przez macOS za pośrednictwem SMAppService."
+            "value" : "PearCleaner Refined poprosi Cię o podanie hasła raz, aby włączyć pomocnika, a następnie wszystkie kolejne operacje uprzywilejowane będą działać bez żadnych innych monitów, dopóki pomocnik pozostaje włączony w Ustawieniach > Elementy logowania. Ta autoryzacja jest zarządzana przez macOS za pośrednictwem SMAppService."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Refined pedirá que você insira sua senha uma vez para ativar o assistente, então todas as operações privilegiadas subsequentes serão executadas sem qualquer outro aviso, desde que o assistente permaneça ativado em Configurações > Itens de Login. Esta autorização é gerenciada pelo macOS via SMAppService."
+            "value" : "O PearCleaner Refined pedirá que você insira sua senha uma vez para ativar o assistente, então todas as operações privilegiadas subsequentes serão executadas sem qualquer outro aviso, desde que o assistente permaneça ativado em Configurações > Itens de Login. Esta autorização é gerenciada pelo macOS via SMAppService."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Refined pedirá que você insira sua senha uma vez para habilitar o assistente, então todas as operações privilegiadas subsequentes serão executadas sem outros avisos, desde que o assistente permaneça habilitado em Ajustes > Itens de Início de Sessão. Esta autorização é toda gerida pelo macOS via SMAppService."
+            "value" : "O PearCleaner Refined pedirá que você insira sua senha uma vez para habilitar o assistente, então todas as operações privilegiadas subsequentes serão executadas sem outros avisos, desde que o assistente permaneça habilitado em Ajustes > Itens de Início de Sessão. Esta autorização é toda gerida pelo macOS via SMAppService."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined попросит вас ввести пароль один раз, чтобы включить помощник, после чего все последующие привилегированные операции будут выполняться без дополнительных запросов, пока помощник остается включенным в Настройки > Элементы входа. Это разрешение управляется macOS через SMAppService."
+            "value" : "PearCleaner Refined попросит вас ввести пароль один раз, чтобы включить помощник, после чего все последующие привилегированные операции будут выполняться без дополнительных запросов, пока помощник остается включенным в Настройки > Элементы входа. Это разрешение управляется macOS через SMAppService."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined vás požiada o zadanie hesla raz na povolenie pomocníka, potom všetky nasledujúce privilegované operácie budú prebiehať bez ďalších výziev, pokiaľ pomocník zostane povolený v Nastaveniach > Položky prihlásenia. Toto overenie je spravované systémom macOS prostredníctvom SMAppService."
+            "value" : "PearCleaner Refined vás požiada o zadanie hesla raz na povolenie pomocníka, potom všetky nasledujúce privilegované operácie budú prebiehať bez ďalších výziev, pokiaľ pomocník zostane povolený v Nastaveniach > Položky prihlásenia. Toto overenie je spravované systémom macOS prostredníctvom SMAppService."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined vas bo prosil, da enkrat vnesete geslo za omogočanje pomočnika, nato pa bodo vse nadaljnje privilegirane operacije potekale brez drugih pozivov, dokler bo pomočnik ostal omogočen v Nastavitve > Elementi za prijavo. To avtorizacijo upravlja macOS prek SMAppService."
+            "value" : "PearCleaner Refined vas bo prosil, da enkrat vnesete geslo za omogočanje pomočnika, nato pa bodo vse nadaljnje privilegirane operacije potekale brez drugih pozivov, dokler bo pomočnik ostal omogočen v Nastavitve > Elementi za prijavo. To avtorizacijo upravlja macOS prek SMAppService."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined, yardımcıyı etkinleştirmek için sizden bir kez şifrenizi girmenizi isteyecek, ardından yardımcı Ayarlar > Giriş Öğeleri'nde etkin kaldığı sürece tüm sonraki ayrıcalıklı işlemler başka bir uyarı olmadan çalışacaktır. Bu yetkilendirme, macOS tarafından SMAppService aracılığıyla yönetilir."
+            "value" : "PearCleaner Refined, yardımcıyı etkinleştirmek için sizden bir kez şifrenizi girmenizi isteyecek, ardından yardımcı Ayarlar > Giriş Öğeleri'nde etkin kaldığı sürece tüm sonraki ayrıcalıklı işlemler başka bir uyarı olmadan çalışacaktır. Bu yetkilendirme, macOS tarafından SMAppService aracılığıyla yönetilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined попросить вас ввести пароль один раз, щоб увімкнути помічника, після чого всі наступні привілейовані операції будуть виконуватися без будь-яких інших запитів, доки помічник залишається увімкненим у Налаштуваннях > Елементи входу. Ця авторизація керується macOS через SMAppService."
+            "value" : "PearCleaner Refined попросить вас ввести пароль один раз, щоб увімкнути помічника, після чого всі наступні привілейовані операції будуть виконуватися без будь-яких інших запитів, доки помічник залишається увімкненим у Налаштуваннях > Елементи входу. Ця авторизація керується macOS через SMAppService."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined sẽ yêu cầu bạn nhập mật khẩu một lần để kích hoạt trình trợ giúp, sau đó tất cả các thao tác đặc quyền tiếp theo sẽ chạy mà không có bất kỳ lời nhắc nào khác miễn là trình trợ giúp vẫn được bật trong Cài đặt > Mục đăng nhập. Sự ủy quyền này được quản lý bởi macOS thông qua SMAppService."
+            "value" : "PearCleaner Refined sẽ yêu cầu bạn nhập mật khẩu một lần để kích hoạt trình trợ giúp, sau đó tất cả các thao tác đặc quyền tiếp theo sẽ chạy mà không có bất kỳ lời nhắc nào khác miễn là trình trợ giúp vẫn được bật trong Cài đặt > Mục đăng nhập. Sự ủy quyền này được quản lý bởi macOS thông qua SMAppService."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 会要求您输入密码一次以启用助手，然后所有后续的特权操作将在没有其他提示的情况下运行，只要助手在设置 > 登录项中保持启用状态。此授权由 macOS 通过 SMAppService 管理。"
+            "value" : "PearCleaner Refined 会要求您输入密码一次以启用助手，然后所有后续的特权操作将在没有其他提示的情况下运行，只要助手在设置 > 登录项中保持启用状态。此授权由 macOS 通过 SMAppService 管理。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 會要求您輸入密碼一次以啟用助手，然後所有後續的特權操作將在不提示的情況下運行，只要助手在設定 > 登入項目中保持啟用狀態。此授權由 macOS 通過 SMAppService 管理。"
+            "value" : "PearCleaner Refined 會要求您輸入密碼一次以啟用助手，然後所有後續的特權操作將在不提示的情況下運行，只要助手在設定 > 登入項目中保持啟用狀態。此授權由 macOS 通過 SMAppService 管理。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 會要求您輸入密碼一次以啟用助手，然後所有後續的特權操作將在不提示的情況下運行，只要助手在設定 > 登入項目中保持啟用狀態。此授權由 macOS 通過 SMAppService 管理。"
+            "value" : "PearCleaner Refined 會要求您輸入密碼一次以啟用助手，然後所有後續的特權操作將在不提示的情況下運行，只要助手在設定 > 登入項目中保持啟用狀態。此授權由 macOS 通過 SMAppService 管理。"
           }
         }
       }
     },
-    "Refined will strip the %@ architecture from %@'s executable file to save space. Would you like to proceed?" : {
+    "PearCleaner Refined will strip the %@ architecture from %@'s executable file to save space. Would you like to proceed?" : {
       "comment" : "Lipo alert message",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined wird die %@-Architektur aus der ausführbaren Datei von %@ entfernen, um Speicherplatz zu sparen. Möchten Sie fortfahren?"
+            "value" : "PearCleaner Refined wird die %@-Architektur aus der ausführbaren Datei von %@ entfernen, um Speicherplatz zu sparen. Möchten Sie fortfahren?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined eliminará la arquitectura %@ del archivo ejecutable de %@ para ahorrar espacio. ¿Desea continuar?"
+            "value" : "PearCleaner Refined eliminará la arquitectura %@ del archivo ejecutable de %@ para ahorrar espacio. ¿Desea continuar?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined supprimera l'architecture %@ du fichier exécutable de %@ pour économiser de l'espace. Voulez-vous continuer ?"
+            "value" : "PearCleaner Refined supprimera l'architecture %@ du fichier exécutable de %@ pour économiser de l'espace. Voulez-vous continuer ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined akan menghapus arsitektur %@ dari file eksekusi %@ untuk menghemat ruang. Apakah Anda ingin melanjutkan?"
+            "value" : "PearCleaner Refined akan menghapus arsitektur %@ dari file eksekusi %@ untuk menghemat ruang. Apakah Anda ingin melanjutkan?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined rimuoverà l'architettura %@ dal file eseguibile di %@ per risparmiare spazio. Vuoi procedere?"
+            "value" : "PearCleaner Refined rimuoverà l'architettura %@ dal file eseguibile di %@ per risparmiare spazio. Vuoi procedere?"
           }
         },
         "ja" : {
@@ -50914,55 +50914,55 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined usunie architekturę %@ z pliku wykonywalnego %@, aby zaoszczędzić miejsce. Czy chcesz kontynuować?"
+            "value" : "PearCleaner Refined usunie architekturę %@ z pliku wykonywalnego %@, aby zaoszczędzić miejsce. Czy chcesz kontynuować?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined removerá a arquitetura %@ do arquivo executável de %@ para economizar espaço. Deseja continuar?"
+            "value" : "PearCleaner Refined removerá a arquitetura %@ do arquivo executável de %@ para economizar espaço. Deseja continuar?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Refined irá remover a arquitetura %@ do arquivo executável de %@ para economizar espaço. Deseja continuar?"
+            "value" : "O PearCleaner Refined irá remover a arquitetura %@ do arquivo executável de %@ para economizar espaço. Deseja continuar?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined удалит архитектуру %@ из исполняемого файла %@ для экономии места. Хотите продолжить?"
+            "value" : "PearCleaner Refined удалит архитектуру %@ из исполняемого файла %@ для экономии места. Хотите продолжить?"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined odstráni architektúru %@ z vykonávacieho súboru %@, aby ušetril miesto. Chcete pokračovať?"
+            "value" : "PearCleaner Refined odstráni architektúru %@ z vykonávacieho súboru %@, aby ušetril miesto. Chcete pokračovať?"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined bo odstranil arhitekturo %@ iz izvedljive datoteke %@, da prihrani prostor. Želite nadaljevati?"
+            "value" : "PearCleaner Refined bo odstranil arhitekturo %@ iz izvedljive datoteke %@, da prihrani prostor. Želite nadaljevati?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined, alan kazanmak için %@'nin çalıştırılabilir dosyasından %@ mimarisini kaldıracak. Devam etmek istiyor musunuz?"
+            "value" : "PearCleaner Refined, alan kazanmak için %@'nin çalıştırılabilir dosyasından %@ mimarisini kaldıracak. Devam etmek istiyor musunuz?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined видалить архітектуру %@ з виконуваного файлу %@, щоб заощадити місце. Бажаєте продовжити?"
+            "value" : "PearCleaner Refined видалить архітектуру %@ з виконуваного файлу %@, щоб заощадити місце. Бажаєте продовжити?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined sẽ loại bỏ kiến trúc %@ khỏi tập tin thực thi của %@ để tiết kiệm không gian. Bạn có muốn tiếp tục không?"
+            "value" : "PearCleaner Refined sẽ loại bỏ kiến trúc %@ khỏi tập tin thực thi của %@ để tiết kiệm không gian. Bạn có muốn tiếp tục không?"
           }
         },
         "zh-Hans" : {
@@ -53944,37 +53944,37 @@
         }
       }
     },
-    "Quit Refined" : {
+    "Quit PearCleaner Refined" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined beenden"
+            "value" : "PearCleaner Refined beenden"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salir de Refined"
+            "value" : "Salir de PearCleaner Refined"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitter Refined"
+            "value" : "Quitter PearCleaner Refined"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keluar Refined"
+            "value" : "Keluar PearCleaner Refined"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esci da Refined"
+            "value" : "Esci da PearCleaner Refined"
           }
         },
         "ja" : {
@@ -53986,25 +53986,25 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 종료"
+            "value" : "PearCleaner Refined 종료"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zamknij program Refined"
+            "value" : "Zamknij program PearCleaner Refined"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sair do Refined"
+            "value" : "Sair do PearCleaner Refined"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sair do Refined"
+            "value" : "Sair do PearCleaner Refined"
           }
         },
         "ru" : {
@@ -54016,49 +54016,49 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukončiť Refined"
+            "value" : "Ukončiť PearCleaner Refined"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izhod iz Refined"
+            "value" : "Izhod iz PearCleaner Refined"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined’dan Çık"
+            "value" : "PearCleaner Refined’dan Çık"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закрити Refined"
+            "value" : "Закрити PearCleaner Refined"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thoát Refined"
+            "value" : "Thoát PearCleaner Refined"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出 Refined"
+            "value" : "退出 PearCleaner Refined"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結束 Refined"
+            "value" : "結束 PearCleaner Refined"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "結束 Refined"
+            "value" : "結束 PearCleaner Refined"
           }
         }
       }
@@ -68837,42 +68837,42 @@
         }
       }
     },
-    "Since **AuthorizationExecuteWithPrivileges** has been deprecated by Apple as a less secure authentication method, it has been removed from Refined and the helper tool will be the only option going forward." : {
+    "Since **AuthorizationExecuteWithPrivileges** has been deprecated by Apple as a less secure authentication method, it has been removed from PearCleaner Refined and the helper tool will be the only option going forward." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Da **AuthorizationExecuteWithPrivileges** von Apple als weniger sichere Authentifizierungsmethode abgelehnt wurde, wurde es aus Refined entfernt und das Hilfsprogramm wird die einzige Option in Zukunft sein."
+            "value" : "Da **AuthorizationExecuteWithPrivileges** von Apple als weniger sichere Authentifizierungsmethode abgelehnt wurde, wurde es aus PearCleaner Refined entfernt und das Hilfsprogramm wird die einzige Option in Zukunft sein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dado que **AuthorizationExecuteWithPrivileges** ha sido declarado obsoleto por Apple como un método de autenticación menos seguro, ha sido eliminado de Refined y la herramienta auxiliar será la única opción en el futuro."
+            "value" : "Dado que **AuthorizationExecuteWithPrivileges** ha sido declarado obsoleto por Apple como un método de autenticación menos seguro, ha sido eliminado de PearCleaner Refined y la herramienta auxiliar será la única opción en el futuro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Étant donné que **AuthorizationExecuteWithPrivileges** a été déclaré obsolète par Apple en tant que méthode d'authentification moins sécurisée, il a été supprimé de Refined et l'outil d'assistance sera la seule option à l'avenir."
+            "value" : "Étant donné que **AuthorizationExecuteWithPrivileges** a été déclaré obsolète par Apple en tant que méthode d'authentification moins sécurisée, il a été supprimé de PearCleaner Refined et l'outil d'assistance sera la seule option à l'avenir."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karena **AuthorizationExecuteWithPrivileges** telah dihentikan oleh Apple sebagai metode otentikasi yang kurang aman, itu telah dihapus dari Refined dan alat bantu akan menjadi satu-satunya pilihan ke depan."
+            "value" : "Karena **AuthorizationExecuteWithPrivileges** telah dihentikan oleh Apple sebagai metode otentikasi yang kurang aman, itu telah dihapus dari PearCleaner Refined dan alat bantu akan menjadi satu-satunya pilihan ke depan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poiché **AuthorizationExecuteWithPrivileges** è stato deprecato da Apple come metodo di autenticazione meno sicuro, è stato rimosso da Refined e lo strumento di supporto sarà l'unica opzione d'ora in poi."
+            "value" : "Poiché **AuthorizationExecuteWithPrivileges** è stato deprecato da Apple come metodo di autenticazione meno sicuro, è stato rimosso da PearCleaner Refined e lo strumento di supporto sarà l'unica opzione d'ora in poi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple によって **AuthorizationExecuteWithPrivileges** がより安全性の低い認証方法として廃止されたため、Refined から削除され、今後はヘルパーツールのみが選択肢となります。"
+            "value" : "Apple によって **AuthorizationExecuteWithPrivileges** がより安全性の低い認証方法として廃止されたため、PearCleaner Refined から削除され、今後はヘルパーツールのみが選択肢となります。"
           }
         },
         "ko" : {
@@ -68884,31 +68884,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ponieważ **AuthorizationExecuteWithPrivileges** został uznany przez Apple za mniej bezpieczną metodę uwierzytelniania, został usunięty z Refined, a narzędzie pomocnicze będzie jedyną opcją w przyszłości."
+            "value" : "Ponieważ **AuthorizationExecuteWithPrivileges** został uznany przez Apple za mniej bezpieczną metodę uwierzytelniania, został usunięty z PearCleaner Refined, a narzędzie pomocnicze będzie jedyną opcją w przyszłości."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como **AuthorizationExecuteWithPrivileges** foi descontinuado pela Apple como um método de autenticação menos seguro, ele foi removido do Refined e a ferramenta auxiliar será a única opção daqui para frente."
+            "value" : "Como **AuthorizationExecuteWithPrivileges** foi descontinuado pela Apple como um método de autenticação menos seguro, ele foi removido do PearCleaner Refined e a ferramenta auxiliar será a única opção daqui para frente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como o **AuthorizationExecuteWithPrivileges** foi descontinuado pela Apple por ser um método de autenticação menos seguro, ele foi removido do Refined e a ferramenta auxiliar será a única opção daqui para frente."
+            "value" : "Como o **AuthorizationExecuteWithPrivileges** foi descontinuado pela Apple por ser um método de autenticação menos seguro, ele foi removido do PearCleaner Refined e a ferramenta auxiliar será a única opção daqui para frente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поскольку **AuthorizationExecuteWithPrivileges** был признан Apple устаревшим как менее безопасный метод аутентификации, он был удален из Refined, и в будущем будет доступен только вспомогательный инструмент."
+            "value" : "Поскольку **AuthorizationExecuteWithPrivileges** был признан Apple устаревшим как менее безопасный метод аутентификации, он был удален из PearCleaner Refined, и в будущем будет доступен только вспомогательный инструмент."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keďže **AuthorizationExecuteWithPrivileges** bol spoločnosťou Apple označený ako menej bezpečná metóda autentifikácie, bol odstránený z Refined a pomocný nástroj bude jedinou možnosťou do budúcna."
+            "value" : "Keďže **AuthorizationExecuteWithPrivileges** bol spoločnosťou Apple označený ako menej bezpečná metóda autentifikácie, bol odstránený z PearCleaner Refined a pomocný nástroj bude jedinou možnosťou do budúcna."
           }
         },
         "sl" : {
@@ -68920,37 +68920,37 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple tarafından daha az güvenli bir kimlik doğrulama yöntemi olarak kullanımdan kaldırılan **AuthorizationExecuteWithPrivileges**, Refined'dan kaldırılmıştır ve yardımcı araç gelecekte tek seçenek olacaktır."
+            "value" : "Apple tarafından daha az güvenli bir kimlik doğrulama yöntemi olarak kullanımdan kaldırılan **AuthorizationExecuteWithPrivileges**, PearCleaner Refined'dan kaldırılmıştır ve yardımcı araç gelecekte tek seçenek olacaktır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оскільки **AuthorizationExecuteWithPrivileges** був визнаний Apple застарілим як менш безпечний метод автентифікації, його було видалено з Refined, і в майбутньому буде доступний лише допоміжний інструмент."
+            "value" : "Оскільки **AuthorizationExecuteWithPrivileges** був визнаний Apple застарілим як менш безпечний метод автентифікації, його було видалено з PearCleaner Refined, і в майбутньому буде доступний лише допоміжний інструмент."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vì **AuthorizationExecuteWithPrivileges** đã bị Apple không còn hỗ trợ do là phương pháp xác thực kém an toàn hơn, nó đã bị loại bỏ khỏi Refined và công cụ trợ giúp sẽ là lựa chọn duy nhất trong tương lai."
+            "value" : "Vì **AuthorizationExecuteWithPrivileges** đã bị Apple không còn hỗ trợ do là phương pháp xác thực kém an toàn hơn, nó đã bị loại bỏ khỏi PearCleaner Refined và công cụ trợ giúp sẽ là lựa chọn duy nhất trong tương lai."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "由于 **AuthorizationExecuteWithPrivileges** 被 Apple 弃用为不太安全的身份验证方法，因此已从 Refined 中移除，未来将仅能使用辅助工具。"
+            "value" : "由于 **AuthorizationExecuteWithPrivileges** 被 Apple 弃用为不太安全的身份验证方法，因此已从 PearCleaner Refined 中移除，未来将仅能使用辅助工具。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "由於 **AuthorizationExecuteWithPrivileges** 被 Apple 廢棄為較不安全的身份驗證方法，因此已從 Refined 中移除，未來將僅能使用輔助工具。"
+            "value" : "由於 **AuthorizationExecuteWithPrivileges** 被 Apple 廢棄為較不安全的身份驗證方法，因此已從 PearCleaner Refined 中移除，未來將僅能使用輔助工具。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "由於 **AuthorizationExecuteWithPrivileges** 被 Apple 廢棄為較不安全的身份驗證方法，因此已從 Refined 中移除，未來將僅能使用輔助工具。"
+            "value" : "由於 **AuthorizationExecuteWithPrivileges** 被 Apple 廢棄為較不安全的身份驗證方法，因此已從 PearCleaner Refined 中移除，未來將僅能使用輔助工具。"
           }
         }
       }
@@ -73806,48 +73806,48 @@
         }
       }
     },
-    "The search sensitivity level controls how strict or lenient Refined is when finding related files for an app:\n\n• Strict – %@\n\n• Enhanced – %@\n\n• Deep – %@\n\nAt levels higher than Strict it is recommended to check found files manually." : {
+    "The search sensitivity level controls how strict or lenient PearCleaner Refined is when finding related files for an app:\n\n• Strict – %@\n\n• Enhanced – %@\n\n• Deep – %@\n\nAt levels higher than Strict it is recommended to check found files manually." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Suchsensitivitätsstufe steuert, wie streng oder nachsichtig Refined bei der Suche nach zugehörigen Dateien für eine App ist:\n\n• Streng – %1$@\n\n• Erweitert – %2$@\n\n• Tief – %3$@\n\nBei Stufen über Streng wird empfohlen, gefundene Dateien manuell zu überprüfen."
+            "value" : "Die Suchsensitivitätsstufe steuert, wie streng oder nachsichtig PearCleaner Refined bei der Suche nach zugehörigen Dateien für eine App ist:\n\n• Streng – %1$@\n\n• Erweitert – %2$@\n\n• Tief – %3$@\n\nBei Stufen über Streng wird empfohlen, gefundene Dateien manuell zu überprüfen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The search sensitivity level controls how strict or lenient Refined is when finding related files for an app:\n\n• Strict – %1$@\n\n• Enhanced – %2$@\n\n• Deep – %3$@\n\nAt levels higher than Strict it is recommended to check found files manually."
+            "value" : "The search sensitivity level controls how strict or lenient PearCleaner Refined is when finding related files for an app:\n\n• Strict – %1$@\n\n• Enhanced – %2$@\n\n• Deep – %3$@\n\nAt levels higher than Strict it is recommended to check found files manually."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El nivel de sensibilidad de búsqueda controla cuán estricto o flexible es Refined al encontrar archivos relacionados para una aplicación:\n\n• Estricto – %@\n\n• Mejorado – %@\n\n• Profundo – %@\n\nEn niveles superiores a Estricto se recomienda verificar manualmente los archivos encontrados."
+            "value" : "El nivel de sensibilidad de búsqueda controla cuán estricto o flexible es PearCleaner Refined al encontrar archivos relacionados para una aplicación:\n\n• Estricto – %@\n\n• Mejorado – %@\n\n• Profundo – %@\n\nEn niveles superiores a Estricto se recomienda verificar manualmente los archivos encontrados."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le niveau de sensibilité de la recherche contrôle la rigueur ou la tolérance de Refined lors de la recherche de fichiers associés pour une application :\n\n• Strict – %1$@\n\n• Amélioré – %2$@\n\n• Profond – %3$@\n\nÀ des niveaux supérieurs à Strict, il est recommandé de vérifier manuellement les fichiers trouvés."
+            "value" : "Le niveau de sensibilité de la recherche contrôle la rigueur ou la tolérance de PearCleaner Refined lors de la recherche de fichiers associés pour une application :\n\n• Strict – %1$@\n\n• Amélioré – %2$@\n\n• Profond – %3$@\n\nÀ des niveaux supérieurs à Strict, il est recommandé de vérifier manuellement les fichiers trouvés."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tingkat sensitivitas pencarian mengontrol seberapa ketat atau longgar Refined saat menemukan file terkait untuk sebuah aplikasi:\n\n• Ketat – %1$@\n\n• Ditingkatkan – %2$@\n\n• Mendalam – %3$@\n\nPada tingkat yang lebih tinggi dari Ketat, disarankan untuk memeriksa file yang ditemukan secara manual."
+            "value" : "Tingkat sensitivitas pencarian mengontrol seberapa ketat atau longgar PearCleaner Refined saat menemukan file terkait untuk sebuah aplikasi:\n\n• Ketat – %1$@\n\n• Ditingkatkan – %2$@\n\n• Mendalam – %3$@\n\nPada tingkat yang lebih tinggi dari Ketat, disarankan untuk memeriksa file yang ditemukan secara manual."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il livello di sensibilità della ricerca controlla quanto rigoroso o indulgente sia Refined nel trovare file correlati per un'app:\n\n• Rigoroso – %@\n\n• Avanzato – %@\n\n• Profondo – %@\n\nA livelli superiori a Rigoroso è consigliato controllare manualmente i file trovati."
+            "value" : "Il livello di sensibilità della ricerca controlla quanto rigoroso o indulgente sia PearCleaner Refined nel trovare file correlati per un'app:\n\n• Rigoroso – %@\n\n• Avanzato – %@\n\n• Profondo – %@\n\nA livelli superiori a Rigoroso è consigliato controllare manualmente i file trovati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "検索感度レベルは、アプリの関連ファイルを見つける際の Refined の厳格さまたは寛容さを制御します:\n\n• 厳格 – %@\n\n• 強化 – %@\n\n• 深度 – %@\n\n厳格以上のレベルでは、見つかったファイルを手動で確認することをお勧めします。"
+            "value" : "検索感度レベルは、アプリの関連ファイルを見つける際の PearCleaner Refined の厳格さまたは寛容さを制御します:\n\n• 厳格 – %@\n\n• 強化 – %@\n\n• 深度 – %@\n\n厳格以上のレベルでは、見つかったファイルを手動で確認することをお勧めします。"
           }
         },
         "ko" : {
@@ -73859,73 +73859,73 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poziom czułości wyszukiwania kontroluje, jak rygorystyczny lub elastyczny jest Refined przy znajdowaniu powiązanych plików dla aplikacji:\n\n• Rygorystyczny – %@\n\n• Ulepszony – %@\n\n• Głęboki – %@\n\nNa poziomach wyższych niż Rygorystyczny zaleca się ręczne sprawdzenie znalezionych plików."
+            "value" : "Poziom czułości wyszukiwania kontroluje, jak rygorystyczny lub elastyczny jest PearCleaner Refined przy znajdowaniu powiązanych plików dla aplikacji:\n\n• Rygorystyczny – %@\n\n• Ulepszony – %@\n\n• Głęboki – %@\n\nNa poziomach wyższych niż Rygorystyczny zaleca się ręczne sprawdzenie znalezionych plików."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O nível de sensibilidade da pesquisa controla quão rigoroso ou flexível o Refined é ao encontrar arquivos relacionados para um aplicativo:\n\n• Rigoroso – %@\n\n• Aprimorado – %@\n\n• Profundo – %@\n\nEm níveis superiores a Rigoroso, é recomendável verificar manualmente os arquivos encontrados."
+            "value" : "O nível de sensibilidade da pesquisa controla quão rigoroso ou flexível o PearCleaner Refined é ao encontrar arquivos relacionados para um aplicativo:\n\n• Rigoroso – %@\n\n• Aprimorado – %@\n\n• Profundo – %@\n\nEm níveis superiores a Rigoroso, é recomendável verificar manualmente os arquivos encontrados."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O nível de sensibilidade da pesquisa controla quão rigoroso ou flexível o Refined é ao encontrar arquivos relacionados para um aplicativo:\n\n• Rigoroso – %1$@\n\n• Aumentado – %2$@\n\n• Profundo – %3$@\n\nEm níveis superiores a Rigoroso, é recomendado verificar os arquivos encontrados manualmente."
+            "value" : "O nível de sensibilidade da pesquisa controla quão rigoroso ou flexível o PearCleaner Refined é ao encontrar arquivos relacionados para um aplicativo:\n\n• Rigoroso – %1$@\n\n• Aumentado – %2$@\n\n• Profundo – %3$@\n\nEm níveis superiores a Rigoroso, é recomendado verificar os arquivos encontrados manualmente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Уровень чувствительности поиска контролирует, насколько строго или мягко Refined находит связанные файлы для приложения:\n\n• Строгий – %@\n\n• Улучшенный – %@\n\n• Глубокий – %@\n\nНа уровнях выше Строгого рекомендуется проверять найденные файлы вручную."
+            "value" : "Уровень чувствительности поиска контролирует, насколько строго или мягко PearCleaner Refined находит связанные файлы для приложения:\n\n• Строгий – %@\n\n• Улучшенный – %@\n\n• Глубокий – %@\n\nНа уровнях выше Строгого рекомендуется проверять найденные файлы вручную."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Úroveň citlivosti vyhľadávania určuje, aký prísny alebo zhovievavý je Refined pri hľadaní súvisiacich súborov pre aplikáciu:\n\n• Prísny – %1$@\n\n• Vylepšený – %2$@\n\n• Hlboký – %3$@\n\nNa úrovniach vyšších ako Prísny sa odporúča manuálne skontrolovať nájdené súbory."
+            "value" : "Úroveň citlivosti vyhľadávania určuje, aký prísny alebo zhovievavý je PearCleaner Refined pri hľadaní súvisiacich súborov pre aplikáciu:\n\n• Prísny – %1$@\n\n• Vylepšený – %2$@\n\n• Hlboký – %3$@\n\nNa úrovniach vyšších ako Prísny sa odporúča manuálne skontrolovať nájdené súbory."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raven iskanja določa, kako strogo ali popustljivo je Refined pri iskanju povezanih datotek za aplikacijo:\n\n• Strogo – %@\n\n• Izboljšano – %@\n\n• Globoko – %@\n\nNa ravneh višjih od Strogo je priporočljivo ročno preveriti najdene datoteke."
+            "value" : "Raven iskanja določa, kako strogo ali popustljivo je PearCleaner Refined pri iskanju povezanih datotek za aplikacijo:\n\n• Strogo – %@\n\n• Izboljšano – %@\n\n• Globoko – %@\n\nNa ravneh višjih od Strogo je priporočljivo ročno preveriti najdene datoteke."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arama hassasiyet seviyesi, Refined'ın bir uygulama için ilgili dosyaları bulurken ne kadar katı veya esnek olduğunu kontrol eder:\n\n• Katı – %@\n\n• Gelişmiş – %@\n\n• Derin – %@\n\nKatı seviyesinin üzerindeki seviyelerde bulunan dosyaların manuel olarak kontrol edilmesi önerilir."
+            "value" : "Arama hassasiyet seviyesi, PearCleaner Refined'ın bir uygulama için ilgili dosyaları bulurken ne kadar katı veya esnek olduğunu kontrol eder:\n\n• Katı – %@\n\n• Gelişmiş – %@\n\n• Derin – %@\n\nKatı seviyesinin üzerindeki seviyelerde bulunan dosyaların manuel olarak kontrol edilmesi önerilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рівень чутливості пошуку контролює, наскільки суворо або поблажливо Refined знаходить пов'язані файли для програми:\n\n• Суворий – %@\n\n• Покращений – %@\n\n• Глибокий – %@\n\nНа рівнях вище Суворого рекомендується перевіряти знайдені файли вручну."
+            "value" : "Рівень чутливості пошуку контролює, наскільки суворо або поблажливо PearCleaner Refined знаходить пов'язані файли для програми:\n\n• Суворий – %@\n\n• Покращений – %@\n\n• Глибокий – %@\n\nНа рівнях вище Суворого рекомендується перевіряти знайдені файли вручну."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mức độ nhạy cảm của tìm kiếm kiểm soát mức độ nghiêm ngặt hoặc linh hoạt của Refined khi tìm kiếm các tệp liên quan cho một ứng dụng:\n\n• Nghiêm ngặt – %@\n\n• Nâng cao – %@\n\n• Sâu – %@\n\nỞ các mức cao hơn Nghiêm ngặt, nên kiểm tra thủ công các tệp được tìm thấy."
+            "value" : "Mức độ nhạy cảm của tìm kiếm kiểm soát mức độ nghiêm ngặt hoặc linh hoạt của PearCleaner Refined khi tìm kiếm các tệp liên quan cho một ứng dụng:\n\n• Nghiêm ngặt – %@\n\n• Nâng cao – %@\n\n• Sâu – %@\n\nỞ các mức cao hơn Nghiêm ngặt, nên kiểm tra thủ công các tệp được tìm thấy."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜索敏感度级别控制 Refined 在寻找应用程序相关文件时的严格或宽松程度：\n\n• 严格 – %@\n\n• 增强 – %@\n\n• 深入 – %@\n\n在高于严格的级别，建议手动检查找到的文件。"
+            "value" : "搜索敏感度级别控制 PearCleaner Refined 在寻找应用程序相关文件时的严格或宽松程度：\n\n• 严格 – %@\n\n• 增强 – %@\n\n• 深入 – %@\n\n在高于严格的级别，建议手动检查找到的文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋敏感度等級控制 Refined 在尋找應用程式相關檔案時的嚴格或寬鬆程度：\n\n• 嚴格 – %1$@\n\n• 增強 – %2$@\n\n• 深度 – %3$@\n\n在高於嚴格的等級時，建議手動檢查找到的檔案。"
+            "value" : "搜尋敏感度等級控制 PearCleaner Refined 在尋找應用程式相關檔案時的嚴格或寬鬆程度：\n\n• 嚴格 – %1$@\n\n• 增強 – %2$@\n\n• 深度 – %3$@\n\n在高於嚴格的等級時，建議手動檢查找到的檔案。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋敏感度級別控制 Refined 在尋找應用程式相關檔案時的嚴格或寬鬆程度：\n\n• 嚴格 – %@\n\n• 增強 – %@\n\n• 深入 – %@\n\n在高於嚴格的級別，建議手動檢查找到的檔案。"
+            "value" : "搜尋敏感度級別控制 PearCleaner Refined 在尋找應用程式相關檔案時的嚴格或寬鬆程度：\n\n• 嚴格 – %@\n\n• 增強 – %@\n\n• 深入 – %@\n\n在高於嚴格的級別，建議手動檢查找到的檔案。"
           }
         }
       }
@@ -78898,37 +78898,37 @@
         }
       }
     },
-    "Uninstall Refined" : {
+    "Uninstall PearCleaner Refined" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined deinstallieren"
+            "value" : "PearCleaner Refined deinstallieren"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desinstalar Refined"
+            "value" : "Desinstalar PearCleaner Refined"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Désinstaller Refined"
+            "value" : "Désinstaller PearCleaner Refined"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copot Refined"
+            "value" : "Copot PearCleaner Refined"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disinstalla Refined"
+            "value" : "Disinstalla PearCleaner Refined"
           }
         },
         "ja" : {
@@ -78940,79 +78940,79 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined 제거"
+            "value" : "PearCleaner Refined 제거"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odinstaluj Refined"
+            "value" : "Odinstaluj PearCleaner Refined"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desinstalar Refined"
+            "value" : "Desinstalar PearCleaner Refined"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desinstalar Refined"
+            "value" : "Desinstalar PearCleaner Refined"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить Refined"
+            "value" : "Удалить PearCleaner Refined"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odinštalovať Refined"
+            "value" : "Odinštalovať PearCleaner Refined"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odstrani Refined"
+            "value" : "Odstrani PearCleaner Refined"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Refined’ı Kaldır"
+            "value" : "PearCleaner Refined’ı Kaldır"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалити Refined"
+            "value" : "Видалити PearCleaner Refined"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gỡ cài đặt Refined"
+            "value" : "Gỡ cài đặt PearCleaner Refined"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "卸载 Refined"
+            "value" : "卸载 PearCleaner Refined"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "解除安裝 Refined"
+            "value" : "解除安裝 PearCleaner Refined"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "解除安裝 Refined"
+            "value" : "解除安裝 PearCleaner Refined"
           }
         }
       }
@@ -86352,37 +86352,37 @@
         }
       }
     },
-    "When applications are moved to Trash, Refined will launch and find related files and folders for deletion." : {
+    "When applications are moved to Trash, PearCleaner Refined will launch and find related files and folders for deletion." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn Programme in den Papierkorb verschoben werden, startet Refined und sucht nach zugehörigen Dateien und Ordnern, um diese zu löschen."
+            "value" : "Wenn Programme in den Papierkorb verschoben werden, startet PearCleaner Refined und sucht nach zugehörigen Dateien und Ordnern, um diese zu löschen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando las aplicaciones se mueven a la Papelera, Refined se iniciará y encontrará archivos y carpetas relacionados para su eliminación."
+            "value" : "Cuando las aplicaciones se mueven a la Papelera, PearCleaner Refined se iniciará y encontrará archivos y carpetas relacionados para su eliminación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque des applications sont déplacées dans la Corbeille, Refined se lance et trouve les fichiers et dossiers associés pour les supprimer."
+            "value" : "Lorsque des applications sont déplacées dans la Corbeille, PearCleaner Refined se lance et trouve les fichiers et dossiers associés pour les supprimer."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ketika aplikasi dipindahkan ke Sampah, Refined akan diluncurkan dan menemukan file serta folder terkait untuk dihapus."
+            "value" : "Ketika aplikasi dipindahkan ke Sampah, PearCleaner Refined akan diluncurkan dan menemukan file serta folder terkait untuk dihapus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando le applicazioni vengono spostate nel Cestino, Refined si avvierà e troverà i file e le cartelle correlate per l'eliminazione."
+            "value" : "Quando le applicazioni vengono spostate nel Cestino, PearCleaner Refined si avvierà e troverà i file e le cartelle correlate per l'eliminazione."
           }
         },
         "ja" : {
@@ -86400,73 +86400,73 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gdy aplikacje zostaną przeniesione do Kosza, Refined uruchomi się i wyszuka powiązane pliki i foldery do usunięcia."
+            "value" : "Gdy aplikacje zostaną przeniesione do Kosza, PearCleaner Refined uruchomi się i wyszuka powiązane pliki i foldery do usunięcia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando os aplicativos são movidos para o Lixo, o Refined será iniciado e encontrará arquivos e pastas relacionados para exclusão"
+            "value" : "Quando os aplicativos são movidos para o Lixo, o PearCleaner Refined será iniciado e encontrará arquivos e pastas relacionados para exclusão"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando aplicações são movidas para o Lixo, o Refined será iniciado e encontrará arquivos e pastas relacionados para exclusão."
+            "value" : "Quando aplicações são movidas para o Lixo, o PearCleaner Refined será iniciado e encontrará arquivos e pastas relacionados para exclusão."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда приложения будут перемещены в корзину, запустится программа Refined и найдет соответствующие файлы и папки для удаления."
+            "value" : "Когда приложения будут перемещены в корзину, запустится программа PearCleaner Refined и найдет соответствующие файлы и папки для удаления."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keď sa aplikácie presunú do koša, spustí sa Refined a nájde súvisiace súbory a priečinky na odstránenie."
+            "value" : "Keď sa aplikácie presunú do koša, spustí sa PearCleaner Refined a nájde súvisiace súbory a priečinky na odstránenie."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ko so aplikacije premaknjene v koš, se bo Refined zagnal in poiskal povezane datoteke in mape za brisanje."
+            "value" : "Ko so aplikacije premaknjene v koš, se bo PearCleaner Refined zagnal in poiskal povezane datoteke in mape za brisanje."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulamalar Çöp Sepeti’ne taşınınca Refined çalışacak ve silmek için ilgili dosya ve klasörleri bulacaktır."
+            "value" : "Uygulamalar Çöp Sepeti’ne taşınınca PearCleaner Refined çalışacak ve silmek için ilgili dosya ve klasörleri bulacaktır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коли програми буде переміщено до Смітника, Refined запуститься і знайде відповідні файли та папки для видалення."
+            "value" : "Коли програми буде переміщено до Смітника, PearCleaner Refined запуститься і знайде відповідні файли та папки для видалення."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi ứng dụng được đưa vào Thùng rác, Refined sẽ tự động khởi động và dò tìm các tệp, thư mục liên quan để xóa bỏ"
+            "value" : "Khi ứng dụng được đưa vào Thùng rác, PearCleaner Refined sẽ tự động khởi động và dò tìm các tệp, thư mục liên quan để xóa bỏ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当应用程序被移动到废纸篓时，Refined 将启动并查找相关的文件和文件夹以进行删除。"
+            "value" : "当应用程序被移动到废纸篓时，PearCleaner Refined 将启动并查找相关的文件和文件夹以进行删除。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "當應用程式丟到垃圾桶時，Refined 會啟動並尋找要刪除的相關檔案和資料夾。"
+            "value" : "當應用程式丟到垃圾桶時，PearCleaner Refined 會啟動並尋找要刪除的相關檔案和資料夾。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "當應用程式丟到垃圾桶時，Refined 會啟動並尋找要刪除的相關檔案和資料夾。"
+            "value" : "當應用程式丟到垃圾桶時，PearCleaner Refined 會啟動並尋找要刪除的相關檔案和資料夾。"
           }
         }
       }
@@ -86590,42 +86590,42 @@
         }
       }
     },
-    "When enabled, Refined will automatically scan for app updates in the background during launch. This way, updates are ready when you open the Updater view." : {
+    "When enabled, PearCleaner Refined will automatically scan for app updates in the background during launch. This way, updates are ready when you open the Updater view." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn aktiviert, durchsucht Refined beim Start automatisch im Hintergrund nach App-Updates. Auf diese Weise sind die Updates bereit, wenn Sie die Aktualisierungsansicht öffnen."
+            "value" : "Wenn aktiviert, durchsucht PearCleaner Refined beim Start automatisch im Hintergrund nach App-Updates. Auf diese Weise sind die Updates bereit, wenn Sie die Aktualisierungsansicht öffnen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando está habilitado, Refined buscará automáticamente actualizaciones de aplicaciones en segundo plano durante el inicio. De esta manera, las actualizaciones están listas cuando abres la vista de actualizaciones."
+            "value" : "Cuando está habilitado, PearCleaner Refined buscará automáticamente actualizaciones de aplicaciones en segundo plano durante el inicio. De esta manera, las actualizaciones están listas cuando abres la vista de actualizaciones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsqu'elle est activée, Refined recherchera automatiquement les mises à jour des applications en arrière-plan lors du lancement. De cette façon, les mises à jour sont prêtes lorsque vous ouvrez la vue de mise à jour."
+            "value" : "Lorsqu'elle est activée, PearCleaner Refined recherchera automatiquement les mises à jour des applications en arrière-plan lors du lancement. De cette façon, les mises à jour sont prêtes lorsque vous ouvrez la vue de mise à jour."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ketika diaktifkan, Refined akan secara otomatis memindai pembaruan aplikasi di latar belakang selama peluncuran. Dengan cara ini, pembaruan siap saat Anda membuka tampilan Pembaruan."
+            "value" : "Ketika diaktifkan, PearCleaner Refined akan secara otomatis memindai pembaruan aplikasi di latar belakang selama peluncuran. Dengan cara ini, pembaruan siap saat Anda membuka tampilan Pembaruan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando abilitato, Refined eseguirà automaticamente la scansione degli aggiornamenti delle app in background durante l'avvio. In questo modo, gli aggiornamenti sono pronti quando apri la vista Aggiornamenti."
+            "value" : "Quando abilitato, PearCleaner Refined eseguirà automaticamente la scansione degli aggiornamenti delle app in background durante l'avvio. In questo modo, gli aggiornamenti sono pronti quando apri la vista Aggiornamenti."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "有効にすると、Refined は起動時にバックグラウンドでアプリの更新を自動的にスキャンします。これにより、更新はアップデートビューを開いたときに準備が整います。"
+            "value" : "有効にすると、PearCleaner Refined は起動時にバックグラウンドでアプリの更新を自動的にスキャンします。これにより、更新はアップデートビューを開いたときに準備が整います。"
           }
         },
         "ko" : {
@@ -86637,55 +86637,55 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po włączeniu Refined automatycznie przeskanuje aktualizacje aplikacji w tle podczas uruchamiania. W ten sposób aktualizacje są gotowe, gdy otworzysz widok Aktualizatora."
+            "value" : "Po włączeniu PearCleaner Refined automatycznie przeskanuje aktualizacje aplikacji w tle podczas uruchamiania. W ten sposób aktualizacje są gotowe, gdy otworzysz widok Aktualizatora."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando ativado, o Refined irá automaticamente procurar por atualizações de aplicativos em segundo plano durante o lançamento. Desta forma, as atualizações estão prontas quando você abrir a visualização do Atualizador."
+            "value" : "Quando ativado, o PearCleaner Refined irá automaticamente procurar por atualizações de aplicativos em segundo plano durante o lançamento. Desta forma, as atualizações estão prontas quando você abrir a visualização do Atualizador."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando ativado, o Refined irá automaticamente procurar por atualizações de aplicativos em segundo plano durante o lançamento. Desta forma, as atualizações estão prontas quando você abrir a visualização do Atualizador."
+            "value" : "Quando ativado, o PearCleaner Refined irá automaticamente procurar por atualizações de aplicativos em segundo plano durante o lançamento. Desta forma, as atualizações estão prontas quando você abrir a visualização do Atualizador."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда включено, Refined будет автоматически сканировать обновления приложений в фоновом режиме при запуске. Таким образом, обновления будут готовы, когда вы откроете окно обновления."
+            "value" : "Когда включено, PearCleaner Refined будет автоматически сканировать обновления приложений в фоновом режиме при запуске. Таким образом, обновления будут готовы, когда вы откроете окно обновления."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keď je povolená, Refined automaticky skenuje aktualizácie aplikácií na pozadí počas spustenia. Týmto spôsobom sú aktualizácie pripravené, keď otvoríte zobrazenie aktualizácií."
+            "value" : "Keď je povolená, PearCleaner Refined automaticky skenuje aktualizácie aplikácií na pozadí počas spustenia. Týmto spôsobom sú aktualizácie pripravené, keď otvoríte zobrazenie aktualizácií."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ko je omogočeno, bo Refined samodejno iskal posodobitve aplikacij v ozadju med zagonom. Na ta način so posodobitve pripravljene, ko odprete pogled za posodobitev."
+            "value" : "Ko je omogočeno, bo PearCleaner Refined samodejno iskal posodobitve aplikacij v ozadju med zagonom. Na ta način so posodobitve pripravljene, ko odprete pogled za posodobitev."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Etkinleştirildiğinde, Refined başlatma sırasında arka planda uygulama güncellemelerini otomatik olarak tarar. Bu şekilde, güncellemeler Güncelleyici görünümünü açtığınızda hazır olur."
+            "value" : "Etkinleştirildiğinde, PearCleaner Refined başlatma sırasında arka planda uygulama güncellemelerini otomatik olarak tarar. Bu şekilde, güncellemeler Güncelleyici görünümünü açtığınızda hazır olur."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коли ввімкнено, Refined автоматично скануватиме оновлення додатків у фоновому режимі під час запуску. Таким чином, оновлення будуть готові, коли ви відкриєте вікно оновлення."
+            "value" : "Коли ввімкнено, PearCleaner Refined автоматично скануватиме оновлення додатків у фоновому режимі під час запуску. Таким чином, оновлення будуть готові, коли ви відкриєте вікно оновлення."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi được bật, Refined sẽ tự động quét các bản cập nhật ứng dụng trong nền khi khởi động. Bằng cách này, các bản cập nhật sẵn sàng khi bạn mở chế độ xem Cập nhật."
+            "value" : "Khi được bật, PearCleaner Refined sẽ tự động quét các bản cập nhật ứng dụng trong nền khi khởi động. Bằng cách này, các bản cập nhật sẵn sàng khi bạn mở chế độ xem Cập nhật."
           }
         },
         "zh-Hans" : {
@@ -86697,47 +86697,47 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啟用後，Refined 將在啟動時自動在背景中掃描應用程式更新。這樣，當您打開更新視圖時，更新就準備好了。"
+            "value" : "啟用後，PearCleaner Refined 將在啟動時自動在背景中掃描應用程式更新。這樣，當您打開更新視圖時，更新就準備好了。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "啟用後，Refined 將在啟動時自動在背景中掃描應用程式更新。這樣，當您打開更新視圖時，更新就準備好了。"
+            "value" : "啟用後，PearCleaner Refined 將在啟動時自動在背景中掃描應用程式更新。這樣，當您打開更新視圖時，更新就準備好了。"
           }
         }
       }
     },
-    "When the helper tool was introduced March 2025, it was said that AuthorizationExecuteWithPrivileges (granting authentication via password prompt popup) would eventually be removed as it has already been deprecated by Apple. Some functionality will stop working in Refined if the helper isn't enabled going forward." : {
+    "When the helper tool was introduced March 2025, it was said that AuthorizationExecuteWithPrivileges (granting authentication via password prompt popup) would eventually be removed as it has already been deprecated by Apple. Some functionality will stop working in PearCleaner Refined if the helper isn't enabled going forward." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als das Hilfswerkzeug im März 2025 eingeführt wurde, hieß es, dass AuthorizationExecuteWithPrivileges (Gewährung der Authentifizierung über ein Passwort-Popup) schließlich entfernt werden würde, da es bereits von Apple veraltet ist. Einige Funktionen werden in Refined nicht mehr funktionieren, wenn das Hilfswerkzeug nicht aktiviert ist."
+            "value" : "Als das Hilfswerkzeug im März 2025 eingeführt wurde, hieß es, dass AuthorizationExecuteWithPrivileges (Gewährung der Authentifizierung über ein Passwort-Popup) schließlich entfernt werden würde, da es bereits von Apple veraltet ist. Einige Funktionen werden in PearCleaner Refined nicht mehr funktionieren, wenn das Hilfswerkzeug nicht aktiviert ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando se introdujo la herramienta auxiliar en marzo de 2025, se dijo que AuthorizationExecuteWithPrivileges (que otorga autenticación mediante un cuadro de diálogo de solicitud de contraseña) eventualmente sería eliminado ya que Apple ya lo había desaprobado. Algunas funciones dejarán de funcionar en Refined si el asistente no está habilitado en el futuro."
+            "value" : "Cuando se introdujo la herramienta auxiliar en marzo de 2025, se dijo que AuthorizationExecuteWithPrivileges (que otorga autenticación mediante un cuadro de diálogo de solicitud de contraseña) eventualmente sería eliminado ya que Apple ya lo había desaprobado. Algunas funciones dejarán de funcionar en PearCleaner Refined si el asistente no está habilitado en el futuro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque l'outil d'assistance a été introduit en mars 2025, il a été dit que AuthorizationExecuteWithPrivileges (accordant l'authentification via une fenêtre contextuelle de demande de mot de passe) serait éventuellement supprimé car il a déjà été déprécié par Apple. Certaines fonctionnalités cesseront de fonctionner dans Refined si l'outil d'assistance n'est pas activé."
+            "value" : "Lorsque l'outil d'assistance a été introduit en mars 2025, il a été dit que AuthorizationExecuteWithPrivileges (accordant l'authentification via une fenêtre contextuelle de demande de mot de passe) serait éventuellement supprimé car il a déjà été déprécié par Apple. Certaines fonctionnalités cesseront de fonctionner dans PearCleaner Refined si l'outil d'assistance n'est pas activé."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ketika alat bantu diperkenalkan pada Maret 2025, dikatakan bahwa AuthorizationExecuteWithPrivileges (memberikan otentikasi melalui jendela pop-up permintaan kata sandi) pada akhirnya akan dihapus karena sudah tidak digunakan lagi oleh Apple. Beberapa fungsi akan berhenti bekerja di Refined jika alat bantu tidak diaktifkan."
+            "value" : "Ketika alat bantu diperkenalkan pada Maret 2025, dikatakan bahwa AuthorizationExecuteWithPrivileges (memberikan otentikasi melalui jendela pop-up permintaan kata sandi) pada akhirnya akan dihapus karena sudah tidak digunakan lagi oleh Apple. Beberapa fungsi akan berhenti bekerja di PearCleaner Refined jika alat bantu tidak diaktifkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando lo strumento di supporto è stato introdotto a marzo 2025, è stato detto che AuthorizationExecuteWithPrivileges (che concede l'autenticazione tramite popup di richiesta password) sarebbe stato eventualmente rimosso poiché è già stato deprecato da Apple. Alcune funzionalità smetteranno di funzionare in Refined se lo strumento di supporto non è abilitato."
+            "value" : "Quando lo strumento di supporto è stato introdotto a marzo 2025, è stato detto che AuthorizationExecuteWithPrivileges (che concede l'autenticazione tramite popup di richiesta password) sarebbe stato eventualmente rimosso poiché è già stato deprecato da Apple. Alcune funzionalità smetteranno di funzionare in PearCleaner Refined se lo strumento di supporto non è abilitato."
           }
         },
         "ja" : {
@@ -86755,31 +86755,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kiedy narzędzie pomocnicze zostało wprowadzone w marcu 2025 roku, powiedziano, że AuthorizationExecuteWithPrivileges (udzielanie uwierzytelnienia za pomocą wyskakującego okienka z hasłem) zostanie ostatecznie usunięte, ponieważ zostało już wycofane przez Apple. Niektóre funkcje przestaną działać w Refined, jeśli narzędzie pomocnicze nie zostanie włączone."
+            "value" : "Kiedy narzędzie pomocnicze zostało wprowadzone w marcu 2025 roku, powiedziano, że AuthorizationExecuteWithPrivileges (udzielanie uwierzytelnienia za pomocą wyskakującego okienka z hasłem) zostanie ostatecznie usunięte, ponieważ zostało już wycofane przez Apple. Niektóre funkcje przestaną działać w PearCleaner Refined, jeśli narzędzie pomocnicze nie zostanie włączone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando a ferramenta auxiliar foi introduzida em março de 2025, foi dito que AuthorizationExecuteWithPrivileges (concedendo autenticação através de uma janela pop-up de solicitação de senha) seria eventualmente removido, pois já foi descontinuado pela Apple. Algumas funcionalidades deixarão de funcionar no Refined se a ferramenta auxiliar não estiver ativada."
+            "value" : "Quando a ferramenta auxiliar foi introduzida em março de 2025, foi dito que AuthorizationExecuteWithPrivileges (concedendo autenticação através de uma janela pop-up de solicitação de senha) seria eventualmente removido, pois já foi descontinuado pela Apple. Algumas funcionalidades deixarão de funcionar no PearCleaner Refined se a ferramenta auxiliar não estiver ativada."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando a ferramenta auxiliar foi introduzida em março de 2025, foi dito que o AuthorizationExecuteWithPrivileges (concedendo autenticação via popup de solicitação de senha) seria eventualmente removido, pois já foi descontinuado pela Apple. Algumas funcionalidades deixarão de funcionar no Refined se o auxiliar não estiver ativado daqui para frente."
+            "value" : "Quando a ferramenta auxiliar foi introduzida em março de 2025, foi dito que o AuthorizationExecuteWithPrivileges (concedendo autenticação via popup de solicitação de senha) seria eventualmente removido, pois já foi descontinuado pela Apple. Algumas funcionalidades deixarão de funcionar no PearCleaner Refined se o auxiliar não estiver ativado daqui para frente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда в марте 2025 года был представлен вспомогательный инструмент, было сказано, что AuthorizationExecuteWithPrivileges (предоставление аутентификации через всплывающее окно запроса пароля) в конечном итоге будет удален, так как он уже устарел по версии Apple. Некоторые функции перестанут работать в Refined, если вспомогательный инструмент не будет включен в будущем."
+            "value" : "Когда в марте 2025 года был представлен вспомогательный инструмент, было сказано, что AuthorizationExecuteWithPrivileges (предоставление аутентификации через всплывающее окно запроса пароля) в конечном итоге будет удален, так как он уже устарел по версии Apple. Некоторые функции перестанут работать в PearCleaner Refined, если вспомогательный инструмент не будет включен в будущем."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keď bol v marci 2025 predstavený pomocný nástroj, bolo povedané, že AuthorizationExecuteWithPrivileges (poskytovanie autentifikácie prostredníctvom vyskakovacieho okna s výzvou na zadanie hesla) bude nakoniec odstránené, pretože už bolo spoločnosťou Apple zrušené. Niektoré funkcie prestanú v Refined fungovať, ak pomocný nástroj nebude povolený."
+            "value" : "Keď bol v marci 2025 predstavený pomocný nástroj, bolo povedané, že AuthorizationExecuteWithPrivileges (poskytovanie autentifikácie prostredníctvom vyskakovacieho okna s výzvou na zadanie hesla) bude nakoniec odstránené, pretože už bolo spoločnosťou Apple zrušené. Niektoré funkcie prestanú v PearCleaner Refined fungovať, ak pomocný nástroj nebude povolený."
           }
         },
         "sl" : {
@@ -86791,19 +86791,19 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yardımcı araç Mart 2025'te tanıtıldığında, AuthorizationExecuteWithPrivileges (şifre istemi açılır penceresi aracılığıyla kimlik doğrulama sağlama) işlevinin sonunda kaldırılacağı söylendi çünkü Apple tarafından zaten kullanımdan kaldırılmıştı. Yardımcı araç etkinleştirilmezse Refined'daki bazı işlevler çalışmayı durduracaktır."
+            "value" : "Yardımcı araç Mart 2025'te tanıtıldığında, AuthorizationExecuteWithPrivileges (şifre istemi açılır penceresi aracılığıyla kimlik doğrulama sağlama) işlevinin sonunda kaldırılacağı söylendi çünkü Apple tarafından zaten kullanımdan kaldırılmıştı. Yardımcı araç etkinleştirilmezse PearCleaner Refined'daki bazı işlevler çalışmayı durduracaktır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коли в березні 2025 року було представлено допоміжний інструмент, було сказано, що AuthorizationExecuteWithPrivileges (надання автентифікації через спливаюче вікно з паролем) зрештою буде видалено, оскільки його вже було знято з підтримки Apple. Деякі функції перестануть працювати в Refined, якщо допоміжний інструмент не буде увімкнено."
+            "value" : "Коли в березні 2025 року було представлено допоміжний інструмент, було сказано, що AuthorizationExecuteWithPrivileges (надання автентифікації через спливаюче вікно з паролем) зрештою буде видалено, оскільки його вже було знято з підтримки Apple. Деякі функції перестануть працювати в PearCleaner Refined, якщо допоміжний інструмент не буде увімкнено."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi công cụ trợ giúp được giới thiệu vào tháng 3 năm 2025, đã có thông báo rằng AuthorizationExecuteWithPrivileges (cấp quyền xác thực thông qua cửa sổ bật lên yêu cầu mật khẩu) sẽ bị loại bỏ vì nó đã bị Apple ngừng hỗ trợ. Một số chức năng sẽ ngừng hoạt động trong Refined nếu công cụ trợ giúp không được kích hoạt."
+            "value" : "Khi công cụ trợ giúp được giới thiệu vào tháng 3 năm 2025, đã có thông báo rằng AuthorizationExecuteWithPrivileges (cấp quyền xác thực thông qua cửa sổ bật lên yêu cầu mật khẩu) sẽ bị loại bỏ vì nó đã bị Apple ngừng hỗ trợ. Một số chức năng sẽ ngừng hoạt động trong PearCleaner Refined nếu công cụ trợ giúp không được kích hoạt."
           }
         },
         "zh-Hans" : {
