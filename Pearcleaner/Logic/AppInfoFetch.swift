@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 3/20/24.
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -399,11 +400,11 @@ func getMDLSMetadata(for paths: [String]) -> [String: [String: Any]]? {
 
     // OPTIMIZATION: Process in parallel chunks
     let chunks = createOptimalChunks(from: paths, minChunkSize: 15, maxChunkSize: 50)
-    let queue = DispatchQueue(label: "com.pearcleaner.metadata", qos: .userInitiated, attributes: .concurrent)
+    let queue = DispatchQueue(label: "com.deemoun.Refinded.metadata", qos: .userInitiated, attributes: .concurrent)
     let group = DispatchGroup()
 
     var allResults: [String: [String: Any]] = [:]
-    let resultsQueue = DispatchQueue(label: "com.pearcleaner.metadata.results")
+    let resultsQueue = DispatchQueue(label: "com.deemoun.Refinded.metadata.results")
 
     for chunk in chunks {
         group.enter()

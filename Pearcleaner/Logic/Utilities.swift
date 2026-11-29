@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 11/3/23.
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -48,9 +49,9 @@ func playTrashSound(undo: Bool = false) {
 }
 
 
-// Check if pear symlink exists
+// Check ownership of the Refinded CLI link
 func checkCLISymlink() -> Bool {
-    let filePath = "/usr/local/bin/pear"
+    let filePath = "/usr/local/bin/refinded"
     let fileManager = FileManager.default
 
     guard fileManager.fileExists(atPath: filePath) else { return false }
@@ -63,18 +64,8 @@ func checkCLISymlink() -> Bool {
     }
 }
 
-// Fix legacy pearcleaner symlink if it exists
-func fixLegacySymlink() {
-    let legacyPath = "/usr/local/bin/pearcleaner"
-    let fileManager = FileManager.default
-    if fileManager.fileExists(atPath: legacyPath) {
-        manageSymlink(install: false, symlinkName: "pearcleaner")
-        manageSymlink(install: true, symlinkName: "pear")
-    }
-}
-
 // Install/uninstall symlink for CLI
-func manageSymlink(install: Bool, symlinkName: String = "pear") {
+func manageSymlink(install: Bool) {
     @AppStorage("settings.general.cli") var isCLISymlinked = false
 
     guard let appPath = Bundle.main.executablePath else {
@@ -82,7 +73,7 @@ func manageSymlink(install: Bool, symlinkName: String = "pear") {
         return
     }
 
-    let symlinkPath = "/usr/local/bin/\(symlinkName)"
+    let symlinkPath = "/usr/local/bin/refinded"
     let symlinkExists = FileManager.default.fileExists(atPath: symlinkPath)
     let binPathExists = directoryExists(at: "/usr/local/bin")
 
@@ -91,7 +82,7 @@ func manageSymlink(install: Bool, symlinkName: String = "pear") {
         return
     }
 
-    if !install && !symlinkExists {
+    if !install && !checkCLISymlink() {
         printOS("Symlink does not exist at \(symlinkPath). No action needed.")
         return
     }
@@ -134,9 +125,9 @@ func directoryExists(at path: String) -> Bool {
     return fileManager.fileExists(atPath: path, isDirectory: nil)
 }
 
-/// Clean up all stale /tmp/pearcleaner* directories
+/// Clean up staging directories for Refinded App Store updates.
 /// Used before creating new temp directories to avoid conflicts from previous failed operations
-func cleanupPearcleanerTempDirs() {
+func cleanupRefindedTempDirs() {
     let tmpDir = URL(fileURLWithPath: "/tmp")
 
     guard let contents = try? FileManager.default.contentsOfDirectory(
@@ -146,7 +137,7 @@ func cleanupPearcleanerTempDirs() {
         return
     }
 
-    for item in contents where item.lastPathComponent.hasPrefix("pearcleaner") {
+    for item in contents where item.lastPathComponent.hasPrefix("refinded-ios-") || item.lastPathComponent.hasPrefix("refinded-appstore-") {
         try? FileManager.default.removeItem(at: item)
     }
 }
@@ -748,11 +739,11 @@ extension String {
 }
 
 func sendStartNotificationFW() {
-    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Pearcleaner.StartFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
+    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Refinded.StartFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
 }
 
 func sendStopNotificationFW() {
-    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Pearcleaner.StopFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
+    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Refinded.StopFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
 }
 
 func formatRelativeTime(_ date: Date) -> String {
@@ -807,9 +798,9 @@ func getSystemDebugString() -> String {
     return """
 
     ====================================
-    System & Pearcleaner Debug Info
+    System & Refinded Debug Info
     ====================================
-    Pearcleaner Version: \(pcVersion) (Build \(pcBuild))
+    Refinded Version: \(pcVersion) (Build \(pcBuild))
     Bundle ID: \(pcBundleID)
     Running Architecture: \(archRunning)
     Memory Usage: \(memoryUsage)

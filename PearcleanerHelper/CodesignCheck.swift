@@ -5,6 +5,7 @@
 //  Copyright © 2018 Erik Berglund. All rights reserved.
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import Security
 
@@ -19,7 +20,9 @@ struct CodesignCheck {
     // MARK: - Compare Functions
 
     public static func codeSigningMatches(pid: pid_t) throws -> Bool {
-        return try self.codeSigningCertificatesForSelf() == self.codeSigningCertificates(forPID: pid)
+        let ownCertificates = try codeSigningCertificatesForSelf()
+        guard !ownCertificates.isEmpty else { return false }
+        return try ownCertificates == codeSigningCertificates(forPID: pid)
     }
 
     // MARK: - Public Functions

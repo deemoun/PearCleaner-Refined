@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
+// Modified for the independent Refinded fork.
 import SwiftUI
 import AlinFoundation
 
@@ -56,15 +57,15 @@ struct AppCommands: Commands {
             Button {
                 showCustomAlert(
                     title: "Warning!",
-                    message: "Pearcleaner and all of its files will be cleanly removed, are you sure?",
+                    message: "Refinded and all of its files will be cleanly removed, are you sure?",
                     okText: "Uninstall",
                     style: .warning,
                     onOk: {
-                        uninstallPearcleaner(appState: appState, locations: locations)
+                        uninstallRefinded(appState: appState, locations: locations)
                     }
                 )
             } label: {
-                Label("Uninstall Pearcleaner", systemImage: "trash.fill")
+                Label("Uninstall Refinded", systemImage: "trash.fill")
             }
 
         }
@@ -333,7 +334,7 @@ struct AppCommands: Commands {
             // GitHub Menu
             Button
             {
-                NSWorkspace.shared.open(URL(string: "https://github.com/alienator88/Pearcleaner")!)
+                NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined")!)
             } label: {
                 Label("View Repository", systemImage: "paperplane")
             }
@@ -349,7 +350,7 @@ struct AppCommands: Commands {
 
             Button
             {
-                NSWorkspace.shared.open(URL(string: "https://github.com/alienator88/Pearcleaner/issues")!)
+                NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/issues")!)
             } label: {
                 Label("View Issues", systemImage: "paperplane")
             }
@@ -360,7 +361,7 @@ struct AppCommands: Commands {
 
             Button
             {
-                NSWorkspace.shared.open(URL(string: "https://github.com/alienator88/Pearcleaner/issues/new/choose")!)
+                NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/issues/new/choose")!)
             } label: {
                 Label("Submit New Issue", systemImage: "paperplane")
             }

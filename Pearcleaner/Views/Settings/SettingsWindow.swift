@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
+// Modified for the independent Refinded fork.
 import SwiftUI
 import AlinFoundation
 
@@ -102,15 +103,15 @@ struct SettingsView: View {
                     case .about:
                         // About tab toolbar item
                         Button(action: {
-                            NSWorkspace.shared.open(URL(string: "https://github.com/sponsors/alienator88")!)
+                            NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined")!)
                         }, label: {
                             Label {
-                                Text("Sponsor")
+                                Text("Project")
                                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                                     .font(.body)
                                     .bold()
                             } icon: {
-                                Image(systemName: "heart")
+                                Image(systemName: "link")
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: 16, height: 16)

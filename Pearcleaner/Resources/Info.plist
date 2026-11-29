@@ -25,10 +25,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.alienator88.Pearcleaner</string>
+			<string>com.deemoun.Refinded</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>pear</string>
+				<string>refinded</string>
 			</array>
 		</dict>
 	</array>
@@ -38,7 +38,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Uninstall with Pearcleaner</string>
+				<string>Uninstall with Refinded</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>handleServiceRequest</string>

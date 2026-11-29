@@ -1,6 +1,8 @@
-# PearCleaner-Refined
+# Refinded
 
-PearCleaner-Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
+Refinded is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
+
+Refinded uses the bundle ID `com.deemoun.Refinded`, the URL scheme `refinded://`, and the optional CLI command `refinded`. It keeps its own preferences, helper, Sentinel agent, and undo history.
 
 ## Build from source
 
@@ -12,10 +14,10 @@ cd PearCleaner-Refined
 ./scripts/build-release.sh
 ```
 
-The unsigned app is at `build/Build/Products/Release/Pearcleaner.app`. To check that the executable starts:
+The unsigned app is at `build/Build/Products/Release/Refinded.app`. To check that the executable starts:
 
 ```sh
-./build/Build/Products/Release/Pearcleaner.app/Contents/MacOS/Pearcleaner --help
+./build/Build/Products/Release/Refinded.app/Contents/MacOS/Refinded --help
 ```
 
 The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. The privileged helper and end-to-end package removal still need runtime testing.
@@ -29,7 +31,7 @@ The command-line operations `uninstall`, `uninstall-all`, and `remove-orphaned` 
 ## Features
 ### Core
 - **App Uninstall • Orphaned File Search • Development Environment Manager • File Search • App Lipo • PKG Manager • Plugin Manager • Services Manager • Apps Updater**
-- Drag/drop apps, CLI support, and deep link automation [view](https://github.com/alienator88/Pearcleaner/wiki/Deep-Link-Guide)
+- Drag/drop apps, CLI support, and deep link automation
 - List or Grid view with badges for web/iOS apps
 - Pearcleaner self-uninstall and other options
 
@@ -65,23 +67,13 @@ For a problem specific to this fork, include your macOS version, Xcode version, 
 This fork supports Apple Silicon Macs running macOS 27.x Golden Gate.
 
 ## Translations
-If you are able to contribute to translations for the app, please see this discussion: https://github.com/alienator88/Pearcleaner/discussions/137
+If you are able to contribute to translations for the app, please see this discussion: https://github.com/deemoun/PearCleaner-Refined/pulls
 
-## License
-> [!IMPORTANT]
-> Pearcleaner is licensed under Apache 2.0 with [Commons Clause](https://commonsclause.com/). This means that you can do anything you'd like with the source, modify it, contribute to it, etc., but the license explicitly prohibits any form of monetization for Pearcleaner or any modified versions of it. See full license [HERE](https://github.com/alienator88/Pearcleaner/blob/main/LICENSE.md)
+## License and credits
+
+Refinded is based on Pearcleaner by Alin Lupascu (alienator88). The fork retains the upstream Apache 2.0 license with the Commons Clause condition. The app includes the full license in its Resources folder. [License and attribution](LICENSE.md)
 
 ## Thanks
 
 - Much appreciation to [Freemacsoft's AppCleaner](https://freemacsoft.net/appcleaner/) and [Sun Knudsen's app-cleaner script](https://github.com/sunknudsen/guides/tree/main/archive/how-to-clean-uninstall-macos-apps-using-appcleaner-open-source-alternative) for the inspiration
 - [DharsanB](https://github.com/dharsanb) for sponsoring the upstream author’s Apple Developer account
-
-## Other apps by the upstream author
-
-[Pearcleaner](https://github.com/alienator88/Pearcleaner) - An opensource app cleaner with privacy in mind
-
-[Sentinel](https://github.com/alienator88/Sentinel) - A GUI for controlling gatekeeper status on your Mac
-
-[Viz](https://github.com/alienator88/Viz) - Utility for extracting text from images, videos, qr/barcodes
-
-[PearHID](https://github.com/alienator88/PearHID) - Remap your macOS keyboard with a simple SwiftUI frontend

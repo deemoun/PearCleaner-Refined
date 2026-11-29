@@ -7,6 +7,7 @@
 //  Simplified Sparkle update checker using SPUUpdater directly
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import Sparkle
 
@@ -415,7 +416,7 @@ private class SparkleCheckerOperation: NSObject, SPUUserDriver, SPUUpdaterDelega
                 }
             } else {
                 // Our filtering rejected it (pre-release filtered or version not newer)
-                SparkleUpdateChecker.logger.log(.sparkle, "  ⚠️ Update filtered out by Pearcleaner logic")
+                SparkleUpdateChecker.logger.log(.sparkle, "  ⚠️ Update filtered out by Refinded logic")
             }
 
             finish(with: update)

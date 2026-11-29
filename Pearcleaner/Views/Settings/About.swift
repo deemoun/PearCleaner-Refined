@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 11/5/23.
 //
 
+// Modified for the independent Refinded fork.
 import SwiftUI
 import AlinFoundation
 
@@ -33,7 +34,7 @@ struct AboutSettingsTab: View {
                 }
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 
-                Text("Made with ❤️ by Alin Lupascu").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.footnote)
+                Text("Refinded by deemoun · Based on Pearcleaner by Alin Lupascu").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.footnote)
 
             }
             .padding(.vertical, 50)
@@ -58,7 +59,7 @@ struct AboutSettingsTab: View {
                         }
                         Spacer()
                         Button {
-                            NSWorkspace.shared.open(URL(string: "https://github.com/alienator88/Pearcleaner/issues/new/choose")!)
+                            NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/issues/new/choose")!)
                         } label: {
                             Text("View")
                         }
@@ -94,7 +95,7 @@ struct AboutSettingsTab: View {
 
                         Spacer()
                         Button {
-                            NSWorkspace.shared.open(URL(string: "https://github.com/alienator88/Pearcleaner/discussions/137")!)
+                            NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/pulls")!)
                         } label: {
                             Text("View")
                         }
@@ -123,7 +124,7 @@ struct AboutSettingsTab: View {
     }
 
     private func resetUserDefaults() {
-        guard confirmOperation("Reset settings?", message: "Restore Pearcleaner preferences to their defaults?", action: "Reset Settings") else { return }
+        guard confirmOperation("Reset settings?", message: "Restore Refinded preferences to their defaults?", action: "Reset Settings") else { return }
         isResetting = true
         DispatchQueue.global(qos: .background).async {
             let keys = UserDefaults.standard.dictionaryRepresentation().keys
@@ -145,7 +146,7 @@ struct AboutSettingsTab: View {
         let savePanel = NSSavePanel()
         savePanel.directoryURL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
         savePanel.allowedContentTypes = [.json]
-        savePanel.nameFieldStringValue = "PearcleanerSettings.json"
+        savePanel.nameFieldStringValue = "RefindedSettings.json"
         savePanel.begin { response in
             guard response == .OK, let url = savePanel.url else { return }
             try? jsonData.write(to: url)

@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 7/31/25.
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -254,7 +255,7 @@ struct ExtraOptions: View {
                 if appState.appInfo.arch == .universal {
                     Button("Lipo Architectures") {
                         let title = NSLocalizedString("App Lipo", comment: "Lipo alert title")
-                        let message = String(format: NSLocalizedString("Pearcleaner will strip the %@ architecture from %@'s executable file to save space. Would you like to proceed?", comment: "Lipo alert message"), isOSArm() ? "intel" : "arm64", appState.appInfo.appName)
+                        let message = String(format: NSLocalizedString("Refinded will strip the %@ architecture from %@'s executable file to save space. Would you like to proceed?", comment: "Lipo alert message"), isOSArm() ? "intel" : "arm64", appState.appInfo.appName)
                         showCustomAlert(title: title, message: message, style: .informational, onOk: {
                             Task {
                                 // Kill app if running before lipo'ing to prevent corruption

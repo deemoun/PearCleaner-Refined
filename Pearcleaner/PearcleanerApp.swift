@@ -5,12 +5,13 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
+// Modified for the independent Refinded fork.
 import SwiftUI
 import AppKit
 import AlinFoundation
 
 @main
-struct PearcleanerApp: App {
+struct RefindedApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     //MARK: ObservedObjects
     @ObservedObject var appState = AppState.shared
@@ -81,7 +82,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         ensureApplicationSupportFolderExists()
 
-        cleanupPearcleanerTempDirs()
+        cleanupRefindedTempDirs()
 
     }
 
@@ -111,7 +112,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         // Open deep link for each app - DeeplinkManager will queue and process them sequentially
         for appURL in appURLs {
-            if let deepLinkURL = URL(string: "pear://com.alienator88.Pearcleaner?path=\(appURL.path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? appURL.path)") {
+            if let deepLinkURL = URL(string: "refinded://com.deemoun.Refinded?path=\(appURL.path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? appURL.path)") {
                 NSWorkspace.shared.open(deepLinkURL)
             }
         }

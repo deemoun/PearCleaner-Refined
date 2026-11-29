@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 3/14/25.
 //
 
+// Modified for the independent Refinded fork.
 import ServiceManagement
 import AlinFoundation
 
@@ -29,7 +30,7 @@ enum HelperToolAction {
 class HelperToolManager: ObservableObject {
     static let shared = HelperToolManager()
     private var helperConnection: NSXPCConnection?
-    let helperToolIdentifier = "com.alienator88.Pearcleaner.PearcleanerHelper"
+    let helperToolIdentifier = "com.deemoun.Refinded.Helper"
     @Published var isHelperToolInstalled: Bool = false
     @Published var message: String = String(localized: "Checking...")
     @Published var isInitialCheckComplete: Bool = false

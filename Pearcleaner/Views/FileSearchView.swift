@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 09/29/25.
 //
 
+// Modified for the independent Refinded fork.
 import SwiftUI
 import AlinFoundation
 
@@ -710,7 +711,7 @@ struct FileSearchView: View {
                 results[index] = updatedResult
                 }
             } else {
-                let error = NSError(domain: "com.pearcleaner.rename", code: 1,
+                let error = NSError(domain: "com.deemoun.Refinded.rename", code: 1,
                                   userInfo: [NSLocalizedDescriptionKey: "Failed to rename file"])
                 showCustomAlert(
                     title: "Rename Failed",

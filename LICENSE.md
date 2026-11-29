@@ -1,3 +1,5 @@
+Refinded is a modified version of Pearcleaner, maintained by deemoun. The following license and Commons Clause condition apply to this fork.
+
 “Commons Clause” License Condition v1.0
 
 The Software is provided to you by the Licensor under the License, as defined below, subject to the following condition.

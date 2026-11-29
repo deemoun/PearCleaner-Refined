@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 11/9/23.
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -28,7 +29,7 @@ class DeeplinkManager {
     }
 
     struct DeepLinkActions {
-        static let openPearcleaner = "openPearcleaner"
+        static let openRefinded = "openRefinded"
         static let openSettings = "openSettings"
         static let openPermissions = "openPermissions"
         static let uninstallApp = "uninstallApp"
@@ -42,7 +43,7 @@ class DeeplinkManager {
         static let resetSettings = "resetSettings"
 
         static let allActions = [
-            openPearcleaner,
+            openRefinded,
             openSettings,
             openPermissions,
             uninstallApp,
@@ -63,7 +64,7 @@ class DeeplinkManager {
             appState.externalMode = true
         }
 
-        guard let scheme = url.scheme, scheme == "pear" else {
+        guard let scheme = url.scheme, scheme == "refinded" else {
             guard !url.path.isEmpty else {
                 printOS("DLM: URL path is empty.")
                 return
@@ -106,7 +107,7 @@ class DeeplinkManager {
         // Process the next URL in the queue
         if nextURL.pathExtension == "app" {
             handleDroppedApps(url: nextURL, appState: appState, locations: locations)
-        } else if nextURL.scheme == "pear" {
+        } else if nextURL.scheme == "refinded" {
             handleDeepLinkedApps(url: nextURL, appState: appState, locations: locations)
         }
 
@@ -191,7 +192,7 @@ class DeeplinkManager {
                 printOS("DLM: No valid query items for 'path' or 'name' found in the URL.")
             }
         } else {
-            printOS("DLM: URL does not match the expected scheme pear://")
+            printOS("DLM: URL does not match the expected scheme refinded://")
         }
     }
 
@@ -212,7 +213,7 @@ class DeeplinkManager {
     private func handleAppFunctions(action: String, queryItems: [URLQueryItem], appState: AppState, fsm: FolderSettingsManager) {
 
         switch action {
-        case DeepLinkActions.openPearcleaner:
+        case DeepLinkActions.openRefinded:
             appState.currentPage = .applications
             break
         case DeepLinkActions.openSettings:
@@ -293,7 +294,7 @@ class DeeplinkManager {
             reloadAppsList(appState: appState, fsm: fsm)
             break
         case DeepLinkActions.resetSettings:
-            guard confirmOperation("Reset Pearcleaner settings?", message: "This link requests removal of your saved preferences.", action: "Reset Settings") else { return }
+            guard confirmOperation("Reset Refinded settings?", message: "This link requests removal of your saved preferences.", action: "Reset Settings") else { return }
             DispatchQueue.global(qos: .background).async {
                 UserDefaults.standard.dictionaryRepresentation().keys.forEach(UserDefaults.standard.removeObject(forKey:))
             }

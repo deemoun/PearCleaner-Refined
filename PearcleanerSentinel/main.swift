@@ -6,6 +6,7 @@
 //
 
 
+// Modified for the independent Refinded fork.
 import AppKit
 
 main()
@@ -29,11 +30,11 @@ func stopGlobalFileWatcher() {
 
 func setupNotificationListener() {
     let notificationCenter = DistributedNotificationCenter.default()
-    notificationCenter.addObserver(forName: Notification.Name("Pearcleaner.StartFileWatcher"), object: nil, queue: nil) { notification in
+    notificationCenter.addObserver(forName: Notification.Name("Refinded.StartFileWatcher"), object: nil, queue: nil) { notification in
         print("Received start notification")
         startGlobalFileWatcher()
     }
-    notificationCenter.addObserver(forName: Notification.Name("Pearcleaner.StopFileWatcher"), object: nil, queue: nil) { notification in
+    notificationCenter.addObserver(forName: Notification.Name("Refinded.StopFileWatcher"), object: nil, queue: nil) { notification in
         print("Received stop notification")
         stopGlobalFileWatcher()
     }
@@ -51,11 +52,11 @@ func checkApp(file: String) {
     let appExt = app.pathExtension
     if appExt == "app" {
         if let appBundle = Bundle(url: app) {
-            if appBundle.bundleIdentifier == "com.alienator88.Pearcleaner" {
+            if appBundle.bundleIdentifier == "com.deemoun.Refinded" {
                 return
             } else {
                 if FileManager.default.isInTrash(app) {
-                    NSWorkspace.shared.open(URL(string: "pear://openApp?path=\(file)")!)
+                    NSWorkspace.shared.open(URL(string: "refinded://openApp?path=\(file)")!)
                 }
             }
         } else {

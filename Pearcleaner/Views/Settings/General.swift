@@ -5,6 +5,7 @@
 //  Created by Alin Lupascu on 11/5/23.
 //
 
+// Modified for the independent Refinded fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -46,7 +47,7 @@ struct GeneralSettingsTab: View {
                                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                             }
 
-                            InfoButton(text: String(localized: "When this mode is enabled, clicking the Uninstall button to remove an app will also close Pearcleaner right after.\nThis only affects Pearcleaner when it is opened via external means, like Sentinel Trash Monitor or a Deep Link.\nThis allows for single use of the app for a quick uninstall. When Pearcleaner is opened normally, this setting is ignored and will work as usual."))
+                            InfoButton(text: String(localized: "When this mode is enabled, clicking the Uninstall button to remove an app will also close Refinded right after.\nThis only affects Refinded when it is opened via external means, like Sentinel Trash Monitor or a Deep Link.\nThis allows for single use of the app for a quick uninstall. When Refinded is opened normally, this setting is ignored and will work as usual."))
 
                             Spacer()
                             Toggle(isOn: $oneShotMode, label: {
@@ -70,7 +71,7 @@ struct GeneralSettingsTab: View {
                                     .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                             }
 
-                            InfoButton(text: String(localized: "When enabled, Pearcleaner will automatically scan for app updates in the background during launch. This way, updates are ready when you open the Updater view."))
+                            InfoButton(text: String(localized: "When enabled, Refinded will automatically scan for app updates in the background during launch. This way, updates are ready when you open the Updater view."))
 
                             Spacer()
                             Toggle(isOn: $loadUpdatesOnStartup, label: {
@@ -89,7 +90,7 @@ struct GeneralSettingsTab: View {
                     HStack(spacing: 0) {
                         Text("Search Sensitivity").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2)
                         InfoButton(text: String(localized: """
-                    The search sensitivity level controls how strict or lenient Pearcleaner is when finding related files for an app:
+                    The search sensitivity level controls how strict or lenient Refinded is when finding related files for an app:
 
                     • Strict – \(SearchSensitivityLevel.strict.description)
                     
@@ -173,7 +174,7 @@ struct GeneralSettingsTab: View {
                         Text("Detect when apps are moved to Trash")
                             .font(.callout)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                        InfoButton(text: String(localized: "When applications are moved to Trash, Pearcleaner will launch and find related files and folders for deletion."))
+                        InfoButton(text: String(localized: "When applications are moved to Trash, Refinded will launch and find related files and folders for deletion."))
                         Spacer()
 
                         Toggle(isOn: $sentinel, label: {
@@ -206,10 +207,10 @@ struct GeneralSettingsTab: View {
                             VStack {
 
                                 HStack {
-                                    Text("Pearcleaner CLI support")
+                                    Text("Refinded CLI support")
                                         .font(.callout)
                                         .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                                    InfoButton(text: String(localized: "Enabling the CLI will allow you to execute Pearcleaner actions from the Terminal. This will add pearcleaner command into /usr/local/bin so it's available directly from your PATH environment variable. Try it after enabling:\n\n> pear --help"))
+                                    InfoButton(text: String(localized: "Enabling the CLI will allow you to execute Refinded actions from the Terminal. This will add refinded command into /usr/local/bin so it's available directly from your PATH environment variable. Try it after enabling:\n\n> refinded --help"))
                                     Spacer()
                                 }
 
@@ -251,7 +252,6 @@ struct GeneralSettingsTab: View {
         }
         .onAppear {
             Task {
-                fixLegacySymlink()
                 isCLISymlinked = checkCLISymlink()
             }
         }
