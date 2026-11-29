@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 11/5/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import AlinFoundation
 import Foundation
 import SwiftUI
@@ -125,7 +125,7 @@ struct MainWindow: View {
         }
         .background(backgroundView(color: ThemeColors.shared(for: colorScheme).primaryBG))
         .frame(minWidth: 900, minHeight: 650)
-        .handlesExternalEvents(preferring: Set(arrayLiteral: "refinded"), allowing: Set(arrayLiteral: "*"))
+        .handlesExternalEvents(preferring: Set(arrayLiteral: "refined"), allowing: Set(arrayLiteral: "*"))
         .handleFileDrop(
             updater: updater,
             fsm: fsm,

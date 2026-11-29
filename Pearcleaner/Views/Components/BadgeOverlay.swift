@@ -6,7 +6,7 @@
 //  Created by Alin Lupascu on 10/23/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import SwiftUI
 import AlinFoundation
 
@@ -149,12 +149,12 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("When the helper tool was introduced March 2025, it was said that AuthorizationExecuteWithPrivileges (granting authentication via password prompt popup) would eventually be removed as it has already been deprecated by Apple. Some functionality will stop working in Refinded if the helper isn't enabled going forward.")
+                        Text("The privileged helper is a local service that performs administrator-level tasks for Refined. Enable it in Helper settings when you need to change protected files or system services.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
 
-                        Text("Some of the features that require the helper:")
+                        Text("Examples of privileged operations")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
 
@@ -251,7 +251,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("Refinded requires permissions to search all system locations comprehensively.")
+                        Text("Refined requires permissions to search all system locations comprehensively.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -367,7 +367,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("A new version of Refinded is available for download.")
+                        Text("A new version of Refined is available for download.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -447,7 +447,7 @@ struct BadgeOverlay: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Divider()
 
-                        Text("Check out the latest additions to Refinded.")
+                        Text("Check out the latest additions to Refined.")
                             .font(.caption)
                             .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
                             .fixedSize(horizontal: false, vertical: true)

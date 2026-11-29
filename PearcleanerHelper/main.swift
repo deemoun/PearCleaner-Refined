@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 3/14/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import ObjectiveC
 
@@ -96,8 +96,8 @@ class HelperToolDelegate: NSObject, NSXPCListenerDelegate, HelperToolProtocol {
 
 // Set up and start the XPC listener.
 let delegate = HelperToolDelegate()
-let listener = NSXPCListener(machServiceName: "com.deemoun.Refinded.Helper")
-listener.setConnectionCodeSigningRequirement("anchor apple generic and identifier \"com.deemoun.Refinded\"")
+let listener = NSXPCListener(machServiceName: "com.deemoun.Refined.Helper")
+listener.setConnectionCodeSigningRequirement("anchor apple generic and identifier \"com.deemoun.Refined\"")
 listener.delegate = delegate
 listener.resume()
 RunLoop.main.run()

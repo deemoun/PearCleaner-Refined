@@ -25,10 +25,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.deemoun.Refinded</string>
+			<string>com.deemoun.Refined</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>refinded</string>
+				<string>refined</string>
 			</array>
 		</dict>
 	</array>
@@ -38,7 +38,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Uninstall with Refinded</string>
+				<string>Uninstall with Refined</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>handleServiceRequest</string>

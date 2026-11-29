@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 11/1/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import AlinFoundation
 import Foundation
 import SwiftUI
@@ -583,7 +583,7 @@ struct FileDetailsItem: View {
                         InfoButton(
                             text: String(
                                 localized:
-                                    "Application file is nested within subdirectories. To prevent deleting incorrect folders, Refinded will leave these alone. You may manually delete the remaining folders if required."
+                                    "Application file is nested within subdirectories. To prevent deleting incorrect folders, Refined will leave these alone. You may manually delete the remaining folders if required."
                             ))
                     }
 

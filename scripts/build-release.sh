@@ -4,8 +4,8 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 products="$root/build/Build/Products/Release"
-app="$products/Refinded.app"
-binary="$app/Contents/MacOS/Refinded"
+app="$products/Refined.app"
+binary="$app/Contents/MacOS/Refined"
 
 xcodebuild -project "$root/Pearcleaner.xcodeproj" \
     -scheme 'Pearcleaner Release' -configuration Release \

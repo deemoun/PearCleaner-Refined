@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "C728930E2AFD51EA00C8C1CD"
-               BuildableName = "RefindedSentinel"
+               BuildableName = "RefinedSentinel"
                BlueprintName = "PearcleanerSentinel"
                ReferencedContainer = "container:Pearcleaner.xcodeproj">
             </BuildableReference>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C728930E2AFD51EA00C8C1CD"
-            BuildableName = "RefindedSentinel"
+            BuildableName = "RefinedSentinel"
             BlueprintName = "PearcleanerSentinel"
             ReferencedContainer = "container:Pearcleaner.xcodeproj">
          </BuildableReference>
@@ -62,7 +62,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C728930E2AFD51EA00C8C1CD"
-            BuildableName = "RefindedSentinel"
+            BuildableName = "RefinedSentinel"
             BlueprintName = "PearcleanerSentinel"
             ReferencedContainer = "container:Pearcleaner.xcodeproj">
          </BuildableReference>

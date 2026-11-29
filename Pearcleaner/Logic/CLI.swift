@@ -1,4 +1,4 @@
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import AlinFoundation
 import ArgumentParser
 import Foundation
@@ -9,8 +9,8 @@ import UniformTypeIdentifiers
 // Main command structure
 struct PearCLI: ParsableCommand {
     static var configuration = CommandConfiguration(
-        commandName: "refinded",
-        abstract: "Command-line interface for the Refinded app",
+        commandName: "refined",
+        abstract: "Command-line interface for the Refined app",
         subcommands: [
 //            Run.self,
             List.self,
@@ -184,7 +184,7 @@ struct PearCLI: ParsableCommand {
             // If protected files are found, echo message and exit
             if !protectedFiles.isEmpty && !HelperToolManager.shared.isHelperToolInstalled {
                 printOS("Protected files detected. Please run this command with sudo:\n")
-                printOS("sudo refinded uninstall-all \(path)")
+                printOS("sudo refined uninstall-all \(path)")
                 printOS("\nProtected files:\n")
                 for file in protectedFiles {
                     printOS(file.path)
@@ -211,7 +211,7 @@ struct PearCLI: ParsableCommand {
         static var configuration = CommandConfiguration(
             commandName: "remove-orphaned",
             abstract:
-                "Remove ALL orphaned files (To ignore files, add them to the exception list within Refinded settings)"
+                "Remove ALL orphaned files (To ignore files, add them to the exception list within Refined settings)"
         )
 
         func run() throws {
@@ -235,7 +235,7 @@ struct PearCLI: ParsableCommand {
             // If protected files are found, echo message and exit
             if !protectedFiles.isEmpty && !HelperToolManager.shared.isHelperToolInstalled {
                 printOS("Protected files detected. Please run this command with sudo:\n")
-                printOS("sudo refinded remove-orphaned")
+                printOS("sudo refined remove-orphaned")
                 printOS("\nProtected files:\n")
                 for file in protectedFiles {
                     printOS(file.path)

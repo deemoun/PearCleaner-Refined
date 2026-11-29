@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import AlinFoundation
 import Foundation
 import ServiceManagement
@@ -138,9 +138,9 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
     var apps: [URL] = []
 
     func collectAppPaths(at directoryPath: String) {
-        let queue = DispatchQueue(label: "com.deemoun.Refinded.filetree", qos: .userInitiated, attributes: .concurrent)
+        let queue = DispatchQueue(label: "com.deemoun.Refined.filetree", qos: .userInitiated, attributes: .concurrent)
         let group = DispatchGroup()
-        let appsQueue = DispatchQueue(label: "com.deemoun.Refinded.apps.collection")
+        let appsQueue = DispatchQueue(label: "com.deemoun.Refined.apps.collection")
 
         func collectAppPathsParallel(at directoryPath: String) {
             do {
@@ -231,11 +231,11 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
         // === PHASE 1: Stream AppInfoMini as chunks complete (progressive loading) ===
         Task.detached(priority: .userInitiated) {
             let chunks = createOptimalChunks(from: apps, minChunkSize: 10, maxChunkSize: 40)
-            let queue = DispatchQueue(label: "com.deemoun.Refinded.appinfo.mini", qos: .userInitiated, attributes: .concurrent)
+            let queue = DispatchQueue(label: "com.deemoun.Refined.appinfo.mini", qos: .userInitiated, attributes: .concurrent)
             let group = DispatchGroup()
 
             var allMiniInfos: [AppInfoMini] = []
-            let resultsQueue = DispatchQueue(label: "com.deemoun.Refinded.appinfo.mini.results")
+            let resultsQueue = DispatchQueue(label: "com.deemoun.Refined.appinfo.mini.results")
 
             for chunk in chunks {
                 group.enter()
@@ -303,11 +303,11 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
     } else {
         // === FULL MODE: Load complete AppInfo immediately (for Updater, post-uninstall, etc.) ===
         let chunks = createOptimalChunks(from: apps, minChunkSize: 10, maxChunkSize: 40)
-        let queue = DispatchQueue(label: "com.deemoun.Refinded.appinfo.full", qos: .userInitiated, attributes: .concurrent)
+        let queue = DispatchQueue(label: "com.deemoun.Refined.appinfo.full", qos: .userInitiated, attributes: .concurrent)
         let group = DispatchGroup()
 
         var allFullInfos: [AppInfo] = []
-        let resultsQueue = DispatchQueue(label: "com.deemoun.Refinded.appinfo.full.results")
+        let resultsQueue = DispatchQueue(label: "com.deemoun.Refined.appinfo.full.results")
 
         for chunk in chunks {
             group.enter()
@@ -742,7 +742,7 @@ func pruneLanguagesManual(languagesToRemove: [LanguageInfo]) async throws {
 
     if !success {
         throw NSError(
-            domain: "com.deemoun.Refinded.prune",
+            domain: "com.deemoun.Refined.prune",
             code: 1,
             userInfo: [NSLocalizedDescriptionKey: "Failed to remove translation files."]
         )
@@ -863,7 +863,7 @@ func exportDebugInfo(appState: AppState) {
             let dateFormatter = DateFormatter()
             dateFormatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
             let timestamp = dateFormatter.string(from: Date())
-            filename = "RefindedDiagnostics-\(timestamp).txt"
+            filename = "RefinedDiagnostics-\(timestamp).txt"
         }
 
         let filePath = selectedFolder.appendingPathComponent(filename)
@@ -999,7 +999,7 @@ func removeApp(appState: AppState, withPath path: URL) async {
 //}
 
 // --- Pearcleaner Uninstall ---
-func uninstallRefinded(appState: AppState, locations: Locations) {
+func uninstallRefined(appState: AppState, locations: Locations) {
 
     // Unload Sentinel Monitor if running
     launchctl(load: false)
@@ -1027,19 +1027,19 @@ func uninstallRefinded(appState: AppState, locations: Locations) {
 
 // --- Load Plist file with SMAppService ---
 func launchctl(load: Bool, completion: @escaping () -> Void = {}) {
-    let service = SMAppService.agent(plistName: "com.deemoun.Refinded.Sentinel.plist")
+    let service = SMAppService.agent(plistName: "com.deemoun.Refined.Sentinel.plist")
 
     if load {
         do {
             try service.register()
         } catch let error as NSError {
-            printOS("Error registering RefindedSentinel: \(error)")
+            printOS("Error registering RefinedSentinel: \(error)")
         }
     } else {
         do {
             try service.unregister()
         } catch let error as NSError {
-            printOS("Error unregistering RefindedSentinel: \(error)")
+            printOS("Error unregistering RefinedSentinel: \(error)")
         }
     }
 
@@ -1121,7 +1121,7 @@ func createTarArchive(appState: AppState) {
             let errorData = pipe.fileHandleForReading.readDataToEndOfFile()
             let errorMessage = String(data: errorData, encoding: .utf8) ?? "Unknown error"
             throw NSError(
-                domain: "com.deemoun.Refinded.archiveExport",
+                domain: "com.deemoun.Refined.archiveExport",
                 code: Int(process.terminationStatus),
                 userInfo: [NSLocalizedDescriptionKey: errorMessage])
         }

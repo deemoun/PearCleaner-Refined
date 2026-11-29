@@ -5,7 +5,7 @@
 //  Copyright © 2018 Erik Berglund. All rights reserved.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import Security
 

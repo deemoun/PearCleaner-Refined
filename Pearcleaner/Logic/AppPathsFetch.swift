@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 2/6/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import AppKit
 import SwiftUI
@@ -29,7 +29,7 @@ class AppPathFinder {
     private var appInfo: AppInfo
     private var locations: Locations
     private var containerCollection: [URL] = []
-    private let collectionAccessQueue = DispatchQueue(label: "com.deemoun.Refinded.appPathFinder.collectionAccess")
+    private let collectionAccessQueue = DispatchQueue(label: "com.deemoun.Refined.appPathFinder.collectionAccess")
     @AppStorage("settings.general.searchSensitivity") private var sensitivityLevel: SearchSensitivityLevel = .strict
     @AppStorage("settings.general.searchTextContent") private var searchTextContent: Bool = false
 

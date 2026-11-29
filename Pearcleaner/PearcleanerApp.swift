@@ -5,13 +5,13 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import SwiftUI
 import AppKit
 import AlinFoundation
 
 @main
-struct RefindedApp: App {
+struct RefinedApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     //MARK: ObservedObjects
     @ObservedObject var appState = AppState.shared
@@ -82,7 +82,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         ensureApplicationSupportFolderExists()
 
-        cleanupRefindedTempDirs()
+        cleanupRefinedTempDirs()
 
     }
 
@@ -112,7 +112,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         // Open deep link for each app - DeeplinkManager will queue and process them sequentially
         for appURL in appURLs {
-            if let deepLinkURL = URL(string: "refinded://com.deemoun.Refinded?path=\(appURL.path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? appURL.path)") {
+            if let deepLinkURL = URL(string: "refined://com.deemoun.Refined?path=\(appURL.path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? appURL.path)") {
                 NSWorkspace.shared.open(deepLinkURL)
             }
         }

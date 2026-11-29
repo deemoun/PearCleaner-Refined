@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 3/14/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import SwiftUI
 import Foundation
 import AlinFoundation
@@ -44,7 +44,7 @@ struct HelperSettingsTab: View {
                                 .onTapGesture {
                                     showTestingUI.toggle()
                                 }
-                            Text("Perform privileged operations seamlessly without password prompts")
+                            Text("Enable the privileged helper")
                                 .font(.callout)
                                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                                 .frame(minWidth: 450, maxWidth: .infinity, alignment: .leading)
@@ -90,15 +90,13 @@ struct HelperSettingsTab: View {
             PearGroupBox(header: {
                 Text("Information").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2)
             }, content: {
-                let message: LocalizedStringKey = """
-                Refinded will ask you to enter your password once to enable the helper, then all subsequent privileged operations will run without any other prompts as long as the helper stays enabled in Settings > Login Items. This authorization is all managed by macOS via SMAppService.
-                """
-
-                VStack(alignment: .leading, spacing: 20) {
-                    Text(message).foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.body).lineSpacing(5)
-
-                    Text("Since **AuthorizationExecuteWithPrivileges** has been deprecated by Apple as a less secure authentication method, it has been removed from Refinded and the helper tool will be the only option going forward.").font(.footnote).foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("The helper is a local macOS background service that runs commands as the administrator (root) on Refined’s behalf. For example, it can move protected files to the Trash, remove package receipts, and manage system services.")
+                    Text("Enable it when you need those operations. macOS may ask you to approve the background service in System Settings. Once approved, it can work without a password prompt for each action. You can turn it off here.")
+                    Text("The helper checks Refined’s signing identity. Using it requires a signed build. You can browse apps and check for updates with the helper turned off.")
                 }
+                .font(.body)
+                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 
             })
 

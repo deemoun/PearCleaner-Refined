@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import SwiftUI
 import AlinFoundation
 

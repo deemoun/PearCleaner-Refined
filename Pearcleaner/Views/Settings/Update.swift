@@ -20,8 +20,13 @@ struct UpdateSettingsTab: View {
 
             // === Frequency ============================================================================================
             PearGroupBox(header: { Text("Update Frequency").foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText).font(.title2) }, content: {
-                FrequencyView(updater: updater)
-                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
+                VStack(alignment: .leading, spacing: 8) {
+                    FrequencyView(updater: updater)
+                    Text("At launch, Refined reads releases and announcements from deemoun/PearCleaner-Refined on GitHub. Between scheduled update checks it still fetches release notes. Choose Never to turn off these automatic requests.")
+                        .font(.footnote)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
             })
 
             // === Release Notes ========================================================================================

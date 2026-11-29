@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 11/3/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -49,9 +49,9 @@ func playTrashSound(undo: Bool = false) {
 }
 
 
-// Check ownership of the Refinded CLI link
+// Check ownership of the Refined CLI link
 func checkCLISymlink() -> Bool {
-    let filePath = "/usr/local/bin/refinded"
+    let filePath = "/usr/local/bin/refined"
     let fileManager = FileManager.default
 
     guard fileManager.fileExists(atPath: filePath) else { return false }
@@ -73,7 +73,7 @@ func manageSymlink(install: Bool) {
         return
     }
 
-    let symlinkPath = "/usr/local/bin/refinded"
+    let symlinkPath = "/usr/local/bin/refined"
     let symlinkExists = FileManager.default.fileExists(atPath: symlinkPath)
     let binPathExists = directoryExists(at: "/usr/local/bin")
 
@@ -125,9 +125,9 @@ func directoryExists(at path: String) -> Bool {
     return fileManager.fileExists(atPath: path, isDirectory: nil)
 }
 
-/// Clean up staging directories for Refinded App Store updates.
+/// Clean up staging directories for Refined App Store updates.
 /// Used before creating new temp directories to avoid conflicts from previous failed operations
-func cleanupRefindedTempDirs() {
+func cleanupRefinedTempDirs() {
     let tmpDir = URL(fileURLWithPath: "/tmp")
 
     guard let contents = try? FileManager.default.contentsOfDirectory(
@@ -137,7 +137,7 @@ func cleanupRefindedTempDirs() {
         return
     }
 
-    for item in contents where item.lastPathComponent.hasPrefix("refinded-ios-") || item.lastPathComponent.hasPrefix("refinded-appstore-") {
+    for item in contents where item.lastPathComponent.hasPrefix("refined-ios-") || item.lastPathComponent.hasPrefix("refined-appstore-") {
         try? FileManager.default.removeItem(at: item)
     }
 }
@@ -739,11 +739,11 @@ extension String {
 }
 
 func sendStartNotificationFW() {
-    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Refinded.StartFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
+    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Refined.StartFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
 }
 
 func sendStopNotificationFW() {
-    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Refinded.StopFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
+    DistributedNotificationCenter.default().postNotificationName(Notification.Name("Refined.StopFileWatcher"), object: nil, userInfo: nil, deliverImmediately: true)
 }
 
 func formatRelativeTime(_ date: Date) -> String {
@@ -798,9 +798,9 @@ func getSystemDebugString() -> String {
     return """
 
     ====================================
-    System & Refinded Debug Info
+    System & Refined Debug Info
     ====================================
-    Refinded Version: \(pcVersion) (Build \(pcBuild))
+    Refined Version: \(pcVersion) (Build \(pcBuild))
     Bundle ID: \(pcBundleID)
     Running Architecture: \(archRunning)
     Memory Usage: \(memoryUsage)

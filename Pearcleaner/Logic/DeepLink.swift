@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 11/9/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -29,7 +29,7 @@ class DeeplinkManager {
     }
 
     struct DeepLinkActions {
-        static let openRefinded = "openRefinded"
+        static let openRefined = "openRefined"
         static let openSettings = "openSettings"
         static let openPermissions = "openPermissions"
         static let uninstallApp = "uninstallApp"
@@ -43,7 +43,7 @@ class DeeplinkManager {
         static let resetSettings = "resetSettings"
 
         static let allActions = [
-            openRefinded,
+            openRefined,
             openSettings,
             openPermissions,
             uninstallApp,
@@ -64,7 +64,7 @@ class DeeplinkManager {
             appState.externalMode = true
         }
 
-        guard let scheme = url.scheme, scheme == "refinded" else {
+        guard let scheme = url.scheme, scheme == "refined" else {
             guard !url.path.isEmpty else {
                 printOS("DLM: URL path is empty.")
                 return
@@ -107,7 +107,7 @@ class DeeplinkManager {
         // Process the next URL in the queue
         if nextURL.pathExtension == "app" {
             handleDroppedApps(url: nextURL, appState: appState, locations: locations)
-        } else if nextURL.scheme == "refinded" {
+        } else if nextURL.scheme == "refined" {
             handleDeepLinkedApps(url: nextURL, appState: appState, locations: locations)
         }
 
@@ -192,7 +192,7 @@ class DeeplinkManager {
                 printOS("DLM: No valid query items for 'path' or 'name' found in the URL.")
             }
         } else {
-            printOS("DLM: URL does not match the expected scheme refinded://")
+            printOS("DLM: URL does not match the expected scheme refined://")
         }
     }
 
@@ -213,7 +213,7 @@ class DeeplinkManager {
     private func handleAppFunctions(action: String, queryItems: [URLQueryItem], appState: AppState, fsm: FolderSettingsManager) {
 
         switch action {
-        case DeepLinkActions.openRefinded:
+        case DeepLinkActions.openRefined:
             appState.currentPage = .applications
             break
         case DeepLinkActions.openSettings:
@@ -294,7 +294,7 @@ class DeeplinkManager {
             reloadAppsList(appState: appState, fsm: fsm)
             break
         case DeepLinkActions.resetSettings:
-            guard confirmOperation("Reset Refinded settings?", message: "This link requests removal of your saved preferences.", action: "Reset Settings") else { return }
+            guard confirmOperation("Reset Refined settings?", message: "This link requests removal of your saved preferences.", action: "Reset Settings") else { return }
             DispatchQueue.global(qos: .background).async {
                 UserDefaults.standard.dictionaryRepresentation().keys.forEach(UserDefaults.standard.removeObject(forKey:))
             }

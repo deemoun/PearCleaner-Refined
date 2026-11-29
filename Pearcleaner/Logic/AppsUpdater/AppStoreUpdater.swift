@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 10/13/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import CommerceKit
 import StoreFoundation
@@ -397,7 +397,7 @@ private final class IOSDownloadObserver: NSObject, CKDownloadQueueObserver {
         guard !iosFilesPreserved else { return }
 
         let downloadDir = "\(CKDownloadDirectory(nil))/\(adamID)"
-        let tempDir = "/tmp/refinded-ios-\(adamID)"
+        let tempDir = "/tmp/refined-ios-\(adamID)"
 
         do {
             // Create temp directory
@@ -541,7 +541,7 @@ private final class MacOSDownloadObserverWithWorkaround: NSObject, CKDownloadQue
     private func createHardLinkToPKG() {
 
         let downloadDir = "\(CKDownloadDirectory(nil))/\(adamID)"
-        let tempDir = "/tmp/refinded-appstore-\(adamID)"
+        let tempDir = "/tmp/refined-appstore-\(adamID)"
 
         do {
             // Create temp directory

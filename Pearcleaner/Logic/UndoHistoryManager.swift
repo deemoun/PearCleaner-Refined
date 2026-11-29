@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 11/10/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import Foundation
 import SwiftUI
 import AlinFoundation
@@ -73,7 +73,7 @@ class UndoHistoryManager: ObservableObject {
     private init() {
         // Store in Application Support folder
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let pearcleanerDir = appSupport.appendingPathComponent("Refinded")
+        let pearcleanerDir = appSupport.appendingPathComponent("Refined")
 
         // Create directory if needed
         try? FileManager.default.createDirectory(at: pearcleanerDir, withIntermediateDirectories: true)

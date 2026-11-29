@@ -1,8 +1,8 @@
-# Refinded
+# Refined
 
-Refinded is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
+Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
 
-Refinded uses the bundle ID `com.deemoun.Refinded`, the URL scheme `refinded://`, and the optional CLI command `refinded`. It keeps its own preferences, helper, Sentinel agent, and undo history.
+Refined uses the bundle ID `com.deemoun.Refined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
 
 ## Build from source
 
@@ -14,13 +14,21 @@ cd PearCleaner-Refined
 ./scripts/build-release.sh
 ```
 
-The unsigned app is at `build/Build/Products/Release/Refinded.app`. To check that the executable starts:
+The unsigned app is at `build/Build/Products/Release/Refined.app`. To check that the executable starts:
 
 ```sh
-./build/Build/Products/Release/Refinded.app/Contents/MacOS/Refinded --help
+./build/Build/Products/Release/Refined.app/Contents/MacOS/Refined --help
 ```
 
 The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. The privileged helper and end-to-end package removal still need runtime testing.
+
+## Privileged helper and startup connections
+
+The optional privileged helper (`com.deemoun.Refined.Helper`) is a local macOS service that runs commands as root for Refined. It handles tasks such as moving protected files and managing system services. Enable or disable it in Helper settings. macOS manages approval, and the helper verifies the calling app’s signing identity. The unsigned local build supports browsing and update checks; testing helper operations requires a signed build.
+
+Refined’s updater reads [releases](https://api.github.com/repos/deemoun/PearCleaner-Refined/releases) and [announcements](https://api.github.com/repos/deemoun/PearCleaner-Refined/contents/announcements.json) from this repository. The default release-check interval is daily. With automatic checks enabled, launching between scheduled checks still fetches release notes. Choose **Never** under **Update Frequency** to disable both automatic requests.
+
+**General → Load app updates on startup** separately controls the launch scan for other installed apps. That scan uses the App Store and the publishers’ Sparkle feeds, which can include other GitHub repositories.
 
 ## Confirming cleanup
 
@@ -71,7 +79,7 @@ If you are able to contribute to translations for the app, please see this discu
 
 ## License and credits
 
-Refinded is based on Pearcleaner by Alin Lupascu (alienator88). The fork retains the upstream Apache 2.0 license with the Commons Clause condition. The app includes the full license in its Resources folder. [License and attribution](LICENSE.md)
+Refined is based on Pearcleaner by Alin Lupascu (alienator88). The fork retains the upstream Apache 2.0 license with the Commons Clause condition. The app includes the full license in its Resources folder. [License and attribution](LICENSE.md)
 
 ## Thanks
 

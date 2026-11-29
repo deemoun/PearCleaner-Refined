@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 8/10/25.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import SwiftUI
 import AlinFoundation
 
@@ -1259,7 +1259,7 @@ private func runDirectShellCommandWithTimeout(command: String, timeout: TimeInte
 }
 
 private func runFastShellCommand(command: String) -> (Bool, String) {
-    let tempFile = "/tmp/refinded_getBOMlist_\(UUID().uuidString)"
+    let tempFile = "/tmp/refined_getBOMlist_\(UUID().uuidString)"
     let redirectedCommand = "\(command) > \"\(tempFile)\" 2>&1"
     
     let process = Process()

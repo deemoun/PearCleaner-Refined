@@ -5,7 +5,7 @@
 //  Created by Alin Lupascu on 10/31/23.
 //
 
-// Modified for the independent Refinded fork.
+// Modified for the independent Refined fork.
 import SwiftUI
 import AlinFoundation
 
@@ -57,15 +57,15 @@ struct AppCommands: Commands {
             Button {
                 showCustomAlert(
                     title: "Warning!",
-                    message: "Refinded and all of its files will be cleanly removed, are you sure?",
+                    message: "Refined and all of its files will be cleanly removed, are you sure?",
                     okText: "Uninstall",
                     style: .warning,
                     onOk: {
-                        uninstallRefinded(appState: appState, locations: locations)
+                        uninstallRefined(appState: appState, locations: locations)
                     }
                 )
             } label: {
-                Label("Uninstall Refinded", systemImage: "trash.fill")
+                Label("Uninstall Refined", systemImage: "trash.fill")
             }
 
         }
