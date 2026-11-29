@@ -347,7 +347,7 @@ class UpdateManager: ObservableObject {
         updatesBySource[app.source] = apps
     }
 
-    func scanForUpdates(forceReload: Bool = false, sources: Set<UpdateSource>? = nil) async {
+    func scanForUpdates(forceReload: Bool = false, sources: Set<UpdateSource>? = nil, selectedPaths: Set<URL>? = nil) async {
         // Double-check to prevent race condition where multiple scans pass the guard
         guard !isScanning else { return }
         isScanning = true
@@ -373,16 +373,17 @@ class UpdateManager: ObservableObject {
             if checkAppStore { sourcesToScan.insert(.appStore) }
             if checkSparkle { sourcesToScan.insert(.sparkle) }
 
-            // Clear all results
-            updatesBySource = [:]
-            hiddenUpdates = []  // Clear to prevent stale entries (will be rebuilt from persistent storage)
+            if selectedPaths == nil {
+                updatesBySource = [:]
+                hiddenUpdates = []
+            }
         }
 
         scanningSources = sourcesToScan
 
         // Only flush caches and reload apps if explicitly requested or debug mode enabled
         // This significantly improves performance for regular update checks
-        if forceReload || debugLogging || AppState.shared.sortedApps.isEmpty {
+        if selectedPaths == nil && (forceReload || debugLogging || AppState.shared.sortedApps.isEmpty) {
             // Flush bundle caches (useful for testing with fake versions in debug mode)
             Refined.flushBundleCaches(for: AppState.shared.sortedApps)
 
@@ -399,7 +400,8 @@ class UpdateManager: ObservableObject {
         }
 
         // Use apps from AppState (either freshly loaded or existing)
-        let apps = AppState.shared.sortedApps
+        let inventory = AppState.shared.sortedApps
+        let apps = selectedPaths.map { paths in inventory.filter { paths.contains($0.path) } } ?? inventory
 
         // Filter out ignored apps BEFORE checking for updates
         // This prevents wasting time on HEAD requests and SPUUpdater calls for ignored apps
@@ -435,11 +437,11 @@ class UpdateManager: ObservableObject {
                 if Task.isCancelled {
                     // Still process results with empty arrays to trigger cleanup
                     for source in scanningSources {
-                        await processSourceResults(source: source, apps: [])
+                        if selectedPaths == nil { await processSourceResults(source: source, apps: []) }
                     }
                     break
                 }
-                await processSourceResults(source: source, apps: apps)
+                await processSourceResults(source: source, apps: apps, replacing: selectedPaths)
             }
         }
 
@@ -479,7 +481,7 @@ class UpdateManager: ObservableObject {
             )
         }
 
-        await processSourceResults(source: .unsupported, apps: unsupportedApps)
+        await processSourceResults(source: .unsupported, apps: unsupportedApps, replacing: selectedPaths)
 
         // Calculate current apps (supported but up-to-date - no updates available)
         let currentApps = apps.filter { app in
@@ -488,7 +490,7 @@ class UpdateManager: ObservableObject {
             // Must be supported (App Store or Sparkle)
             (app.isAppStore || app.hasSparkle) &&
             // But doesn't have an update available in any of the update sources
-            !updatesBySource.values.flatMap { $0 }.contains(where: { $0.appInfo.path == app.path })
+            ![UpdateSource.appStore, .sparkle].flatMap { updatesBySource[$0] ?? [] }.contains(where: { $0.appInfo.path == app.path })
         }.map { app in
             // Create UpdateableApp with current source
             UpdateableApp(
@@ -513,13 +515,13 @@ class UpdateManager: ObservableObject {
             )
         }
 
-        await processSourceResults(source: .current, apps: currentApps)
+        await processSourceResults(source: .current, apps: currentApps, replacing: selectedPaths)
 
         // Rebuild hidden apps list for display
         // This ensures ALL hidden apps appear in the sidebar, even those without updates
-        await rebuildHiddenAppsList(allApps: apps)
+        await rebuildHiddenAppsList(allApps: inventory)
 
-        lastScanDate = Date()
+        if selectedPaths == nil { lastScanDate = Date() }
 
         // Print formatted debug report to console after scan completes
         if debugLogging {
@@ -577,7 +579,7 @@ class UpdateManager: ObservableObject {
         }
     }
 
-    private func processSourceResults(source: UpdateSource, apps: [UpdateableApp]) async {
+    private func processSourceResults(source: UpdateSource, apps: [UpdateableApp], replacing selectedPaths: Set<URL>? = nil) async {
         // Sort alphabetically
         let sortedApps = apps.sorted { $0.appInfo.appName.sortKey < $1.appInfo.appName.sortKey }
 
@@ -613,7 +615,12 @@ class UpdateManager: ObservableObject {
         }
 
         // Update results (set to empty array even if no visible results to indicate "completed")
-        updatesBySource[source] = visible
+        if let selectedPaths {
+            let retained = (updatesBySource[source] ?? []).filter { !selectedPaths.contains($0.appInfo.path) }
+            updatesBySource[source] = (retained + visible).sorted { $0.appInfo.appName.sortKey < $1.appInfo.appName.sortKey }
+        } else {
+            updatesBySource[source] = visible
+        }
 
         // Add hidden apps to hidden list
         for app in hiddenAppsFromSource {

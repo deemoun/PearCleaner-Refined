@@ -205,61 +205,15 @@ struct UpdateDetailView: View {
                 // Release details (only for apps with updates)
                 VStack(alignment: .leading, spacing: 16) {
 
-                // Release description (HTML formatted) - scrollable section
-                // Priority 1: Fetched external notes, Priority 2: Inline description
-                if let preprocessed = processedReleaseNotes(for: app), !preprocessed.isEmpty {
-                        ScrollView {
-                            // Try HTML parsing first
-                            if let htmlAttributedString = try? NSAttributedString(
-                                data: Data(preprocessed.utf8),
-                                options: [.documentType: NSAttributedString.DocumentType.html,
-                                         .characterEncoding: String.Encoding.utf8.rawValue],
-                                documentAttributes: nil
-                            ) {
-                                // Check if HTML parsing collapsed everything to one line
-                                let lineCount = htmlAttributedString.string.split(separator: "\n").count
-
-                                if lineCount == 1, let plainAttributedString = try? NSAttributedString(
-                                    data: Data(preprocessed.utf8),
-                                    options: [.documentType: NSAttributedString.DocumentType.plain,
-                                             .characterEncoding: String.Encoding.utf8.rawValue],
-                                    documentAttributes: nil
-                                ) {
-                                    // Fallback to plain text parsing to preserve formatting
-                                    let standardizedString = standardizeFont(in: plainAttributedString)
-                                    Text(standardizedString)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .textSelection(.enabled)
-                                } else {
-                                    // HTML parsing preserved structure, use it
-                                    let standardizedString = standardizeFont(in: htmlAttributedString)
-                                    Text(standardizedString)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .textSelection(.enabled)
-                                }
-                            } else {
-                                // HTML parsing failed entirely, show raw text (use original, untrimmed)
-                                let originalDescription = (app.fetchedReleaseNotes ?? app.releaseDescription) ?? ""
-                                Text(originalDescription)
-                                    .font(.body)
-                                    .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .textSelection(.enabled)
-                            }
-                        }
-                        .scrollIndicators(scrollIndicators ? .visible : .hidden)
-                        .frame(maxHeight: .infinity)
-                    } else {
-                        // No release notes found - show message
-                        VStack {
-                            Spacer()
-                            Text("No release notes were found")
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                                .font(.callout)
-                            Spacer()
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                if let notes = app.fetchedReleaseNotes ?? app.releaseDescription, !notes.isEmpty {
+                    ScrollView {
+                        Text(verbatim: Self.notesText(notes))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .textSelection(.enabled)
                     }
+                } else {
+                    Text("No inline release notes").foregroundStyle(.secondary)
+                }
 
                 }
                 .padding(.horizontal, 5)
@@ -315,17 +269,12 @@ struct UpdateDetailView: View {
             // Changelog
             HStack(spacing: 0) {
                 Spacer()
-                if let link = app.releaseNotesLink, let url = URL(string: link) {
-                    Link(destination: url) {
-                        Text("View Changelog")
-                            .font(.subheadline)
-                            .foregroundStyle(.blue)
+                if let link = app.releaseNotesLink, let url = URL(string: link),
+                   ["https", "http"].contains(url.scheme?.lowercased() ?? ""), let host = url.host {
+                    ExternalNotesButton(url: url, host: host, loaded: app.fetchedReleaseNotes != nil) { content in
+                        updateManager.updateFetchedReleaseNotes(for: app.id, content: content)
                     }
-                    .buttonStyle(.plain)
-                } else {
-                    Text("No Changelog")
-                        .font(.subheadline)
-                        .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
+                    .id(app.id)
                 }
                 Spacer()
             }
@@ -593,106 +542,6 @@ struct UpdateDetailView: View {
         return nil
     }
 
-    private func preprocessChangelogText(_ text: String) -> String {
-        let lines = text.components(separatedBy: .newlines)
-        var processed: [String] = []
-        var currentLine = ""
-
-        for line in lines {
-            let trimmedLine = line.trimmingCharacters(in: .whitespaces)
-
-            // Empty line = paragraph break
-            if trimmedLine.isEmpty {
-                if !currentLine.isEmpty {
-                    processed.append(currentLine)
-                    currentLine = ""
-                }
-                processed.append("")  // Preserve paragraph break
-                continue
-            }
-
-            // Check if this is a continuation line (starts with spaces in original)
-            let isContinuation = line.hasPrefix("  ") || line.hasPrefix("\t")
-
-            // Check if this starts a new item (bullet, number, or header)
-            let startsNewItem = trimmedLine.hasPrefix("-") ||
-                               trimmedLine.hasPrefix("•") ||
-                               trimmedLine.hasPrefix("*") ||
-                               trimmedLine.first?.isNumber == true ||
-                               trimmedLine.hasSuffix(":")
-
-            if isContinuation && !startsNewItem {
-                // Join with previous line (add space if needed)
-                if !currentLine.isEmpty && !currentLine.hasSuffix(" ") {
-                    currentLine += " "
-                }
-                currentLine += trimmedLine
-            } else {
-                // Start new line
-                if !currentLine.isEmpty {
-                    processed.append(currentLine)
-                }
-                currentLine = trimmedLine
-            }
-        }
-
-        // Don't forget the last line
-        if !currentLine.isEmpty {
-            processed.append(currentLine)
-        }
-
-        // Join with proper line breaks
-        return processed.joined(separator: "\n")
-    }
-
-    private func preprocessHTML(_ html: String) -> String {
-        var cleaned = html
-
-        // Remove leading/trailing whitespace and newlines from the entire HTML
-        cleaned = cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        // First pass: Remove empty list items before processing lists
-        // Match <li> followed by only whitespace/br tags and then </li>
-        cleaned = cleaned.replacingOccurrences(of: #"<li>(\s|<br\s*/?>)*</li>"#, with: "", options: .regularExpression)
-
-        // Remove completely empty lists
-        cleaned = cleaned.replacingOccurrences(of: #"<ul>(\s|<br\s*/?>)*</ul>"#, with: "", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"<ol>(\s|<br\s*/?>)*</ol>"#, with: "", options: .regularExpression)
-
-        // Fix malformed structure: </ul><h3>...</h3><ul> → </ul>\n<h3>...</h3>\n<ul>
-        // This pattern happens in Postico where lists are split by headers
-        cleaned = cleaned.replacingOccurrences(of: #"</ul>\s*(<h[1-6]>)"#, with: "</ul>\n$1", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"(</h[1-6]>)\s*<ul>"#, with: "$1\n<ul>", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"</ol>\s*(<h[1-6]>)"#, with: "</ol>\n$1", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"(</h[1-6]>)\s*<ol>"#, with: "$1\n<ol>", options: .regularExpression)
-
-        // Second pass: After fixing structure, remove any newly created empty lists
-        cleaned = cleaned.replacingOccurrences(of: #"<ul>(\s|<br\s*/?>)*</ul>"#, with: "", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"<ol>(\s|<br\s*/?>)*</ol>"#, with: "", options: .regularExpression)
-
-        // Remove multiple consecutive <br> tags (more than 2)
-        cleaned = cleaned.replacingOccurrences(of: #"(<br\s*/?>){3,}"#, with: "<br><br>", options: .regularExpression)
-
-        // Remove excessive whitespace between block elements (more than 1 blank line)
-        cleaned = cleaned.replacingOccurrences(of: #"\n\s*\n\s*\n+"#, with: "\n\n", options: .regularExpression)
-
-        // Clean up whitespace around list tags
-        cleaned = cleaned.replacingOccurrences(of: #"\s*<ul>\s*"#, with: "<ul>", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"\s*</ul>\s*"#, with: "</ul>", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"\s*<ol>\s*"#, with: "<ol>", options: .regularExpression)
-        cleaned = cleaned.replacingOccurrences(of: #"\s*</ol>\s*"#, with: "</ol>", options: .regularExpression)
-
-        return cleaned
-    }
-
-    private func formattedReleaseDescription(_ description: String, for app: UpdateableApp) -> String {
-        if app.source == .appStore {
-            return description.replacingOccurrences(of: "\n", with: "<br>")
-        } else {
-            return description
-        }
-    }
-
     private func formatDate(_ dateString: String) -> String {
         // RFC 2822 format (e.g., "Mon, 17 Nov 2025 18:53:41 -0800")
         let rfc2822Formatter = DateFormatter()
@@ -769,48 +618,6 @@ struct UpdateDetailView: View {
         return dateString
     }
 
-    private func standardizeFont(in nsAttributedString: NSAttributedString) -> AttributedString {
-        let mutableString = NSMutableAttributedString(attributedString: nsAttributedString)
-        let textRange = NSRange(location: 0, length: mutableString.length)
-        let systemFont = NSFont.systemFont(ofSize: NSFont.systemFontSize)
-
-        // Convert SwiftUI colors to NSColor
-        let bodyColor = NSColor(ThemeColors.shared(for: colorScheme).primaryText)
-        let linkColor = NSColor(ThemeColors.shared(for: colorScheme).accent)
-
-        // Remove all existing styling attributes
-        mutableString.removeAttribute(.foregroundColor, range: textRange)
-        mutableString.removeAttribute(.backgroundColor, range: textRange)
-        mutableString.removeAttribute(.shadow, range: textRange)
-        mutableString.removeAttribute(.font, range: textRange)
-
-        // Apply base styling: system font + body text color
-        mutableString.addAttribute(.font, value: systemFont, range: textRange)
-        mutableString.addAttribute(.foregroundColor, value: bodyColor, range: textRange)
-
-        // Preserve bold/italic traits from original HTML
-        nsAttributedString.enumerateAttribute(.font, in: textRange, options: .reverse) { (fontObject, range, _) in
-            guard let font = fontObject as? NSFont else { return }
-
-            let traits = font.fontDescriptor.symbolicTraits
-            let fontDescriptor = systemFont.fontDescriptor.withSymbolicTraits(traits)
-            if let font = NSFont(descriptor: fontDescriptor, size: systemFont.pointSize) {
-                mutableString.addAttribute(.font, value: font, range: range)
-            }
-        }
-
-        // Apply accent color to links
-        nsAttributedString.enumerateAttribute(.link, in: textRange, options: []) { (linkValue, range, _) in
-            if linkValue != nil {
-                mutableString.addAttribute(.foregroundColor, value: linkColor, range: range)
-            }
-        }
-
-        return AttributedString(mutableString)
-    }
-
-    // MARK: - Helper Methods
-
     private func openInAppStore(urlString: String) {
         guard var urlComponents = URLComponents(string: urlString) else {
             return
@@ -821,24 +628,44 @@ struct UpdateDetailView: View {
         }
     }
 
-    private func processedReleaseNotes(for app: UpdateableApp) -> String? {
-        // Priority: 1) Fetched external notes, 2) Inline description
-        guard let description = (app.fetchedReleaseNotes ?? app.releaseDescription)?.trimmingCharacters(in: .whitespacesAndNewlines) else {
-            return nil
-        }
+    // Parse markup as text. Rendering HTML in a web view can load remote images or styles.
+    static func notesText(_ notes: String) -> String {
+        guard notes.range(of: "<[a-zA-Z][^>]*>", options: .regularExpression) != nil else { return notes }
+        let spaced = notes.replacingOccurrences(of: "(?i)<br\\s*/?>|</(?:p|div|li|h[1-6])>", with: "$0\n", options: .regularExpression)
+        guard let document = try? XMLDocument(xmlString: spaced, options: [.documentTidyHTML, .nodeLoadExternalEntitiesNever]) else { return notes }
+        return document.rootElement()?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? notes
+    }
+}
 
-        let htmlDescription = formattedReleaseDescription(description, for: app)
+private struct ExternalNotesButton: View {
+    let url: URL
+    let host: String
+    let loaded: Bool
+    let onLoad: (String) -> Void
+    @State private var loading = false
+    @State private var failed = false
 
-        // Check if content is already HTML (contains tags)
-        let isHTML = htmlDescription.contains("<") && htmlDescription.contains(">")
-
-        if isHTML {
-            // For HTML content: just clean up malformed tags
-            return preprocessHTML(htmlDescription)
-        } else {
-            // For plain text: join continuation lines and convert newlines to <br>
-            let cleaned = preprocessChangelogText(htmlDescription)
-            return cleaned.replacingOccurrences(of: "\n", with: "<br>")
+    var body: some View {
+        VStack {
+            Button(loaded ? "Release notes loaded" : "Load release notes from \(host)") {
+                loading = true
+                failed = false
+                Task {
+                    defer { loading = false }
+                    do {
+                        let session = URLSession(configuration: .ephemeral)
+                        defer { session.finishTasksAndInvalidate() }
+                        let (data, response) = try await session.data(for: URLRequest(url: url, timeoutInterval: 15))
+                        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
+                              let text = String(data: data, encoding: .utf8), !text.isEmpty else {
+                            throw URLError(.cannotDecodeContentData)
+                        }
+                        onLoad(text)
+                    } catch { failed = true }
+                }
+            }
+            .disabled(loaded || loading)
+            if failed { Text("Couldn’t load the release notes. Try again.").font(.caption) }
         }
     }
 }

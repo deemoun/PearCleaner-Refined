@@ -24,7 +24,7 @@ struct MainWindow: View {
     @AppStorage("settings.general.sidebarWidth") private var sidebarWidth: Double = 265
     @AppStorage("settings.interface.animationEnabled") private var animationEnabled: Bool = true
     @AppStorage("settings.tutorial.switchUtilitiesShown") private var tutorialShown: Bool = true
-    @AppStorage("settings.updater.loadOnStartup") private var loadUpdatesOnStartup: Bool = true
+    @AppStorage("settings.updater.loadOnStartup") private var loadUpdatesOnStartup: Bool = false
     @AppStorage("settings.console.state") private var consoleStateData: Data = Data()
 
     @State private var isDraggingOver: Bool = false

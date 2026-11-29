@@ -452,6 +452,10 @@ private class SparkleCheckerOperation: NSObject, SPUUserDriver, SPUUpdaterDelega
     // MARK: - Ignored SPUUserDriver Methods
 
     func showUserInitiatedUpdateCheck(cancellation: @escaping () -> Void) {}
+    func updater(_ updater: SPUUpdater, shouldDownloadReleaseNotesForUpdate update: SUAppcastItem) -> Bool {
+        false
+    }
+
     func showUpdateReleaseNotes(with downloadData: SPUDownloadData) {}
     func showUpdateReleaseNotesFailedToDownloadWithError(_ error: Error) {}
     func showUpdateInFocus() {}

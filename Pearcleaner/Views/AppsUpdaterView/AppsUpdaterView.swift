@@ -23,6 +23,9 @@ struct AppsUpdaterView: View {
     @AppStorage("settings.updater.display") private var displayData: Data = UpdaterDisplaySettings.defaultEncoded()
     @AppStorage("settings.interface.startupView") private var startupView: Int = CurrentPage.applications.rawValue
 
+    @State private var choosingApps = false
+    @State private var checkPaths = Set<URL>()
+
     // Computed properties for convenient access
     private var sources: UpdaterSourcesSettings {
         get {
@@ -85,7 +88,7 @@ struct AppsUpdaterView: View {
                     items: allUpdateableApps,
                     categories: sidebarCategories,
                     searchText: $searchText,
-                    emptyMessage: "No apps to update",
+                    emptyMessage: updateManager.lastScanDate == nil ? "Choose Check Selected or Check All to look for updates" : "No results to display",
                     noResultsMessage: "No matching apps",
                     isLoading: updateManager.isScanning,
                     loadingMessage: "Loading.."
@@ -149,11 +152,7 @@ struct AppsUpdaterView: View {
         .transition(.opacity)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("UpdaterViewShouldRefresh"))) { _ in
-            Task {
-                let task = Task { await updateManager.scanIfNeeded(forceReload: true) }
-                updateManager.currentScanTask = task
-                await task.value
-            }
+            startCheck()
         }
         .toolbar {
 //            TahoeToolbarItem(placement: .navigation) {
@@ -212,19 +211,16 @@ struct AppsUpdaterView: View {
                     }
                     .help("Stop checking for updates")
                 } else {
-                    // Show refresh button when not scanning
-                    Button {
-                        GlobalConsoleManager.shared.appendOutput("Refreshing app updates...\n", source: CurrentPage.updater.title)
-                        Task {
-                            let task = Task { await updateManager.scanIfNeeded(forceReload: true) }
-                            updateManager.currentScanTask = task
-                            await task.value
-                            GlobalConsoleManager.shared.appendOutput("✓ Completed update scan\n", source: CurrentPage.updater.title)
-                        }
-                    } label: {
-                        Label("Refresh", systemImage: "arrow.counterclockwise")
+                    Button("Check Selected…") {
+                        checkPaths = selectedApp.map { [$0.appInfo.path] } ?? []
+                        choosingApps = true
                     }
-                    .help("Scan for app updates")
+                    .disabled(updateManager.isUpdatingAll)
+                    Button("Check All") {
+                        startCheck()
+                    }
+                    .help("Check installed apps using the enabled sources")
+                    .disabled(updateManager.isUpdatingAll)
                 }
 
                 Button {
@@ -237,28 +233,53 @@ struct AppsUpdaterView: View {
 
             }
         }
-        .task {
-            // Skip scan if background scan already completed
-            guard updateManager.lastScanDate == nil else {
-                GlobalConsoleManager.shared.appendOutput("Using cached updates from background scan\n", source: CurrentPage.updater.title)
-                return
+        .sheet(isPresented: $choosingApps) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Check selected apps").font(.headline)
+                Text("App Store checks send app identifiers to Apple. Sparkle checks contact the selected apps’ update feeds.")
+                    .font(.callout)
+                List(appState.sortedApps.filter {
+                    !$0.webApp && ((sources.appStore.enabled && $0.isAppStore) || (sources.sparkle.enabled && $0.hasSparkle))
+                }, id: \.path) { app in
+                    Toggle(app.appName, isOn: Binding(
+                        get: { checkPaths.contains(app.path) },
+                        set: { selected in
+                            if selected { checkPaths.insert(app.path) } else { checkPaths.remove(app.path) }
+                        }
+                    ))
+                    .toggleStyle(.checkbox)
+                    .help(app.path.path)
+                }
+                HStack {
+                    Spacer()
+                    Button("Cancel") { choosingApps = false }.keyboardShortcut(.cancelAction)
+                    Button("Check Selected") {
+                        choosingApps = false
+                        startCheck(paths: checkPaths)
+                    }
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(checkPaths.isEmpty || updateManager.isScanning)
+                }
             }
-
-            GlobalConsoleManager.shared.appendOutput("Loading app updates...\n", source: CurrentPage.updater.title)
-            let task = Task { await updateManager.scanIfNeeded() }
-            updateManager.currentScanTask = task
-            await task.value
-            GlobalConsoleManager.shared.appendOutput("✓ Loaded app updates\n", source: CurrentPage.updater.title)
+            .padding()
+            .frame(width: 440, height: 420)
         }
         .onDisappear {
             UpdaterDebugLogger.shared.clearLogs()
         }
     }
 
+    private func startCheck(paths: Set<URL>? = nil) {
+        guard !updateManager.isScanning, !updateManager.isUpdatingAll else { return }
+        updateManager.currentScanTask = Task {
+            await updateManager.scanForUpdates(forceReload: paths == nil, selectedPaths: paths)
+        }
+    }
+
     private func selectAllApps() {
         // Select all apps across all sources (skip unsupported - they can't be updated)
         for (source, apps) in updateManager.updatesBySource {
-            guard source != .unsupported || source != .current else { continue }
+            guard source != .unsupported && source != .current else { continue }
             var updatedApps = apps
             for index in updatedApps.indices {
                 updatedApps[index].isSelectedForUpdate = true

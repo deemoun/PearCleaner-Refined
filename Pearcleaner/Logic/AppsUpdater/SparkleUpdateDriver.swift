@@ -234,6 +234,10 @@ class SparkleUpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate, @uncheck
         acknowledgement()
     }
 
+    func updater(_ updater: SPUUpdater, shouldDownloadReleaseNotesForUpdate update: SUAppcastItem) -> Bool {
+        false
+    }
+
     func showUpdateReleaseNotes(with downloadData: SPUDownloadData) {
         // No UI - stub
     }

@@ -26,9 +26,9 @@ The release build and command-line startup have been verified on macOS 27.2.1 wi
 
 The optional privileged helper (`com.deemoun.Refined.Helper`) is a local macOS service that runs commands as root for Refined. It handles tasks such as moving protected files and managing system services. Enable or disable it in Helper settings. macOS manages approval, and the helper verifies the calling app’s signing identity. The unsigned local build supports browsing and update checks; testing helper operations requires a signed build.
 
-Refined’s updater reads [releases](https://api.github.com/repos/deemoun/PearCleaner-Refined/releases) and [announcements](https://api.github.com/repos/deemoun/PearCleaner-Refined/contents/announcements.json) from this repository. The default release-check interval is daily. With automatic checks enabled, launching between scheduled checks still fetches release notes. Choose **Never** under **Update Frequency** to disable both automatic requests.
+Refined’s updater reads [releases](https://api.github.com/repos/deemoun/PearCleaner-Refined/releases) and [announcements](https://api.github.com/repos/deemoun/PearCleaner-Refined/contents/announcements.json) from this repository. Checks are manual by default. In **Update Frequency**, use **Refresh** or **Announcement** to request information, or choose **Daily**, **Weekly**, or **Monthly** to enable automatic checks. With automatic checks enabled, launching between scheduled checks still fetches release notes. Choose **Never** under **Update Frequency** to disable both automatic requests.
 
-**General → Load app updates on startup** separately controls the launch scan for other installed apps. That scan uses the App Store and the publishers’ Sparkle feeds, which can include other GitHub repositories.
+**General → Load app updates on startup** is off by default and separately controls the launch scan for other installed apps. Opening Updates, scrolling, and selecting a result use local data. **Check Selected** lets you choose installed apps to check. **Check All** checks all eligible apps using the enabled sources. Inline notes appear with the result. Click **Load release notes** to contact the displayed publisher host for external notes. The update scan uses the App Store and the publishers’ Sparkle feeds, which can include other GitHub repositories.
 
 ## Confirming cleanup
 

@@ -132,7 +132,7 @@ func loadAppsAsync(folderPaths: [String], useStreaming: Bool = false) async {
 /// - Parameter useStreaming: If true, uses two-phase streaming (AppInfoMini → full AppInfo). If false, loads full AppInfo immediately.
 /// - Returns: Array of AppInfo. Empty if streaming (results delivered via AppState updates), populated if not streaming.
 func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
-    @AppStorage("settings.updater.loadOnStartup") var loadUpdatesOnStartup: Bool = true
+    @AppStorage("settings.updater.loadOnStartup") var loadUpdatesOnStartup: Bool = false
 
     let fileManager = FileManager.default
     var apps: [URL] = []
@@ -290,7 +290,7 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
 
                 // Notify that all apps are fully loaded with complete AppInfo (if setting enabled)
                 Task { @MainActor in
-                    let loadOnStartup = UserDefaults.standard.object(forKey: "settings.updater.loadOnStartup") as? Bool ?? true
+                    let loadOnStartup = UserDefaults.standard.object(forKey: "settings.updater.loadOnStartup") as? Bool ?? false
                     if loadOnStartup {
                         NotificationCenter.default.post(name: NSNotification.Name("AllAppsFullyLoaded"), object: nil)
                     }

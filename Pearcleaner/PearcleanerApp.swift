@@ -23,6 +23,11 @@ struct RefinedApp: App {
     @StateObject private var updater = Updater(owner: "deemoun", repo: "PearCleaner-Refined")
 
     init() {
+        // AlinFoundation reads this preference when its updater is first created.
+        UserDefaults.standard.register(defaults: [
+            "alinfoundation.updater.updateFrequency": UpdateFrequency.none.rawValue
+        ])
+
         //MARK: GUI or CLI launch mode.
         handleLaunchMode()
 

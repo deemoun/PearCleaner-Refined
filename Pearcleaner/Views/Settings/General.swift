@@ -23,7 +23,7 @@ struct GeneralSettingsTab: View {
     @AppStorage("settings.general.searchSensitivity") private var sensitivityLevel: SearchSensitivityLevel = .strict
     @AppStorage("settings.general.deepLevelAlertShown") private var deepLevelAlertShown: Bool = false
     @AppStorage("settings.general.searchTextContent") private var searchTextContent: Bool = false
-    @AppStorage("settings.updater.loadOnStartup") private var loadUpdatesOnStartup: Bool = true
+    @AppStorage("settings.updater.loadOnStartup") private var loadUpdatesOnStartup: Bool = false
     @State private var showDeepAlert: Bool = false
 
     var body: some View {
