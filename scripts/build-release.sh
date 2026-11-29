@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+products="$root/build/Build/Products/Release"
+app="$products/Pearcleaner.app"
+binary="$app/Contents/MacOS/Pearcleaner"
+
+xcodebuild -project "$root/Pearcleaner.xcodeproj" \
+    -scheme 'Pearcleaner Release' -configuration Release \
+    -destination 'generic/platform=macOS' \
+    -derivedDataPath "$root/build" -onlyUsePackageVersionsFromResolvedFile \
+    CODE_SIGNING_ALLOWED=NO clean build
+
+test -x "$binary"
+printf 'App: %s\nBinary: %s\n' "$app" "$binary"

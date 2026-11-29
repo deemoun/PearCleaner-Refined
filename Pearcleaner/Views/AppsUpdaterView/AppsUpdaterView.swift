@@ -59,9 +59,6 @@ struct AppsUpdaterView: View {
         if sources.appStore.enabled {
             cats.append(("App Store", { $0.source == .appStore }, true, updateManager.scanningSources.contains(.appStore)))
         }
-        if sources.homebrew.enabled {
-            cats.append(("Homebrew", { $0.source == .homebrew }, true, updateManager.scanningSources.contains(.homebrew)))
-        }
         if sources.sparkle.enabled {
             cats.append(("Sparkle", { $0.source == .sparkle }, true, updateManager.scanningSources.contains(.sparkle)))
         }
@@ -166,7 +163,6 @@ struct AppsUpdaterView: View {
 //                            .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 //                            .font(.title2)
 //                            .fontWeight(.bold)
-//                        Text("Check for app updates from App Store, Homebrew and Sparkle")
 //                            .font(.callout)
 //                            .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
 //                    }

@@ -1,19 +1,15 @@
 # PearCleaner-Refined
 
-PearCleaner-Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). Its focus is keeping Pearcleaner useful on modern Macs as macOS, Xcode, and Homebrew evolve. The first changes correct Homebrew package lookups on macOS 27 and let Xcode build the app from any checkout location.
+PearCleaner-Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
 
 ## Build from source
 
-Install the full Xcode app and open it once to finish setup. The steps below use Xcode installed in `/Applications`. The first build needs internet access to fetch the project's pinned Swift packages.
+Install Xcode 27 with the macOS 27 SDK and open it once to finish setup. The script uses `/Applications/Xcode.app` by default. Set `DEVELOPER_DIR` to use another Xcode installation. The first build needs internet access to fetch the project's pinned Swift packages.
 
 ```sh
 git clone https://github.com/deemoun/PearCleaner-Refined.git
 cd PearCleaner-Refined
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild -project Pearcleaner.xcodeproj \
-  -scheme 'Pearcleaner Release' -configuration Release \
-  -derivedDataPath build -onlyUsePackageVersionsFromResolvedFile \
-  CODE_SIGNING_ALLOWED=NO clean build
+./scripts/build-release.sh
 ```
 
 The unsigned app is at `build/Build/Products/Release/Pearcleaner.app`. To check that the executable starts:
@@ -22,11 +18,11 @@ The unsigned app is at `build/Build/Products/Release/Pearcleaner.app`. To check 
 ./build/Build/Products/Release/Pearcleaner.app/Contents/MacOS/Pearcleaner --help
 ```
 
-The release build, command-line startup, and Homebrew version lookup have been verified on macOS 27.2.1 with Xcode 27.2. Finder integration, the privileged helper, and end-to-end package removal still need runtime testing.
+The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. Finder integration, the privileged helper, and end-to-end package removal still need runtime testing.
 
 ## Features
 ### Core
-- **App Uninstall • Orphaned File Search • Development Environment Manager • File Search • Homebrew Manager • App Lipo • PKG Manager • Plugin Manager • Services Manager • Apps Updater** 
+- **App Uninstall • Orphaned File Search • Development Environment Manager • File Search • App Lipo • PKG Manager • Plugin Manager • Services Manager • Apps Updater**
 - Drag/drop apps, CLI support, and deep link automation [view](https://github.com/alienator88/Pearcleaner/wiki/Deep-Link-Guide)
 - List or Grid view with badges for web/iOS apps
 - Finder Extension for right-click uninstall
@@ -61,20 +57,7 @@ For a problem specific to this fork, include your macOS version, Xcode version, 
 > - Full Disk permission to search for files
 > - Privileged Helper to perform actions on system folders
 
-Upstream lists the following platform support. The fork’s macOS 27 checks are described above.
-
-| macOS Version | Codename | Supported |
-|---------------|----------|-----------|
-| 13.x          | Ventura  | ✅        |
-| 14.x          | Sonoma   | ✅        |
-| 15.x          | Sequoia  | ✅        |
-| 26.x          | Tahoe    | ✅        |
-| TBD           | Beta     | ❌        |
-> Versions prior to macOS 13.0 are not supported due to missing Swift/SwiftUI APIs required by the app.
-
-## Upstream downloads
-
-To install the original app, use the [upstream releases](https://github.com/alienator88/Pearcleaner/releases) or `brew install --cask pearcleaner`. For PearCleaner-Refined, follow the [build instructions](#build-from-source).
+This fork supports Apple Silicon Macs running macOS 27.x Golden Gate.
 
 ## Translations
 If you are able to contribute to translations for the app, please see this discussion: https://github.com/alienator88/Pearcleaner/discussions/137

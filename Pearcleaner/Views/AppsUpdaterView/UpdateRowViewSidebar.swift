@@ -20,8 +20,6 @@ struct UpdateRowViewSidebar: View {
 
     private var sourceColor: Color {
         switch app.source {
-        case .homebrew:
-            return .green
         case .appStore:
             return .purple
         case .sparkle:
@@ -35,8 +33,6 @@ struct UpdateRowViewSidebar: View {
 
     private var sourceIcon: String {
         switch app.source {
-        case .homebrew:
-            return "terminal"
         case .appStore:
             return "macwindow"
         case .sparkle:
@@ -157,11 +153,8 @@ struct UpdateRowViewSidebar: View {
             return Text(verbatim: app.appInfo.appVersion)
         }
 
-        // Clean Homebrew versions for display (strip commit hash)
-        let displayInstalledVersion = app.source == .homebrew ?
-            app.appInfo.appVersion.stripBrewRevisionSuffix() : app.appInfo.appVersion
-        let displayAvailableVersion = app.source == .homebrew ?
-            availableVersion.stripBrewRevisionSuffix() : availableVersion
+        let displayInstalledVersion = app.appInfo.appVersion
+        let displayAvailableVersion = availableVersion
 
         // Simple version display without build numbers
         var result = Text(verbatim: displayInstalledVersion).foregroundColor(.orange)

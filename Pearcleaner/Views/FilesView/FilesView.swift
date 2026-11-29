@@ -16,7 +16,6 @@ struct FilesView: View {
     @State private var showPop: Bool = false
     @State private var windowController = WindowManager()
     @AppStorage("settings.sentinel.enable") private var sentinel: Bool = false
-    @AppStorage("settings.general.brew") private var brew: Bool = false
     //    @AppStorage("settings.general.selectedSort") var selectedSortAlpha: Bool = true
     @AppStorage("settings.general.selectedSort") var selectedSort: SortOptionList = .name
     @AppStorage("settings.interface.fileListViewMode") private var viewMode: FileListViewMode = .simple
@@ -307,43 +306,6 @@ struct FilesView: View {
     private func processNextExternalApp(appWasRemoved: Bool, isInTrash: Bool) {
         // Store the current app path before any removal
         let currentAppPath = appState.appInfo.path
-
-        // Check if the current app requires brew cleanup (Is brew cleanup enabled, was main app bundle removed or was main bundle in Trash)
-        if brew && (appWasRemoved || isInTrash), let caskName = appState.appInfo.cask {
-            // Set flag to show progress indicator
-            updateOnMain {
-                appState.isBrewCleanupInProgress = true
-            }
-
-            // Run Homebrew cleanup and WAIT for it to complete
-            Task {
-                do {
-                    try await HomebrewUninstaller.shared.uninstallPackage(
-                        name: caskName,
-                        cask: true,
-                        zap: true
-                    )
-                } catch {
-                    printOS("Homebrew cleanup failed for \(caskName): \(error.localizedDescription)")
-                }
-
-                // Remove the CURRENT app from the queue (not necessarily the first)
-                await MainActor.run {
-                    if let index = appState.externalPaths.firstIndex(of: currentAppPath) {
-                        appState.externalPaths.remove(at: index)
-                    }
-                }
-
-                // Process remaining apps (transitions UI state)
-                await processRemainingApps(appWasRemoved: appWasRemoved)
-
-                // Clear progress flag AFTER UI has transitioned
-                await MainActor.run {
-                    appState.isBrewCleanupInProgress = false
-                }
-            }
-            return
-        }
 
         // Remove the CURRENT app from the queue (not necessarily the first)
         if let index = appState.externalPaths.firstIndex(of: currentAppPath) {

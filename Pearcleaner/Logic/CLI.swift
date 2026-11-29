@@ -18,7 +18,6 @@ struct PearCLI: ParsableCommand {
             UninstallAll.self,
             RemoveOrphaned.self,
             Helper.self,
-            AskPassword.self,
         ]
     )
 
@@ -350,121 +349,6 @@ struct PearCLI: ParsableCommand {
         private func isHelperEnabled() async -> Bool {
             let result = try! await runSUCommand("whoami", skipHelperCheck: true)
             return result.0 && result.1.trimmingCharacters(in: .whitespacesAndNewlines) == "root"
-        }
-    }
-
-    struct AskPassword: ParsableCommand {
-        static var configuration = CommandConfiguration(
-            commandName: "ask-password",
-            abstract: "Display password prompt for sudo operations",
-            shouldDisplay: false
-        )
-
-        @Option(name: .long, help: .hidden)
-        var message: String = "Homebrew is requesting your password to perform a privileged action"
-
-        func run() throws {
-            // Check keychain first
-            if let cached = KeychainPasswordManager.shared.retrievePassword() {
-                print(cached)
-                Darwin.exit(0)
-            }
-
-            // Not cached, get fresh password
-            guard let password = obtainPassword() else {
-                Darwin.exit(1)
-            }
-
-            // Save to keychain (uses user-configured timeout from settings)
-            KeychainPasswordManager.shared.savePassword(password)
-
-            // Print and exit immediately
-            print(password)
-            Darwin.exit(0)
-        }
-
-        // MARK: - Obtain Password
-        private func obtainPassword() -> String? {
-            // Check if Pearcleaner main app is running
-            let runningApps = NSWorkspace.shared.runningApplications
-            let pearcleanerRunning = runningApps.contains { app in
-                app.bundleIdentifier == "com.alienator88.Pearcleaner" &&
-                app.processIdentifier != ProcessInfo.processInfo.processIdentifier
-            }
-
-            if pearcleanerRunning {
-                return requestPasswordFromMainApp()
-            } else {
-                _ = NSApplication.shared
-                return Self.showPasswordDialog(message: message)
-            }
-        }
-
-        // MARK: - Request Password from Main App
-        private func requestPasswordFromMainApp() -> String? {
-            let center = DistributedNotificationCenter.default()
-            let requestId = UUID().uuidString
-            var receivedPassword: String?
-            let semaphore = DispatchSemaphore(value: 0)
-
-            let observerQueue = OperationQueue()
-            let observer = center.addObserver(
-                forName: NSNotification.Name("com.alienator88.Pearcleaner.passwordResponse"),
-                object: nil,
-                queue: observerQueue
-            ) { notification in
-                if let userInfo = notification.userInfo,
-                   let responseId = userInfo["requestId"] as? String,
-                   responseId == requestId {
-                    receivedPassword = userInfo["password"] as? String
-                    semaphore.signal()
-                }
-            }
-
-            center.postNotificationName(
-                NSNotification.Name("com.alienator88.Pearcleaner.passwordRequest"),
-                object: nil,
-                userInfo: [
-                    "requestId": requestId,
-                    "message": message
-                ],
-                deliverImmediately: true
-            )
-
-            let timeout = DispatchTime.now() + .seconds(60)
-            if semaphore.wait(timeout: timeout) == .success {
-                center.removeObserver(observer)
-                return receivedPassword?.isEmpty == false ? receivedPassword : nil
-            } else {
-                center.removeObserver(observer)
-                return nil
-            }
-        }
-
-        // MARK: - Show Password Dialog
-        private static func showPasswordDialog(message: String) -> String? {
-            let alert = NSAlert()
-            alert.messageText = "Pearcleaner"
-            alert.informativeText = message
-            alert.alertStyle = .informational
-            alert.addButton(withTitle: "OK")
-            alert.addButton(withTitle: "Cancel")
-
-            let secureTextField = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
-            secureTextField.placeholderString = "Password"
-            alert.accessoryView = secureTextField
-            alert.window.initialFirstResponder = secureTextField
-
-            NSApp.activate(ignoringOtherApps: true)
-
-            let response = alert.runModal()
-
-            if response == .alertFirstButtonReturn {
-                let password = secureTextField.stringValue
-                return password.isEmpty ? nil : password
-            }
-
-            return nil
         }
     }
 }

@@ -83,11 +83,6 @@ class MetadataAppInfoFetcher {
         let webApp = AppInfoUtils.isWebApp(appPath: path)
         let system = !path.path.contains(NSHomeDirectory())
 
-        // Get cask metadata (includes cask name and auto_updates flag)
-        // Pass both display name, path, and bundle ID to handle various matching scenarios
-        let caskInfo = getCaskInfo(for: appName, appPath: path, bundleId: bundleIdentifier)
-        let cask = caskInfo?.caskName
-        let autoUpdates = caskInfo?.autoUpdates
 
         // Get entitlements for the app
         let entitlements = getEntitlements(for: path.path)
@@ -115,14 +110,14 @@ class MetadataAppInfoFetcher {
 
         return AppInfo(id: UUID(), path: path, bundleIdentifier: bundleIdentifier, appName: appName,
                        appVersion: version, appBuildNumber: buildNumber, appIcon: appIcon, webApp: webApp, wrapped: wrapped, system: system,
-                       arch: arch, cask: cask, steam: false, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, autoUpdates: autoUpdates, bundleSize: logicalSize, fileSize: [:],
+                       arch: arch, steam: false, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, bundleSize: logicalSize, fileSize: [:],
                        fileIcon: [:], creationDate: creationDate, contentChangeDate: contentChangeDate, lastUsedDate: lastUsedDate, dateAdded: dateAdded, entitlements: entitlements, teamIdentifier: teamIdentifier)
     }
 
     // MARK: - Phase 1: Fast Loading with AppInfoMini
 
     /// Fast lightweight app info loading for initial display
-    /// Skips expensive operations: arch detection, entitlements, cask lookup, team identifier
+    /// Skips expensive operations: arch detection, entitlements, team identifier
     /// Always calculates bundleSize (required for sorting)
     static func getAppInfoMini(fromMetadata metadata: [String: Any], atPath path: URL) -> AppInfoMini? {
         // Extract basic info from metadata
@@ -198,7 +193,7 @@ class MetadataAppInfoFetcher {
     // MARK: - Phase 2: Upgrade to Full AppInfo
 
     /// Upgrade AppInfoMini to full AppInfo with all expensive properties
-    /// Runs expensive operations: arch, entitlements, cask lookup, team identifier
+    /// Runs expensive operations: arch, entitlements, team identifier
     static func upgradeToFullAppInfo(mini: AppInfoMini) -> AppInfo {
         let path = mini.path
 
@@ -217,10 +212,6 @@ class MetadataAppInfoFetcher {
         // Team identifier (expensive: code signing read)
         let teamIdentifier = getTeamIdentifier(for: path.path)
 
-        // Cask lookup (expensive: first-time builds entire lookup table)
-        let caskInfo = getCaskInfo(for: mini.appName, appPath: path, bundleId: mini.bundleIdentifier)
-        let cask = caskInfo?.caskName
-        let autoUpdates = caskInfo?.autoUpdates
 
         // Detect app properties
         let wrapped = AppInfoFetcher.isDirectoryWrapped(path: path)
@@ -258,12 +249,10 @@ class MetadataAppInfoFetcher {
             wrapped: wrapped,
             system: mini.system,
             arch: arch,                      // ✅ Phase 2 populated
-            cask: cask,                      // ✅ Phase 2 populated
             steam: steam,
             hasSparkle: hasSparkle,          // ✅ Phase 2 populated
             isAppStore: isAppStore,          // ✅ Phase 2 populated
             adamID: adamID,
-            autoUpdates: autoUpdates,
             bundleSize: mini.bundleSize,     // Keep from Phase 1
             lipoSavings: nil,
             fileSize: [:],                   // Populated when user selects app
@@ -515,11 +504,6 @@ class AppInfoFetcher {
 
             let system = !path.path.contains(NSHomeDirectory())
 
-            // Get cask metadata (includes cask name and auto_updates flag)
-            // Pass both display name, path, and bundle ID to handle various matching scenarios
-            let caskInfo = getCaskInfo(for: appName, appPath: path, bundleId: bundleIdentifier)
-            let cask = caskInfo?.caskName
-            let autoUpdates = caskInfo?.autoUpdates
 
             let arch = checkAppBundleArchitecture(at: path.path)
 
@@ -535,7 +519,7 @@ class AppInfoFetcher {
             let adamID: UInt64? = nil
 
             return AppInfo(id: UUID(), path: path, bundleIdentifier: bundleIdentifier, appName: appName, appVersion: appVersion, appBuildNumber: appBuildNumber, appIcon: appIcon,
-                           webApp: webApp, wrapped: wrapped, system: system, arch: arch, cask: cask, steam: false, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, autoUpdates: autoUpdates, bundleSize: 0, fileSize: [:], fileIcon: [:], creationDate: dates?.creation, contentChangeDate: dates?.contentChange, lastUsedDate: dates?.lastUsed, dateAdded: dates?.dateAdded, entitlements: entitlements, teamIdentifier: teamIdentifier)
+                           webApp: webApp, wrapped: wrapped, system: system, arch: arch, steam: false, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, bundleSize: 0, fileSize: [:], fileIcon: [:], creationDate: dates?.creation, contentChangeDate: dates?.contentChange, lastUsedDate: dates?.lastUsed, dateAdded: dates?.dateAdded, entitlements: entitlements, teamIdentifier: teamIdentifier)
         }
 
         // Fallback: Read Info.plist directly from disk (useful for newly installed apps where Bundle cache isn't ready)
@@ -555,11 +539,6 @@ class AppInfoFetcher {
 
             let system = !path.path.contains(NSHomeDirectory())
 
-            // Get cask metadata (includes cask name and auto_updates flag)
-            // Pass both display name, path, and bundle ID to handle various matching scenarios
-            let caskInfo = getCaskInfo(for: appName, appPath: path, bundleId: bundleIdentifier)
-            let cask = caskInfo?.caskName
-            let autoUpdates = caskInfo?.autoUpdates
 
             let arch = checkAppBundleArchitecture(at: path.path)
 
@@ -575,7 +554,7 @@ class AppInfoFetcher {
             let adamID: UInt64? = nil
 
             return AppInfo(id: UUID(), path: path, bundleIdentifier: bundleIdentifier, appName: appName, appVersion: appVersion, appBuildNumber: appBuildNumber, appIcon: appIcon,
-                           webApp: webApp, wrapped: wrapped, system: system, arch: arch, cask: cask, steam: false, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, autoUpdates: autoUpdates, bundleSize: 0, fileSize: [:], fileIcon: [:], creationDate: dates?.creation, contentChangeDate: dates?.contentChange, lastUsedDate: dates?.lastUsed, dateAdded: dates?.dateAdded, entitlements: entitlements, teamIdentifier: teamIdentifier)
+                           webApp: webApp, wrapped: wrapped, system: system, arch: arch, steam: false, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, bundleSize: 0, fileSize: [:], fileIcon: [:], creationDate: dates?.creation, contentChangeDate: dates?.contentChange, lastUsedDate: dates?.lastUsed, dateAdded: dates?.dateAdded, entitlements: entitlements, teamIdentifier: teamIdentifier)
         }
 
         // If both Bundle and direct reading failed, check if this might be a Steam game
@@ -677,11 +656,10 @@ class SteamAppInfoFetcher {
         let hasSparkle = AppCategoryDetector.checkForSparkle(bundle: bundle, infoDict: bundle.infoDictionary)
         let isAppStore = false  // Steam games are never from App Store
         let adamID: UInt64? = nil  // Steam games don't have App Store adamID
-        let autoUpdates: Bool? = nil  // Steam games don't use Homebrew
 
         return AppInfo(id: UUID(), path: launcherPath, bundleIdentifier: bundleIdentifier, appName: appName,
                        appVersion: appVersion, appBuildNumber: appBuildNumber, appIcon: appIcon, webApp: webApp, wrapped: false,
-                       system: system, arch: arch, cask: nil, steam: true, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, autoUpdates: autoUpdates, bundleSize: 0, fileSize: [:],
+                       system: system, arch: arch, steam: true, hasSparkle: hasSparkle, isAppStore: isAppStore, adamID: adamID, bundleSize: 0, fileSize: [:],
                        fileIcon: [:], creationDate: nil, contentChangeDate: nil, lastUsedDate: nil, dateAdded: nil, entitlements: entitlements, teamIdentifier: teamIdentifier)
     }
 }

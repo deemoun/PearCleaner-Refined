@@ -53,9 +53,7 @@ class UpdateManager: ObservableObject {
 
     // Backward-compatible convenience properties
     private var checkAppStore: Bool { sources.appStore.enabled }
-    private var checkHomebrew: Bool { sources.homebrew.enabled }
     private var checkSparkle: Bool { sources.sparkle.enabled }
-    private var showAutoUpdatesInHomebrew: Bool { sources.homebrew.showAutoUpdates }
     private var includeSparklePreReleases: Bool { sources.sparkle.includePreReleases }
     private var showUnsupported: Bool { display.showUnsupported }
     private var showCurrent: Bool { display.showCurrent }
@@ -84,22 +82,17 @@ class UpdateManager: ObservableObject {
         if sourcesData.isEmpty {
             // Read old settings from UserDefaults
             let oldCheckAppStore = UserDefaults.standard.bool(forKey: "settings.updater.checkAppStore")
-            let oldCheckHomebrew = UserDefaults.standard.bool(forKey: "settings.updater.checkHomebrew")
             let oldCheckSparkle = UserDefaults.standard.bool(forKey: "settings.updater.checkSparkle")
-            let oldShowAutoUpdates = UserDefaults.standard.bool(forKey: "settings.updater.showAutoUpdatesInHomebrew")
             let oldIncludePreReleases = UserDefaults.standard.bool(forKey: "settings.updater.includeSparklePreReleases")
 
             // Check if any old settings exist (they default to false if never set)
             let hasOldSettings = UserDefaults.standard.object(forKey: "settings.updater.checkAppStore") != nil ||
-                                UserDefaults.standard.object(forKey: "settings.updater.checkHomebrew") != nil ||
                                 UserDefaults.standard.object(forKey: "settings.updater.checkSparkle") != nil
 
             if hasOldSettings {
                 // Migrate to new format
                 var newSources = UpdaterSourcesSettings()
                 newSources.appStore.enabled = oldCheckAppStore
-                newSources.homebrew.enabled = oldCheckHomebrew
-                newSources.homebrew.showAutoUpdates = oldShowAutoUpdates
                 newSources.sparkle.enabled = oldCheckSparkle
                 newSources.sparkle.includePreReleases = oldIncludePreReleases
 
@@ -292,14 +285,6 @@ class UpdateManager: ObservableObject {
 
         // Call appropriate source-specific checker based on app.source
         switch app.source {
-        case .homebrew:
-            let results = await HomebrewUpdateChecker.checkForUpdates(
-                apps: [freshAppInfo],
-                includeFormulae: false,
-                showAutoUpdatesInHomebrew: showAutoUpdatesInHomebrew
-            )
-            return results.first
-
         case .appStore:
             let results = await AppStoreUpdateChecker.checkForUpdates(apps: [freshAppInfo])
             return results.first
@@ -385,7 +370,6 @@ class UpdateManager: ObservableObject {
             // Full scan - scan all enabled sources (current behavior)
             sourcesToScan = []
             if checkAppStore { sourcesToScan.insert(.appStore) }
-            if checkHomebrew { sourcesToScan.insert(.homebrew) }
             if checkSparkle { sourcesToScan.insert(.sparkle) }
 
             // Clear all results
@@ -423,13 +407,6 @@ class UpdateManager: ObservableObject {
 
         // Launch concurrent scans with progressive updates
         await withTaskGroup(of: (UpdateSource, [UpdateableApp]).self) { group in
-            if sourcesToScan.contains(.homebrew) {
-                group.addTask {
-                    let results = await HomebrewUpdateChecker.checkForUpdates(apps: visibleApps, includeFormulae: false, showAutoUpdatesInHomebrew: self.showAutoUpdatesInHomebrew)
-                    return (.homebrew, results)
-                }
-            }
-
             if sourcesToScan.contains(.appStore) {
                 group.addTask {
                     // Use pre-categorized flag (instant check vs expensive receipt verification)
@@ -442,7 +419,7 @@ class UpdateManager: ObservableObject {
             if sourcesToScan.contains(.sparkle) {
                 group.addTask {
                     // Show all apps with Sparkle, regardless of other update sources
-                    // This allows users to see version differences across App Store/Homebrew/Sparkle
+                    // This allows users to see version differences across App Store/Sparkle
                     // and choose which source to update from
                     let sparkleApps = visibleApps.filter { $0.hasSparkle }
 
@@ -470,37 +447,12 @@ class UpdateManager: ObservableObject {
             return
         }
 
-        // Deduplicate: Remove Homebrew apps that also exist in Sparkle (when auto_updates=true and toggle is ON)
-        // Rationale: If an app has both Homebrew cask and Sparkle framework with auto_updates=true,
-        // prefer the developer's choice (built-in Sparkle updater) and avoid showing in both categories
-        if showAutoUpdatesInHomebrew, let homebrewApps = updatesBySource[.homebrew], let sparkleApps = updatesBySource[.sparkle] {
-            // Build set of Sparkle app paths for quick lookup
-            let sparkleAppPaths = Set(sparkleApps.map { $0.appInfo.path })
-
-            // Filter out Homebrew apps that have both:
-            // 1. auto_updates=true (developer chose built-in updater)
-            // 2. Sparkle framework (exists in Sparkle category)
-            let deduplicatedHomebrew = homebrewApps.filter { brewApp in
-                guard let autoUpdates = brewApp.appInfo.autoUpdates, autoUpdates else {
-                    return true  // Keep: no auto_updates flag
-                }
-
-                // Exclude if app also exists in Sparkle (prefer Sparkle)
-                return !sparkleAppPaths.contains(brewApp.appInfo.path)
-            }
-
-            // Update with deduplicated list
-            updatesBySource[.homebrew] = deduplicatedHomebrew
-        }
-
         // Calculate unsupported apps (always calculate - it's instant, toggle only controls UI visibility)
         let unsupportedApps = apps.filter { app in
             // Not a web app (web apps update with browser)
             !app.webApp &&
             // Not an App Store app
             !app.isAppStore &&
-            // Not a Homebrew cask/formula
-            app.cask == nil &&
             // Doesn't have Sparkle
             !app.hasSparkle
         }.map { app in
@@ -532,8 +484,8 @@ class UpdateManager: ObservableObject {
         let currentApps = apps.filter { app in
             // Not a web app
             !app.webApp &&
-            // Must be supported (App Store, Homebrew, or Sparkle)
-            (app.isAppStore || app.cask != nil || app.hasSparkle) &&
+            // Must be supported (App Store or Sparkle)
+            (app.isAppStore || app.hasSparkle) &&
             // But doesn't have an update available in any of the update sources
             !updatesBySource.values.flatMap { $0 }.contains(where: { $0.appInfo.path == app.path })
         }.map { app in
@@ -695,42 +647,6 @@ class UpdateManager: ObservableObject {
 
     func updateApp(_ app: UpdateableApp) async {
         switch app.source {
-        case .homebrew:
-            if let cask = app.appInfo.cask {
-                GlobalConsoleManager.shared.appendOutput("Starting Homebrew update for \(app.appInfo.appName) (\(cask))...\n", source: CurrentPage.updater.title)
-
-                // Update the app status
-                if var apps = updatesBySource[.homebrew],
-                   let index = apps.firstIndex(where: { $0.id == app.id }) {
-                    apps[index].status = .downloading
-                    updatesBySource[.homebrew] = apps
-                }
-
-                // Perform upgrade
-                do {
-                    try await HomebrewController.shared.upgradePackage(name: cask)
-
-                    GlobalConsoleManager.shared.appendOutput("✓ Successfully updated \(app.appInfo.appName) to version \(app.availableVersion ?? "unknown")\n", source: CurrentPage.updater.title)
-
-                    // Only remove from list if upgrade succeeded
-                    updatesBySource[.homebrew]?.removeAll { $0.id == app.id }
-
-                    // Refresh apps (only flush updated app's bundle for performance)
-                    await refreshApps(updatedApp: app.appInfo)
-                } catch {
-                    GlobalConsoleManager.shared.appendOutput("✗ Failed to update \(app.appInfo.appName): \(error.localizedDescription)\n", source: CurrentPage.updater.title)
-
-                    // Update status to failed on error
-                    if var apps = updatesBySource[.homebrew],
-                       let index = apps.firstIndex(where: { $0.id == app.id }) {
-                        apps[index].status = .failed(error.localizedDescription)
-                        apps[index].progress = 0.0  // Reset progress indicator
-                        updatesBySource[.homebrew] = apps
-                    }
-                    printOS("Error updating Homebrew package \(cask): \(error)")
-                }
-            }
-
         case .appStore:
             if let adamID = app.adamID {
                 GlobalConsoleManager.shared.appendOutput("Starting App Store update for \(app.appInfo.appName) (adamID: \(adamID))...\n", source: CurrentPage.updater.title)

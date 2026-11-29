@@ -10,7 +10,6 @@ import SwiftUI
 import Sparkle
 
 enum UpdateSource: String, CaseIterable {
-    case homebrew = "Homebrew"
     case appStore = "App Store"
     case sparkle = "Sparkle"
     case unsupported = "Unsupported"
@@ -18,8 +17,6 @@ enum UpdateSource: String, CaseIterable {
 
     var icon: String {
         switch self {
-        case .homebrew:
-            return "🍺"
         case .appStore:
             return "􀎶"
         case .sparkle:
@@ -86,7 +83,7 @@ struct UpdateableApp: Identifiable, Hashable {
     let appcastItem: SUAppcastItem?
 
     var canUpdate: Bool {
-        source == .homebrew || source == .appStore
+        source == .appStore
     }
 
     /// Unique identifier for tracking hidden apps

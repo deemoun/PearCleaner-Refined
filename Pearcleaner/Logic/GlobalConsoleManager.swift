@@ -38,7 +38,7 @@ class GlobalConsoleManager: ObservableObject {
     /// Append text to console output with optional source tag
     /// - Parameters:
     ///   - text: Text to append
-    ///   - source: Source identifier (e.g., "Homebrew", "PKG", "Daemon")
+    ///   - source: Source identifier (e.g., "PKG", "Daemon")
     @MainActor
     func appendOutput(_ text: String, source: String? = nil) {
         let taggedText: String

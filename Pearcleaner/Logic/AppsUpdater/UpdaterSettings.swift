@@ -37,14 +37,8 @@ extension AppStorageCodable {
 
 // MARK: - Sources Settings
 struct UpdaterSourcesSettings: AppStorageCodable {
-    var homebrew: HomebrewSettings = HomebrewSettings()
     var sparkle: SparkleSettings = SparkleSettings()
     var appStore: AppStoreSettings = AppStoreSettings()
-
-    struct HomebrewSettings: Codable {
-        var enabled: Bool = true
-        var showAutoUpdates: Bool = true
-    }
 
     struct SparkleSettings: Codable {
         var enabled: Bool = true

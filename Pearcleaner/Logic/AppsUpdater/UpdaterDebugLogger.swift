@@ -16,7 +16,6 @@ class UpdaterDebugLogger: ObservableObject {
     // Separate log storage for each source
     @Published private(set) var appStoreLogs: [String] = []
     @Published private(set) var sparkleLogs: [String] = []
-    @Published private(set) var homebrewLogs: [String] = []
 
     private init() {}
 
@@ -38,8 +37,6 @@ class UpdaterDebugLogger: ObservableObject {
                 self?.appStoreLogs.append(logLine)
             case .sparkle:
                 self?.sparkleLogs.append(logLine)
-            case .homebrew:
-                self?.homebrewLogs.append(logLine)
             case .unsupported:
                 // No logs for unsupported apps (they don't have updates to debug)
                 break
@@ -85,19 +82,6 @@ class UpdaterDebugLogger: ObservableObject {
         }
         report += "\n"
 
-        // Homebrew Section
-        report += "━" + String(repeating: "━", count: 78) + "\n"
-        report += "HOMEBREW UPDATE CHECKER\n"
-        report += "━" + String(repeating: "━", count: 78) + "\n"
-        if homebrewLogs.isEmpty {
-            report += "  (No logs recorded)\n"
-        } else {
-            for log in homebrewLogs {
-                report += "  \(log)\n"
-            }
-        }
-        report += "\n"
-
         report += "=" + String(repeating: "=", count: 78) + "\n"
         report += "END OF DEBUG LOG\n"
         report += "=" + String(repeating: "=", count: 78) + "\n"
@@ -110,12 +94,11 @@ class UpdaterDebugLogger: ObservableObject {
         DispatchQueue.main.async { [weak self] in
             self?.appStoreLogs.removeAll()
             self?.sparkleLogs.removeAll()
-            self?.homebrewLogs.removeAll()
         }
     }
 
     /// Check if any logs exist
     var hasLogs: Bool {
-        !appStoreLogs.isEmpty || !sparkleLogs.isEmpty || !homebrewLogs.isEmpty
+        !appStoreLogs.isEmpty || !sparkleLogs.isEmpty
     }
 }

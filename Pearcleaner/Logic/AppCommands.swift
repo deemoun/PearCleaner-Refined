@@ -157,15 +157,6 @@ struct AppCommands: Commands {
 
                 Button
                 {
-                    appState.currentPage = .homebrew
-
-                } label: {
-                    Text("Homebrew")
-                }
-                .keyboardShortcut("4", modifiers: .command)
-
-                Button
-                {
                     appState.currentPage = .lipo
 
                 } label: {
@@ -253,8 +244,6 @@ struct AppCommands: Commands {
                         NotificationCenter.default.post(name: NSNotification.Name("DevelopmentViewShouldRefresh"), object: nil)
                     case .fileSearch:
                         NotificationCenter.default.post(name: NSNotification.Name("FileSearchViewShouldRefresh"), object: nil)
-                    case .homebrew:
-                        NotificationCenter.default.post(name: NSNotification.Name("HomebrewViewShouldRefresh"), object: nil)
                     case .lipo:
                         NotificationCenter.default.post(name: NSNotification.Name("LipoViewShouldRefresh"), object: nil)
                     case .orphans:
@@ -352,7 +341,7 @@ struct AppCommands: Commands {
 
             Button
             {
-                NSWorkspace.shared.open(URL(string: "https://github.com/alienator88/Pearcleaner/releases")!)
+                NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/releases")!)
             } label: {
                 Label("View Releases", systemImage: "paperplane")
             }

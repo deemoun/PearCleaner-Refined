@@ -11,21 +11,9 @@ import AlinFoundation
 struct UpdateDetailView: View {
     let appId: UUID
     @EnvironmentObject var updateManager: UpdateManager
-    @EnvironmentObject var brewManager: HomebrewManager
     @EnvironmentObject var appState: AppState
     @Environment(\.colorScheme) var colorScheme
     @AppStorage("settings.interface.scrollIndicators") private var scrollIndicators: Bool = false
-    @State private var showAdoptionSheet: Bool = false
-    @State private var isLoadingCasks: Bool = false
-
-    // Inline adoption state for unsupported apps
-    @State private var matchingCasks: [AdoptableCask] = []
-    @State private var selectedCaskToken: String? = nil
-    @State private var manualEntry: String = ""
-    @State private var manualEntryValidation: AdoptableCask? = nil
-    @State private var isAdopting: Bool = false
-    @State private var adoptionError: String? = nil
-    @State private var isSearchingCasks: Bool = false
     @State private var showMASWarning = false
 
     // Look up live app data from updateManager - this makes the view reactive to status changes
@@ -38,8 +26,6 @@ struct UpdateDetailView: View {
     private var sourceColor: Color {
         guard let app = app else { return .gray }
         switch app.source {
-        case .homebrew:
-            return .green
         case .appStore:
             return .purple
         case .sparkle:
@@ -84,8 +70,7 @@ struct UpdateDetailView: View {
                     Task { await updateManager.updateApp(app) }
                 }
                 if let availableVersion = app.availableVersion {
-                    let displayVersion = app.source == .homebrew ?
-                    availableVersion.stripBrewRevisionSuffix() : availableVersion
+                    let displayVersion = availableVersion
                     Button("Skip \(displayVersion)") {
                         updateManager.hideApp(app, skipVersion: app.availableVersion)
                     }
@@ -101,7 +86,7 @@ struct UpdateDetailView: View {
         } message: {
             if let app = app {
                 let sourceName = app.source == .sparkle ? "Sparkle" :
-                                 app.source == .homebrew ? "Homebrew" : "this source"
+                                 "this source"
                 Text("This app was installed from the App Store. Updating it via \(sourceName) will:\n• Break the App Store receipt and licensing\n• Remove the app from App Store tracking\n• Prevent future App Store updates\n\nProceed with caution.")
             }
         }
@@ -195,9 +180,8 @@ struct UpdateDetailView: View {
 
             Divider()
 
-            // Unsupported apps: Show inline adoption view
             if app.source == .unsupported {
-                unsupportedContentView(for: app)
+                Text("This app has no supported update source.")
                     .id(app.id)
             }
             // Current apps: Show simple "up to date" message
@@ -292,40 +276,6 @@ struct UpdateDetailView: View {
         }
         .padding(.horizontal, 15)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .sheet(isPresented: $showAdoptionSheet) {
-            AdoptionSheetView(
-                appInfo: app.appInfo,
-                context: .updaterView,
-                isPresented: $showAdoptionSheet
-            )
-        }
-        .onAppear {
-            loadCasksForAdoption()
-        }
-        .onChange(of: appId) { newAppId in
-            // Clear cask search state when switching apps
-            matchingCasks = []
-            selectedCaskToken = nil
-            manualEntry = ""
-            manualEntryValidation = nil
-            isAdopting = false
-            adoptionError = nil
-            isSearchingCasks = false
-
-            // Re-trigger cask search for new unsupported app
-            // Use Task to allow SwiftUI to update with new app first
-            Task {
-                // Look up the new app directly from updateManager
-                if let newApp = updateManager.updatesBySource.values
-                    .flatMap({ $0 })
-                    .first(where: { $0.id == newAppId }),
-                   newApp.source == .unsupported {
-                    await MainActor.run {
-                        searchForMatchingCasks(for: newApp)
-                    }
-                }
-            }
-        }
     }
 
     @ViewBuilder
@@ -446,31 +396,7 @@ struct UpdateDetailView: View {
                 }
             )
 
-            var secondaryActions: [ActionButtonItem] = []
-
-            // Add Adopt button for non-Homebrew current apps
-            if app.appInfo.cask == nil {
-                secondaryActions.append(ActionButtonItem(
-                    title: "Adopt",
-                    foregroundColor: ThemeColors.shared(for: colorScheme).accent,
-                    backgroundColor: ThemeColors.shared(for: colorScheme).secondaryBG,
-                    isDisabled: isLoadingCasks,
-                    action: {
-                        if brewManager.allAvailableCasks.isEmpty {
-                            isLoadingCasks = true
-                            Task {
-                                await brewManager.loadAvailablePackages(appState: appState)
-                                await MainActor.run {
-                                    isLoadingCasks = false
-                                    showAdoptionSheet = true
-                                }
-                            }
-                        } else {
-                            showAdoptionSheet = true
-                        }
-                    }
-                ))
-            }
+            let secondaryActions: [ActionButtonItem] = []
 
             return ExpandableActionButton(
                 primaryAction: primaryAction,
@@ -506,7 +432,7 @@ struct UpdateDetailView: View {
                     } else if isNonPrimaryRegion, let appStoreURL = app.appStoreURL {
                         openInAppStore(urlString: appStoreURL)
                     } else if app.appInfo.isAppStore && app.source != .appStore {
-                        // Warn for ANY non-App Store update (Sparkle, Homebrew, etc.)
+                        // Warn for ANY non-App Store update (Sparkle)
                         showMASWarning = true
                     } else {
                         Task { await updateManager.updateApp(app) }
@@ -518,8 +444,7 @@ struct UpdateDetailView: View {
 
             // Skip button
             if let availableVersion = app.availableVersion {
-                let displayVersion = app.source == .homebrew ?
-                    availableVersion.stripBrewRevisionSuffix() : availableVersion
+                let displayVersion = availableVersion
                 secondaryActions.append(ActionButtonItem(
                     title: "Skip \(displayVersion)",
                     foregroundColor: .orange,
@@ -539,30 +464,6 @@ struct UpdateDetailView: View {
                     updateManager.hideApp(app, skipVersion: nil)
                 }
             ))
-
-            // Adopt button for non-Homebrew apps
-            if app.source != .homebrew && app.appInfo.cask == nil {
-                secondaryActions.append(ActionButtonItem(
-                    title: "Adopt",
-                    foregroundColor: ThemeColors.shared(for: colorScheme).accent,
-                    backgroundColor: ThemeColors.shared(for: colorScheme).secondaryBG,
-                    isDisabled: isLoadingCasks,
-                    action: {
-                        if brewManager.allAvailableCasks.isEmpty {
-                            isLoadingCasks = true
-                            Task {
-                                await brewManager.loadAvailablePackages(appState: appState)
-                                await MainActor.run {
-                                    isLoadingCasks = false
-                                    showAdoptionSheet = true
-                                }
-                            }
-                        } else {
-                            showAdoptionSheet = true
-                        }
-                    }
-                ))
-            }
 
             return ExpandableActionButton(
                 primaryAction: primaryAction,
@@ -610,10 +511,8 @@ struct UpdateDetailView: View {
             return Text(verbatim: app.appInfo.appVersion)
         }
 
-        let displayInstalledVersion = app.source == .homebrew ?
-            app.appInfo.appVersion.stripBrewRevisionSuffix() : app.appInfo.appVersion
-        let displayAvailableVersion = app.source == .homebrew ?
-            availableVersion.stripBrewRevisionSuffix() : availableVersion
+        let displayInstalledVersion = app.appInfo.appVersion
+        let displayAvailableVersion = availableVersion
 
         // Full version display with build numbers for detail view
         if app.source == .sparkle {
@@ -908,212 +807,6 @@ struct UpdateDetailView: View {
         }
 
         return AttributedString(mutableString)
-    }
-
-    // MARK: - Unsupported App Content View
-
-    @ViewBuilder
-    private func unsupportedContentView(for app: UpdateableApp) -> some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Text("This application does not have a supported installer. You may try to adopt it into Homebrew if it exists in the Cask repo.")
-                .font(.body)
-                .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                .padding(.horizontal)
-
-            // Inline adoption view
-            if isSearchingCasks || brewManager.allAvailableCasks.isEmpty {
-                HStack {
-                    Spacer()
-                    VStack(spacing: 12) {
-                        ProgressView()
-                            .scaleEffect(1.2)
-                        Text("Searching for matching casks...")
-                            .font(.body)
-                            .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                    }
-                    Spacer()
-                }
-                .frame(maxHeight: .infinity)
-            } else {
-                VStack(spacing: 0) {
-                    // Scrollable matching casks section
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 20) {
-                            CaskAdoptionContentView(
-                                matchingCasks: $matchingCasks,
-                                selectedCaskToken: $selectedCaskToken,
-                                manualEntry: $manualEntry,
-                                manualEntryValidation: $manualEntryValidation,
-                                adoptionError: $adoptionError,
-                                onManualEntryChange: validateManualEntry,
-                                limitCaskListHeight: false,
-                                showManualEntry: false
-                            )
-                        }
-                        .padding(.horizontal)
-                    }
-                    .scrollIndicators(scrollIndicators ? .visible : .hidden)
-
-                    // Bottom-pinned manual entry and button section
-                    VStack(alignment: .leading, spacing: 12) {
-//                        Divider()
-
-                        // Manual entry section
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Manual Entry")
-                                .font(.headline)
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
-
-                            Text("If the correct cask isn't listed above, enter the cask token manually:")
-                                .font(.caption)
-                                .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-
-                            HStack(spacing: 8) {
-                                TextField("e.g., firefox", text: $manualEntry)
-                                    .textFieldStyle(.roundedBorder)
-                                    .onChange(of: manualEntry) { newValue in
-                                        validateManualEntry(newValue)
-                                    }
-
-                                if !manualEntry.isEmpty {
-                                    if let validation = manualEntryValidation {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(.green)
-                                            .help("Valid cask: \(validation.displayName)")
-                                    } else if manualEntry.count >= 2 {
-                                        Image(systemName: "xmark.circle.fill")
-                                            .foregroundStyle(.red)
-                                            .help("Cask not found")
-                                    }
-                                }
-                            }
-                        }
-
-                        // Adopt button
-                        HStack {
-                            Spacer()
-                            Button(isAdopting ? "Adopting..." : "Adopt with Homebrew") {
-                                performAdoption(for: app)
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .disabled(isAdopting || !canAdopt)
-                            .id(app.id)
-                        }
-                    }
-                    .padding([.horizontal, .top])
-                    .background(ThemeColors.shared(for: colorScheme).primaryBG)
-                }
-            }
-        }
-    }
-
-    // MARK: - Adoption Support Methods
-
-    private var canAdopt: Bool {
-        if isSearchingCasks || isAdopting { return false }
-
-        if let selected = selectedCaskToken, !selected.isEmpty {
-            return true
-        }
-
-        if manualEntryValidation != nil, !manualEntry.isEmpty {
-            return true
-        }
-
-        return false
-    }
-
-    private var selectedCask: AdoptableCask? {
-        if let token = selectedCaskToken {
-            return matchingCasks.first(where: { $0.token == token })
-        }
-        return manualEntryValidation
-    }
-
-    private func loadCasksForAdoption() {
-        guard let app = app else { return }
-
-        // Load casks if not already loaded
-        if brewManager.allAvailableCasks.isEmpty {
-            isSearchingCasks = true
-            Task {
-                await brewManager.loadAvailablePackages(appState: appState)
-                await MainActor.run {
-                    searchForMatchingCasks(for: app)
-                }
-            }
-        } else {
-            searchForMatchingCasks(for: app)
-        }
-    }
-
-    private func searchForMatchingCasks(for app: UpdateableApp) {
-        isSearchingCasks = true
-
-        Task {
-            try? await Task.sleep(nanoseconds: 100_000_000)  // 0.1 seconds
-
-            let matches = findMatchingCasks(for: app.appInfo, from: brewManager.allAvailableCasks)
-
-            await MainActor.run {
-                matchingCasks = matches
-                isSearchingCasks = false
-
-                // Auto-select first compatible cask if there's only one
-                if matches.count == 1, matches[0].isVersionCompatible {
-                    selectedCaskToken = matches[0].token
-                }
-            }
-        }
-    }
-
-    private func validateManualEntry(_ token: String) {
-        guard let app = app else { return }
-        guard !token.isEmpty, token.count >= 2 else {
-            manualEntryValidation = nil
-            return
-        }
-
-        let validated = validateManualCaskEntry(token, for: app.appInfo, from: brewManager.allAvailableCasks)
-        if validated != nil {
-            manualEntryValidation = validated
-            selectedCaskToken = nil
-        } else {
-            manualEntryValidation = nil
-        }
-    }
-
-    private func performAdoption(for app: UpdateableApp) {
-        guard let cask = selectedCask else { return }
-
-        isAdopting = true
-        adoptionError = nil
-
-        Task {
-            do {
-                try await HomebrewController.shared.adoptCask(token: cask.token)
-
-                await brewManager.loadInstalledPackages()
-                invalidateCaskLookupCache()
-
-                let folderPaths = await MainActor.run {
-                    FolderSettingsManager.shared.folderPaths
-                }
-                await loadAppsAsync(folderPaths: folderPaths, useStreaming: false)
-
-                await MainActor.run {
-                    isAdopting = false
-                }
-
-                // Trigger update scan to recategorize the app
-                await UpdateManager.shared.scanIfNeeded(forceReload: true, sources: [.homebrew])
-            } catch {
-                await MainActor.run {
-                    adoptionError = "Failed to adopt: \(error.localizedDescription)"
-                    isAdopting = false
-                }
-            }
-        }
     }
 
     // MARK: - Helper Methods

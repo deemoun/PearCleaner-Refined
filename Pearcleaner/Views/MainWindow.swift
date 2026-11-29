@@ -13,7 +13,6 @@ import SwiftUI
 struct MainWindow: View {
     @ObservedObject private var themeManager = ThemeManager.shared
     @ObservedObject private var consoleManager = GlobalConsoleManager.shared
-    @StateObject private var brewManager = HomebrewManager()
     @StateObject private var updateManager = UpdateManager.shared
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var locations: Locations
@@ -89,14 +88,9 @@ struct MainWindow: View {
                             FileSearchView()
                         }
 
-                    case .homebrew:
-                        HomebrewView()
-                            .environmentObject(brewManager)
-
                     case .updater:
                         withConsole {
                             AppsUpdaterView()
-                                .environmentObject(brewManager)
                                 .environmentObject(updateManager)
                         }
                     }
@@ -386,7 +380,6 @@ struct MainWindow: View {
                         case .files:
                             FilesView()
                                 .id(appState.appInfo.id)
-                                .environmentObject(brewManager)
                         }
                     }
                     .transition(.opacity)

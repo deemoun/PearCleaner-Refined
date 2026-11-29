@@ -32,7 +32,6 @@ class AppState: ObservableObject {
     @Published var showDeleteHistory: Bool = false
     @Published var sidebar: Bool = true
     @Published var showProgress: Bool = false
-    @Published var isBrewCleanupInProgress: Bool = false
     @Published var progressStep: Int = 0
     @Published var leftoverProgress: (String, Double) = ("", 0.0)
     @Published var finderExtensionEnabled: Bool = false
@@ -106,12 +105,10 @@ class AppState: ObservableObject {
             wrapped: false,
             system: false,
             arch: .empty,
-            cask: nil,
             steam: false,
             hasSparkle: false,
             isAppStore: false,
             adamID: nil,
-            autoUpdates: nil,
             bundleSize: 0,
             fileSize: [:],
             fileIcon: [:],
@@ -367,12 +364,10 @@ struct AppInfo: Identifiable, Equatable, Hashable {
     let wrapped: Bool
     let system: Bool
     var arch: Arch
-    let cask: String?
     let steam: Bool  // New property to mark Steam games
     let hasSparkle: Bool  // Has Sparkle framework or Sparkle keys in Info.plist (detected at load time)
     let isAppStore: Bool  // Has App Store receipt or iTunes metadata (detected at load time)
     let adamID: UInt64?  // App Store adamID from mdls metadata (nil if not App Store or not indexed)
-    let autoUpdates: Bool?  // Homebrew cask auto_updates flag from cask JSON (nil if not Homebrew or unknown)
     var bundleSize: Int64  // Only used in the app list view
     var lipoSavings: Int64?  // Cached lipo savings (nil=not calculated, 0=no savings, >0=savings available)
     var fileSize: [URL: Int64]  // Logical file sizes (matches Finder)
@@ -386,10 +381,6 @@ struct AppInfo: Identifiable, Equatable, Hashable {
 
     var totalSize: Int64 {
         return fileSize.values.reduce(0, +)
-    }
-
-    var brew: Bool {
-        return cask != nil
     }
 
     var executableURL: URL? {
@@ -413,7 +404,7 @@ struct AppInfo: Identifiable, Equatable, Hashable {
     static let empty = AppInfo(
         id: UUID(), path: URL(fileURLWithPath: ""), bundleIdentifier: "", appName: "",
         appVersion: "", appBuildNumber: nil, appIcon: nil, webApp: false, wrapped: false, system: false, arch: .empty,
-        cask: nil, steam: false, hasSparkle: false, isAppStore: false, adamID: nil, autoUpdates: nil, bundleSize: 0, lipoSavings: 0, fileSize: [:], fileIcon: [:],
+        steam: false, hasSparkle: false, isAppStore: false, adamID: nil, bundleSize: 0, lipoSavings: 0, fileSize: [:], fileIcon: [:],
         creationDate: nil, contentChangeDate: nil, lastUsedDate: nil, dateAdded: nil, entitlements: nil, teamIdentifier: nil)
 
 }
@@ -452,12 +443,10 @@ struct AppInfoMini {
             wrapped: false,                     // Phase 2
             system: self.system,
             arch: .empty,                       // Phase 2 (expensive)
-            cask: nil,                          // Phase 2 (expensive)
             steam: false,                       // Phase 2
             hasSparkle: false,                  // Phase 2 (expensive)
             isAppStore: false,                  // Phase 2 (expensive)
             adamID: nil,                        // Phase 2
-            autoUpdates: nil,                   // Phase 2
             bundleSize: self.bundleSize,        // ✅ Already calculated
             lipoSavings: nil,                   // Phase 2
             fileSize: [:],                      // Populated when user selects app
@@ -515,8 +504,6 @@ extension AppInfo {
         Wrapped: \(wrapped)
         System App: \(system)
         Steam Game: \(steam)
-        Cask: \(cask ?? "nil")
-          Auto Updates: \(autoUpdates ?? false)
         ====================================
         Bundle Size: \(formatBytes(bundleSize))
         Total Size: \(formatBytes(totalSize))
@@ -534,7 +521,6 @@ extension AppInfo {
         ====================================
         Update Sources:
           App Store: \(isAppStore)
-          Homebrew: \(brew)
           Sparkle: \(hasSparkle)
         ====================================
         Files (\(fileSize.count)):
@@ -680,7 +666,6 @@ enum CurrentPage: Int, CaseIterable, Identifiable {
     case applications
     case development
     case fileSearch
-    case homebrew
     case lipo
     case orphans
     case packages
@@ -716,8 +701,6 @@ enum CurrentPage: Int, CaseIterable, Identifiable {
             return (String(localized: "Developer"), "hammer.circle")
         case .fileSearch:
             return (String(localized: "File Search"), "magnifyingglass")
-        case .homebrew:
-            return (String(localized: "Homebrew"), "mug")
         case .lipo:
             return (String(localized: "Lipo"), "scissors")
         case .orphans:

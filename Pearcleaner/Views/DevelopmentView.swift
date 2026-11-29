@@ -1536,7 +1536,7 @@ struct PipPackageCleanerView: View {
         process.executableURL = URL(fileURLWithPath: "/usr/bin/which")
         process.arguments = ["python3"]
 
-        // Use user's environment to respect their PATH (e.g., Homebrew Python)
+        // Use user's environment to respect their PATH
         process.environment = ProcessInfo.processInfo.userEnvironment
 
         let pipe = Pipe()

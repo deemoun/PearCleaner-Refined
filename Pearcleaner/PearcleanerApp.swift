@@ -19,14 +19,11 @@ struct PearcleanerApp: App {
     //MARK: StateObjects
     @StateObject var locations = Locations()
     @StateObject var fsm = FolderSettingsManager.shared
-    @StateObject private var updater = Updater(owner: "alienator88", repo: "Pearcleaner")
+    @StateObject private var updater = Updater(owner: "deemoun", repo: "PearCleaner-Refined")
 
     init() {
         //MARK: GUI or CLI launch mode.
         handleLaunchMode()
-
-        //MARK: Initialize password request handler for SUDO_ASKPASS IPC
-        _ = PasswordRequestHandler.shared
 
         //MARK: Pre-load apps data during app initialization (use streaming for fast initial load)
         let folderPaths = FolderSettingsManager.shared.folderPaths

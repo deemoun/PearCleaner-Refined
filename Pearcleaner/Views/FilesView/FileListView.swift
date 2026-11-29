@@ -16,7 +16,6 @@ enum FileListViewMode: String {
 
 struct FileListView: View {
     @AppStorage("settings.interface.scrollIndicators") private var scrollIndicators: Bool = false
-    @AppStorage("settings.general.brew") private var brew: Bool = false
     @AppStorage("settings.interface.animationEnabled") private var animationEnabled: Bool = true
     @EnvironmentObject var appState: AppState
     @Environment(\.colorScheme) var colorScheme
@@ -81,24 +80,12 @@ struct FileListView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if appState.appInfo.fileSize.keys.count == 0 && !appState.isBrewCleanupInProgress {
+            if appState.appInfo.fileSize.keys.count == 0 {
                 VStack {
                     Spacer()
                     Text(appState.externalMode ? "Sentinel Monitor found no other files to remove" : "There are no files to remove")
                         .font(.title2)
                         .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                    Spacer()
-                }
-                .frame(maxWidth: .infinity)
-            } else if appState.isBrewCleanupInProgress && appState.appInfo.fileSize.keys.count == 0 {
-                VStack {
-                    Spacer()
-                    HStack(spacing: 12) {
-                        ProgressView()
-                        Text("Running homebrew cleanup")
-                            .font(.title2)
-                            .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                    }
                     Spacer()
                 }
                 .frame(maxWidth: .infinity)

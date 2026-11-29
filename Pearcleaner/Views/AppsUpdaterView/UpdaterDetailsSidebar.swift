@@ -128,51 +128,6 @@ struct UpdaterSourceCheckboxSection: View {
                 }
             }
 
-            // Homebrew checkbox with auto-updates toggle
-            HStack(spacing: 8) {
-                Toggle(isOn: Binding(
-                    get: { sources.homebrew.enabled },
-                    set: { newValue in
-                        sources.homebrew.enabled = newValue
-                        if newValue {
-                            Task { await updateManager.scanIfNeeded(sources: [.homebrew]) }
-                        } else {
-                            updateManager.updatesBySource[.homebrew] = nil
-                        }
-                    }
-                )) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "mug")
-                            .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                            .font(.caption)
-                            .frame(width: 16)
-
-                        Text("Homebrew")
-                            .font(.caption)
-                            .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
-                    }
-                }
-                .toggleStyle(CircleCheckboxToggleStyle())
-
-                Spacer()
-
-                // Auto-updates button
-                Button(action: {
-                    sources.homebrew.showAutoUpdates.toggle()
-                    Task { await updateManager.scanIfNeeded(sources: [.homebrew]) }
-                }) {
-                    Image(systemName: "square.and.arrow.up.fill")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 15, height: 15)
-                        .foregroundStyle(sources.homebrew.showAutoUpdates ? .orange : ThemeColors.shared(for: colorScheme).secondaryText)
-                        .contentShape(Rectangle())
-                        .help(sources.homebrew.showAutoUpdates ? "Hide auto-updating apps from Homebrew" : "Show auto-updating apps in Homebrew")
-
-                }
-                .buttonStyle(.plain)
-            }
-
             HStack(spacing: 8) {
                 Toggle(isOn: Binding(
                     get: { sources.sparkle.enabled },
@@ -408,8 +363,6 @@ struct UpdaterHiddenAppsSection: View {
         let source: UpdateSource = {
             if appInfo.hasSparkle {
                 return .sparkle
-            } else if appInfo.brew {
-                return .homebrew
             } else if appInfo.isAppStore {
                 return .appStore
             } else {
@@ -452,7 +405,6 @@ struct UpdaterHiddenAppRow: View {
     private var sourceIcon: String {
         switch app.source {
         case .appStore: return ifOSBelow(macOS: 14) ? "cart.fill" : "storefront.fill"
-        case .homebrew: return "mug"
         case .sparkle: return "sparkles"
         case .unsupported: return "questionmark.circle"
         case .current: return "checkmark.circle"
@@ -462,7 +414,6 @@ struct UpdaterHiddenAppRow: View {
     private var sourceColor: Color {
         switch app.source {
         case .appStore: return .blue
-        case .homebrew: return .orange
         case .sparkle: return .purple
         case .unsupported: return .gray
         case .current: return .green
