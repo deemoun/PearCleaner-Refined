@@ -51,14 +51,14 @@ struct AboutSettingsTab: View {
                             .padding(.trailing)
 
                         VStack(alignment: .leading){
-                            Text("Submit a bug or feature request")
+                            Text("Browse issues or submit a feature request")
                                 .font(.title3)
                                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
 
                         }
                         Spacer()
                         Button {
-                            NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/issues/new/choose")!)
+                            NSWorkspace.shared.open(URL(string: "https://github.com/deemoun/PearCleaner-Refined/issues/")!)
                         } label: {
                             Text("View")
                         }
