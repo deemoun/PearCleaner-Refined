@@ -1,4 +1,7 @@
-<img src="Pearcleaner/Resources/Glass.icon/Assets/cyber-pear.png" alt="PearCleaner Refined cyber pear logo" width="128">
+<p>
+  <img src="Pearcleaner/Resources/Glass.icon/Assets/cyber-pear.png" alt="PearCleaner Refined cyber pear logo" width="128">
+  <a href="https://github.com/deemoun/PearCleaner-Refined/releases/latest"><img src="https://img.shields.io/badge/Download_for_Apple_Silicon-237A47?style=for-the-badge" alt="Download PearCleaner Refined for Apple Silicon"></a>
+</p>
 
 # PearCleaner Refined
 
@@ -11,6 +14,12 @@ PearCleaner Refined is an independent fork of [Pearcleaner by alienator88](https
 PearCleaner Refined uses the bundle ID `com.deemoun.Refined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
 
 [Release notes for 6.0.3](Builds/changes.md)
+
+## Screenshots
+
+<img src="docs/screenshots/magnet-cleanup-review.png" alt="Magnet and its four related items selected for Move to Trash" width="400">
+<img src="docs/screenshots/installed-apps-list.png" alt="Installed apps in list view beside the Macintosh HD storage summary" width="400">
+<img src="docs/screenshots/installed-apps-grid.png" alt="Installed apps in grid view with their icons and sizes" width="400">
 
 ## Build from source
 
@@ -70,15 +79,6 @@ The command-line operations `uninstall`, `uninstall-all`, and `remove-orphaned` 
 - Theme system with custom colors
 - Include/exclude directories for searching
 - Adjustable search sensitivity
-
-## Screenshots
-
-<img src="https://github.com/user-attachments/assets/5095d30c-3665-4b24-bf00-756baac59026" align="left" width="400" />
-<img src="https://github.com/user-attachments/assets/e9841914-613e-4206-b0bd-07963bf27507" align="center" width="400" />
-<p></p>
-<img src="https://github.com/user-attachments/assets/c35258c2-2886-412c-a4c4-3c5e343e7a2c" align="left" width="400" />
-<img src="https://github.com/user-attachments/assets/e6253ce4-b1e4-4851-a2c2-46b1f1e128cb" align="center" width="400" />
-
 
 ## Issues
 For a problem specific to this fork, include your macOS version, Xcode version, and steps to reproduce it in a [pull request](https://github.com/deemoun/PearCleaner-Refined/pulls).
