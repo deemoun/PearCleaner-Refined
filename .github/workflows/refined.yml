@@ -60,12 +60,15 @@ jobs:
             [[ "$(lipo -archs "$app/Contents/MacOS/$binary")" == arm64 ]]
           done
           [[ "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist")" == 27.0 ]]
-          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/Refined-macOS27-arm64-unsigned.zip"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/PearCleaner-Refined-macOS27-arm64-unsigned.zip"
+          ditto -x -k "$RUNNER_TEMP/PearCleaner-Refined-macOS27-arm64-unsigned.zip" "$RUNNER_TEMP/verify-release"
+          codesign --verify --deep --strict "$RUNNER_TEMP/verify-release/PearCleaner Refined.app"
+          "$RUNNER_TEMP/verify-release/PearCleaner Refined.app/Contents/MacOS/Refined" --help
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
-          gh release create "$TAG" "$RUNNER_TEMP/Refined-macOS27-arm64-unsigned.zip" \
+          gh release create "$TAG" "$RUNNER_TEMP/PearCleaner-Refined-macOS27-arm64-unsigned.zip" \
             --draft --target "$GITHUB_SHA" --title "PearCleaner Refined $TAG" \
             --notes-file Builds/changes.md

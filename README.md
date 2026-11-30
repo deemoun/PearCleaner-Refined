@@ -32,7 +32,7 @@ Run `./scripts/test.sh` for the non-destructive cleanup tests. Fixtures live in 
 
 ### Draft releases
 
-To create a draft, sign in as `deemoun`, open **Actions → Build PearCleaner Refined → Run workflow**, select **main**, and enter an unused release tag. The workflow runs only on manual dispatch. Both the original run and any rerun require the `deemoun` account to execute the release job. It tests, builds with signing disabled, and attaches `Refined-macOS27-arm64-unsigned.zip` to a draft for review. Publishing is manual.
+To create a draft, sign in as `deemoun`, open **Actions → Build PearCleaner Refined → Run workflow**, select **main**, and enter an unused release tag. The workflow runs only on manual dispatch. Both the original run and any rerun require the `deemoun` account to execute the release job. It tests, builds with an ad-hoc signature for bundle integrity, verifies the extracted ZIP, and attaches `PearCleaner-Refined-macOS27-arm64-unsigned.zip` to a draft for review. Publishing is manual.
 
 GitHub provides the Apple Silicon build machine through its `xcode-27` runner. The workflow verifies macOS 27 and the macOS 27 SDK before building.
 

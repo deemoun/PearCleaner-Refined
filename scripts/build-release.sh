@@ -11,7 +11,8 @@ xcodebuild -project "$root/Pearcleaner.xcodeproj" \
     -scheme 'Pearcleaner Release' -configuration Release \
     -destination 'generic/platform=macOS' \
     -derivedDataPath "$root/build" -onlyUsePackageVersionsFromResolvedFile \
-    CODE_SIGNING_ALLOWED=NO clean build
+    CODE_SIGNING_ALLOWED=YES CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="-" ENABLE_HARDENED_RUNTIME=NO DEVELOPMENT_TEAM="" clean build
 
 test -x "$binary"
+codesign --verify --deep --strict "$app"
 printf 'App: %s\nBinary: %s\n' "$app" "$binary"
