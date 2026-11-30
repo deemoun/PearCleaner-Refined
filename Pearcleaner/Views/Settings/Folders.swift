@@ -406,8 +406,8 @@ struct FolderSettingsTab: View {
 
 
 class FolderSettingsManager: ObservableObject {
-    private let defaults: UserDefaults = Bundle.main.bundleIdentifier == "com.deemoun.Refined"
-        ? .standard : UserDefaults(suiteName: "com.deemoun.Refined")!
+    private let defaults: UserDefaults = Bundle.main.bundleIdentifier == "com.deemoun.PearCleanerRefined"
+        ? .standard : UserDefaults(suiteName: "com.deemoun.PearCleanerRefined")!
     static let shared = FolderSettingsManager()
     
     @Published var folderPaths: [String] = []
@@ -419,6 +419,8 @@ class FolderSettingsManager: ObservableObject {
     let defaultPaths = ["/Applications", "\(NSHomeDirectory())/Applications"]
 
     init() {
+        CleanupSafety.migrateFolderPreferences(defaults, previousDomain: "com.deemoun.Refined",
+                                             keys: [appsKey, zombieKey, appsExclusionKey])
         loadDefaultPathsIfNeeded()
     }
 

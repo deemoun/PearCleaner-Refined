@@ -139,9 +139,9 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
     var apps: [URL] = []
 
     func collectAppPaths(at directoryPath: String) {
-        let queue = DispatchQueue(label: "com.deemoun.Refined.filetree", qos: .userInitiated, attributes: .concurrent)
+        let queue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.filetree", qos: .userInitiated, attributes: .concurrent)
         let group = DispatchGroup()
-        let appsQueue = DispatchQueue(label: "com.deemoun.Refined.apps.collection")
+        let appsQueue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.apps.collection")
 
         func collectAppPathsParallel(at directoryPath: String) {
             do {
@@ -232,11 +232,11 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
         // === PHASE 1: Stream AppInfoMini as chunks complete (progressive loading) ===
         Task.detached(priority: .userInitiated) {
             let chunks = createOptimalChunks(from: apps, minChunkSize: 10, maxChunkSize: 40)
-            let queue = DispatchQueue(label: "com.deemoun.Refined.appinfo.mini", qos: .userInitiated, attributes: .concurrent)
+            let queue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.appinfo.mini", qos: .userInitiated, attributes: .concurrent)
             let group = DispatchGroup()
 
             var allMiniInfos: [AppInfoMini] = []
-            let resultsQueue = DispatchQueue(label: "com.deemoun.Refined.appinfo.mini.results")
+            let resultsQueue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.appinfo.mini.results")
 
             for chunk in chunks {
                 group.enter()
@@ -304,11 +304,11 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
     } else {
         // === FULL MODE: Load complete AppInfo immediately (for Updater, post-uninstall, etc.) ===
         let chunks = createOptimalChunks(from: apps, minChunkSize: 10, maxChunkSize: 40)
-        let queue = DispatchQueue(label: "com.deemoun.Refined.appinfo.full", qos: .userInitiated, attributes: .concurrent)
+        let queue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.appinfo.full", qos: .userInitiated, attributes: .concurrent)
         let group = DispatchGroup()
 
         var allFullInfos: [AppInfo] = []
-        let resultsQueue = DispatchQueue(label: "com.deemoun.Refined.appinfo.full.results")
+        let resultsQueue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.appinfo.full.results")
 
         for chunk in chunks {
             group.enter()
@@ -581,16 +581,13 @@ func handleLaunchMode() {
         arguments.remove(at: langIndex)
     }
 
-    let termType = ProcessInfo.processInfo.environment["TERM"]
-    let isRunningInTerminal = termType != nil && termType != "dumb"
-
     // Check if any CLI command arguments are present (even if not in terminal)
     let cliCommands = ["uninstall", "uninstall-all", "remove-orphaned", "list", "list-orphaned", "helper", "search", "help"]
     let hasCLICommand = arguments.dropFirst().contains { arg in
         cliCommands.contains(arg) || arg.hasPrefix("--")
     }
 
-    if isRunningInTerminal || hasCLICommand {
+    if hasCLICommand || arguments.first.map({ URL(fileURLWithPath: $0).lastPathComponent == "refined" }) == true {
         let locations = Locations()
         let fsm = FolderSettingsManager()
         PearCLI.setupDependencies(locations: locations, fsm: fsm)
@@ -728,7 +725,7 @@ func pruneLanguagesManual(languagesToRemove: [LanguageInfo]) async throws {
 
     if !success {
         throw NSError(
-            domain: "com.deemoun.Refined.prune",
+            domain: "com.deemoun.PearCleanerRefined.prune",
             code: 1,
             userInfo: [NSLocalizedDescriptionKey: "Failed to remove translation files."]
         )
@@ -1013,7 +1010,7 @@ func uninstallRefined(appState: AppState, locations: Locations) {
 
 // --- Load Plist file with SMAppService ---
 func launchctl(load: Bool, completion: @escaping () -> Void = {}) {
-    let service = SMAppService.agent(plistName: "com.deemoun.Refined.Sentinel.plist")
+    let service = SMAppService.agent(plistName: "com.deemoun.PearCleanerRefined.Sentinel.plist")
 
     if load {
         do {
@@ -1107,7 +1104,7 @@ func createTarArchive(appState: AppState) {
             let errorData = pipe.fileHandleForReading.readDataToEndOfFile()
             let errorMessage = String(data: errorData, encoding: .utf8) ?? "Unknown error"
             throw NSError(
-                domain: "com.deemoun.Refined.archiveExport",
+                domain: "com.deemoun.PearCleanerRefined.archiveExport",
                 code: Int(process.terminationStatus),
                 userInfo: [NSLocalizedDescriptionKey: errorMessage])
         }

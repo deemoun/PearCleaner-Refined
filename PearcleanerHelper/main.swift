@@ -55,12 +55,12 @@ class HelperToolDelegate: NSObject, NSXPCListenerDelegate, HelperToolProtocol {
         process.standardError = pipe
         do {
             try process.run()
-            process.waitUntilExit()
         } catch {
             reply(false, "Failed to run command: \(error.localizedDescription)")
             return
         }
         let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
         let output = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let success = (process.terminationStatus == 0) // Check if process exited successfully
         reply(success, output.isEmpty ? "No output" : output)
@@ -96,8 +96,8 @@ class HelperToolDelegate: NSObject, NSXPCListenerDelegate, HelperToolProtocol {
 
 // Set up and start the XPC listener.
 let delegate = HelperToolDelegate()
-let listener = NSXPCListener(machServiceName: "com.deemoun.Refined.Helper")
-listener.setConnectionCodeSigningRequirement("anchor apple generic and identifier \"com.deemoun.Refined\"")
+let listener = NSXPCListener(machServiceName: "com.deemoun.PearCleanerRefined.Helper")
+listener.setConnectionCodeSigningRequirement("anchor apple generic and identifier \"com.deemoun.PearCleanerRefined\"")
 listener.delegate = delegate
 listener.resume()
 RunLoop.main.run()

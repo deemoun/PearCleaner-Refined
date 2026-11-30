@@ -98,7 +98,17 @@ func manageSymlink(install: Bool) {
         if !binPathExists {
             command += "mkdir -p /usr/local/bin && "
         }
-        command += "ln -s '\(appPath)' '\(symlinkPath)'"
+        if binPathExists && FileManager.default.isWritableFile(atPath: "/usr/local/bin") {
+            do {
+                try FileManager.default.createSymbolicLink(atPath: symlinkPath, withDestinationPath: appPath)
+            } catch {
+                printOS("Could not create CLI symlink: \(error.localizedDescription)")
+            }
+            isCLISymlinked = checkCLISymlink()
+            return
+        }
+        let escapedAppPath = appPath.replacingOccurrences(of: "'", with: "'\\''")
+        command += "/bin/ln -s '\(escapedAppPath)' '\(symlinkPath)'"
     } else {
         // Remove the symlink using FileManagerUndo for safe trash deletion
         let _ = FileManagerUndo.shared.deleteFiles(at: [URL(fileURLWithPath: symlinkPath)], bundleName: "CLI-Symlink")
@@ -851,21 +861,18 @@ func runSUCommand(
         return result
     }
     
-    // Pattern 2: Try helper if installed
+    let success: Bool
+    let output: String
     if HelperToolManager.shared.isHelperToolInstalled {
-        let result = await HelperToolManager.shared.runCommand(command)
-        if result.0 {
-            return result
-        }
-
-        // Helper failed, log if errorContext provided
-        if let context = errorContext {
-            printOS("\(context): \(result.1)")
-        }
+        (success, output) = await HelperToolManager.shared.runCommand(command)
+    } else {
+        // Authorization Services returns the launch status. Check the command's result separately.
+        let marker = UUID().uuidString
+        let (launched, response) = performPrivilegedCommands(commands: "(\n" + command + "\n) && /usr/bin/printf '\\n%s\\n' " + marker)
+        let suffix = "\n" + marker + "\n"
+        success = launched && response.hasSuffix(suffix)
+        output = success ? String(response.dropLast(suffix.count)) : response
     }
-
-    // Pattern 3: Fallback to Authorization Services (prompts for password)
-    let (success, output) = performPrivilegedCommands(commands: command)
 
     // Log custom error if provided and command failed
     if !success, let context = errorContext {

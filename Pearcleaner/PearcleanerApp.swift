@@ -117,7 +117,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         // Open deep link for each app - DeeplinkManager will queue and process them sequentially
         for appURL in appURLs {
-            if let deepLinkURL = URL(string: "refined://com.deemoun.Refined?path=\(appURL.path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? appURL.path)") {
+            if let deepLinkURL = URL(string: "refined://com.deemoun.PearCleanerRefined?path=\(appURL.path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? appURL.path)") {
                 NSWorkspace.shared.open(deepLinkURL)
             }
         }

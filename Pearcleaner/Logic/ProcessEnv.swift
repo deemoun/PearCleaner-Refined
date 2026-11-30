@@ -25,9 +25,9 @@ public extension Process {
 
         try run()
 
+        let data = try pipe.fileHandleForReading.readToEnd()
         waitUntilExit()
-
-        return try pipe.fileHandleForReading.readToEnd()
+        return data
     }
 
     // MARK: - Execution Parameters

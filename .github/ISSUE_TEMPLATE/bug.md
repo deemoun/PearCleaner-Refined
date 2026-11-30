@@ -46,7 +46,7 @@ Thanks for helping make Refined better! Before you submit your issue, please mak
 
 <!--
  1. Open the Terminal app and run the following command:
-    log stream --level debug --style compact --predicate 'subsystem == "com.deemoun.Refined"'
+    log stream --level debug --style compact --predicate 'subsystem == "com.deemoun.PearCleanerRefined"'
  2. Launch Refined to reproduce the startup issue
  3. Copy the logs below from Terminal
   -->

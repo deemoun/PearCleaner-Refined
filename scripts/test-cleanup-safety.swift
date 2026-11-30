@@ -4,6 +4,22 @@ import Foundation
 @main
 enum CleanupSafetyTests {
     static func main() throws {
+        let oldDomain = "test.refined.old." + UUID().uuidString
+        let newDomain = "test.refined.new." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: newDomain)!
+        defer {
+            defaults.removePersistentDomain(forName: oldDomain)
+            defaults.removePersistentDomain(forName: newDomain)
+        }
+        defaults.setPersistentDomain(["apps": ["/custom"], "excluded": ["/keep"]], forName: oldDomain)
+        defaults.set(["/new"], forKey: "apps")
+        CleanupSafety.migrateFolderPreferences(defaults, previousDomain: oldDomain, keys: ["apps", "excluded"])
+        precondition(defaults.stringArray(forKey: "apps") == ["/new"])
+        precondition(defaults.stringArray(forKey: "excluded") == ["/keep"])
+        defaults.removeObject(forKey: "excluded")
+        CleanupSafety.migrateFolderPreferences(defaults, previousDomain: oldDomain, keys: ["apps", "excluded"])
+        precondition(defaults.object(forKey: "excluded") == nil)
+
         let fileManager = FileManager.default
         let root = fileManager.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try fileManager.createDirectory(at: root, withIntermediateDirectories: false)

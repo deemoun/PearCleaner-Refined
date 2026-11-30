@@ -711,7 +711,7 @@ struct FileSearchView: View {
                 results[index] = updatedResult
                 }
             } else {
-                let error = NSError(domain: "com.deemoun.Refined.rename", code: 1,
+                let error = NSError(domain: "com.deemoun.PearCleanerRefined.rename", code: 1,
                                   userInfo: [NSLocalizedDescriptionKey: "Failed to rename file"])
                 showCustomAlert(
                     title: "Rename Failed",

@@ -215,15 +215,6 @@ struct GeneralSettingsTab: View {
                                 }
 
 
-                                if !HelperToolManager.shared.isHelperToolInstalled {
-                                    HStack {
-                                        Text("Helper tool needs to be enabled")
-                                            .foregroundStyle(Color.red)
-                                            .font(.footnote)
-                                        Spacer()
-                                    }
-
-                                }
                             }
 
 

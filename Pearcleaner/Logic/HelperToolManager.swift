@@ -6,6 +6,7 @@
 //
 
 // Modified for the independent Refined fork.
+import Security
 import ServiceManagement
 import AlinFoundation
 
@@ -29,8 +30,15 @@ enum HelperToolAction {
 
 class HelperToolManager: ObservableObject {
     static let shared = HelperToolManager()
+    let supportsPrivilegedHelper: Bool = {
+        var code: SecCode?
+        var requirement: SecRequirement?
+        return SecCodeCopySelf([], &code) == errSecSuccess &&
+            SecRequirementCreateWithString("anchor apple generic" as CFString, [], &requirement) == errSecSuccess &&
+            code.map { SecCodeCheckValidity($0, [], requirement) == errSecSuccess } == true
+    }()
     private var helperConnection: NSXPCConnection?
-    let helperToolIdentifier = "com.deemoun.Refined.Helper"
+    let helperToolIdentifier = "com.deemoun.PearCleanerRefined.Helper"
     @Published var isHelperToolInstalled: Bool = false
     @Published var message: String = String(localized: "Checking...")
     @Published var isInitialCheckComplete: Bool = false
@@ -55,6 +63,14 @@ class HelperToolManager: ObservableObject {
 
     // Function to manage the helper tool installation/uninstallation
     func manageHelperTool(action: HelperToolAction = .none) async {
+        if !supportsPrivilegedHelper && action != .uninstall {
+            updateOnMain {
+                self.message = "This build uses ad-hoc signing. The privileged helper requires a Developer ID signed release."
+                self.isHelperToolInstalled = false
+                self.isInitialCheckComplete = true
+            }
+            return
+        }
         let plistName = "\(helperToolIdentifier).plist"
         let service = SMAppService.daemon(plistName: plistName)
         var occurredError: NSError?
@@ -152,12 +168,9 @@ class HelperToolManager: ObservableObject {
             break
         }
 
-        await updateStatusMessages(with: service, occurredError: occurredError)
-        let isEnabled = (service.status == .enabled)
-        //        let whoamiResult = await runCommand("whoami", skipHelperCheck: true)
-        //        let isRoot = whoamiResult.0 && whoamiResult.1.trimmingCharacters(in: .whitespacesAndNewlines) == "root"
+        let isEnabled = await updateStatusMessages(with: service, occurredError: occurredError)
         updateOnMain {
-            self.isHelperToolInstalled = isEnabled// && isRoot
+            self.isHelperToolInstalled = isEnabled
             self.isInitialCheckComplete = true
         }
     }
@@ -250,7 +263,7 @@ class HelperToolManager: ObservableObject {
 
 
     // Helper to update helper status messages
-    func updateStatusMessages(with service: SMAppService, occurredError: NSError?) async {
+    func updateStatusMessages(with service: SMAppService, occurredError: NSError?) async -> Bool {
         if let nsError = occurredError {
             switch nsError.code {
             case kSMErrorAlreadyRegistered:
@@ -284,21 +297,10 @@ class HelperToolManager: ObservableObject {
                 let whoamiResult = await runCommand("whoami", skipHelperCheck: true)
                 let isRoot = whoamiResult.0 && whoamiResult.1.trimmingCharacters(in: .whitespacesAndNewlines) == "root"
 
-                if !isRoot {
-                    // Desync detected - try reinstall first, then nuclear reset
-                    updateOnMain {
-                        self.message = String(localized: "Service desynced, attempting recovery...")
-                    }
-
-                    // Try standard reinstall first
-                    await manageHelperTool(action: .reinstall)
-
-                    return // Exit early, operations will handle status updates
-                }
-
                 updateOnMain {
-                    self.message = String(localized: "Service successfully registered and eligible to run.")
+                    self.message = isRoot ? "Helper connected and running as root." : "The registered helper did not respond as root."
                 }
+                return isRoot
             case .requiresApproval:
                 updateOnMain {
                     self.message = String(localized: "Service registered but requires user approval in Settings > Login Items > \(Bundle.main.name).app.")
@@ -313,6 +315,7 @@ class HelperToolManager: ObservableObject {
                 }
             }
         }
+        return false
     }
 
     // MARK: - Nuclear Reset

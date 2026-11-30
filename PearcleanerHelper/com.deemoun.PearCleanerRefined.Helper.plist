@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.deemoun.Refined.Helper</string>
+	<string>com.deemoun.PearCleanerRefined.Helper</string>
 	<key>BundleProgram</key>
-	<string>Contents/MacOS/RefinedHelper</string>
+	<string>Contents/MacOS/PearCleanerRefinedHelper</string>
 	<key>MachServices</key>
 	<dict>
-		<key>com.deemoun.Refined.Helper</key>
+		<key>com.deemoun.PearCleanerRefined.Helper</key>
 		<true/>
 	</dict>
 	<key>AssociatedBundleIdentifiers</key>
 	<array>
-		<string>com.deemoun.Refined</string>
+		<string>com.deemoun.PearCleanerRefined</string>
 	</array>
 </dict>
 </plist>

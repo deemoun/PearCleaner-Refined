@@ -27,7 +27,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.deemoun.Refined</string>
+			<string>com.deemoun.PearCleanerRefined</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>refined</string>

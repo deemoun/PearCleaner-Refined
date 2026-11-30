@@ -258,6 +258,7 @@ class DeeplinkManager {
                let pathValue = queryItems.first(where: { $0.name == "path" })?.value {
                 var isDirectory: ObjCBool = false
                 if FileManager.default.fileExists(atPath: pathValue, isDirectory: &isDirectory), isDirectory.boolValue {
+                    guard confirmOperation("Change app search folders?", message: "This link requests the following change: \(actionType) \(pathValue)", action: "Apply Change") else { return }
                     switch actionType {
                     case "add":
                         fsm.addPath(pathValue)
@@ -278,6 +279,7 @@ class DeeplinkManager {
             if let actionType = queryItems.first(where: { $0.name == "add" || $0.name == "remove" })?.name,
                let pathValue = queryItems.first(where: { $0.name == "path" })?.value {
 
+                guard confirmOperation("Change orphan scan exclusions?", message: "This link requests the following change: \(actionType) \(pathValue)", action: "Apply Change") else { return }
                 switch actionType {
                 case "add":
                     fsm.addPathZ(pathValue)

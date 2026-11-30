@@ -52,7 +52,7 @@ func checkApp(file: String) {
     let appExt = app.pathExtension
     if appExt == "app" {
         if let appBundle = Bundle(url: app) {
-            if appBundle.bundleIdentifier == "com.deemoun.Refined" {
+            if appBundle.bundleIdentifier == "com.deemoun.PearCleanerRefined" {
                 return
             } else {
                 if FileManager.default.isInTrash(app) {

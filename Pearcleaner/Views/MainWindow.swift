@@ -198,7 +198,7 @@ struct MainWindow: View {
                 HStack(spacing: 8) {
                     Spacer()
                     if showHelper {
-                        reminder("Helper settings", icon: "gearshape.fill", tint: .teal, dismissLabel: "Dismiss helper reminder") {
+                        reminder(helperManager.supportsPrivilegedHelper ? "Helper settings" : "Helper requires a Developer ID build", icon: "gearshape.fill", tint: .teal, dismissLabel: "Dismiss helper reminder") {
                             openAppSettingsWindow(tab: .helper, updater: updater)
                         } dismiss: { helperNoticeDismissed = true }
                     }

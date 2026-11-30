@@ -1,4 +1,8 @@
-# PearCleaner Refined 6.0.3
+# PearCleaner Refined 6.0.4
+
+- Adopted the full app identity and renamed the helper to PearCleanerRefinedHelper. Existing scan folders and exclusions carry over. Review macOS permissions after upgrading.
+- The public ZIP ships without the privileged helper. Protected Trash operations can request administrator authorization when needed. External links ask before changing scan folders or exclusions.
+- Fixed command output handling and GUI startup from launchers that inherit a terminal environment.
 
 ## Fixed in 6.0.3
 

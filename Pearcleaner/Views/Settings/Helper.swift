@@ -64,6 +64,7 @@ struct HelperSettingsTab: View {
                                 }
                             ), label: {
                             })
+                            .disabled(!helperToolManager.supportsPrivilegedHelper)
                             .toggleStyle(SettingsToggle())
                             .frame(alignment: .trailing)
 

@@ -11,9 +11,9 @@
 
 PearCleaner Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
 
-PearCleaner Refined uses the bundle ID `com.deemoun.Refined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
+PearCleaner Refined uses the bundle ID `com.deemoun.PearCleanerRefined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
 
-[Release notes for 6.0.3](Builds/changes.md)
+[Release notes for 6.0.4](Builds/changes.md)
 
 ## Screenshots
 
@@ -49,7 +49,9 @@ The release build and command-line startup have been verified on macOS 27.2.1 wi
 
 ## Privileged helper
 
-The optional privileged helper (`com.deemoun.Refined.Helper`) is a local macOS service that runs commands as root for Refined. It handles tasks such as moving protected files and managing system services. Enable or disable it in Helper settings. macOS manages approval, and the helper verifies the calling app’s signing identity. The unsigned local build supports browsing and update checks; testing helper operations requires a signed build.
+The optional privileged helper (`com.deemoun.PearCleanerRefined.Helper`) is a local macOS service that runs commands as root for Refined. It handles tasks such as moving protected files and managing system services. Enable or disable it in Helper settings. macOS manages approval, and the helper verifies the calling app’s signing identity. The unsigned local build supports browsing and update checks; testing helper operations requires a signed build.
+
+The public ad-hoc ZIP omits the privileged helper executable and its launch daemon registration. Moving protected files to the Trash or restoring them can request administrator authorization for the batch. System service management and installing the CLI link in a protected directory can also request authorization. macOS handles the password prompt. Thinning protected app bundles still requires the signed helper. To build with the permanent helper, install your **Developer ID Application** certificate and private key in Keychain, then run `./scripts/build-with-helper.sh`. Enter your 10-character Apple Developer Team ID when prompted. The script selects a valid local signing identity for that team and asks you to choose if several match. It does not request your Apple Account password. Test helper registration and authorization on a separate Mac before distribution. This script does not notarize the app.
 
 ## Privacy
 

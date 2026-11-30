@@ -172,3 +172,16 @@ struct AppDataOwnership {
         return nil
     }
 }
+
+extension CleanupSafety {
+    static func migrateFolderPreferences(_ defaults: UserDefaults, previousDomain: String, keys: [String]) {
+        let migrationKey = "settings.folders.migratedRefinedDomain"
+        if !defaults.bool(forKey: migrationKey),
+           let previous = defaults.persistentDomain(forName: previousDomain) {
+            for key in keys where defaults.object(forKey: key) == nil {
+                if let paths = previous[key] as? [String] { defaults.set(paths, forKey: key) }
+            }
+            defaults.set(true, forKey: migrationKey)
+        }
+    }
+}

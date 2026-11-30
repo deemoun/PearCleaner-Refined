@@ -17,7 +17,7 @@
 		C72FDCB92D6D089100DE7D56 /* UndoManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72FDCB82D6D088A00DE7D56 /* UndoManager.swift */; };
 		C73545EB2D8496E000A3DC0C /* HelperToolManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73545EA2D8496DA00A3DC0C /* HelperToolManager.swift */; };
 		C73545F92D849B5700A3DC0C /* PearcleanerHelper in CopyFiles */ = {isa = PBXBuildFile; fileRef = C73545F02D849A1B00A3DC0C /* PearcleanerHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		C73545FD2D84E5DD00A3DC0C /* com.deemoun.Refined.Sentinel.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = C7B3AB072D83900B00D829C5 /* com.deemoun.Refined.Sentinel.plist */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		C73545FD2D84E5DD00A3DC0C /* com.deemoun.PearCleanerRefined.Sentinel.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = C7B3AB072D83900B00D829C5 /* com.deemoun.PearCleanerRefined.Sentinel.plist */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		C73AE1922EC69A81009CAC42 /* GlobalConsoleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73AE1912EC69A81009CAC42 /* GlobalConsoleManager.swift */; };
 		C74206E52E79E47400BDDB6A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C74206E42E79E47400BDDB6A /* Assets.xcassets */; };
 		C74422412E4936750002D277 /* DaemonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C74422402E4936700002D277 /* DaemonView.swift */; };
@@ -102,7 +102,7 @@
 			dstPath = Contents/Library/LaunchAgents;
 			dstSubfolderSpec = 1;
 			files = (
-				C73545FD2D84E5DD00A3DC0C /* com.deemoun.Refined.Sentinel.plist in CopyFiles */,
+				C73545FD2D84E5DD00A3DC0C /* com.deemoun.PearCleanerRefined.Sentinel.plist in CopyFiles */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -117,7 +117,7 @@
 		C72D03B22E4D3FB900ADC1B4 /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
 		C72FDCB82D6D088A00DE7D56 /* UndoManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoManager.swift; sourceTree = "<group>"; };
 		C73545EA2D8496DA00A3DC0C /* HelperToolManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperToolManager.swift; sourceTree = "<group>"; };
-		C73545F02D849A1B00A3DC0C /* PearcleanerHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = RefinedHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		C73545F02D849A1B00A3DC0C /* PearcleanerHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = PearCleanerRefinedHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		C73AE1912EC69A81009CAC42 /* GlobalConsoleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConsoleManager.swift; sourceTree = "<group>"; };
 		C74206E42E79E47400BDDB6A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C74422402E4936700002D277 /* DaemonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonView.swift; sourceTree = "<group>"; };
@@ -142,7 +142,7 @@
 		C78D7B202D556F16003DD49F /* AppPathsFetch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPathsFetch.swift; sourceTree = "<group>"; };
 		C7A2A4D52DDB957D006E05E4 /* CLI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLI.swift; sourceTree = "<group>"; };
 		C7A6DBF02C9DD27200CFA042 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C7B3AB072D83900B00D829C5 /* com.deemoun.Refined.Sentinel.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = com.deemoun.Refined.Sentinel.plist; sourceTree = "<group>"; };
+		C7B3AB072D83900B00D829C5 /* com.deemoun.PearCleanerRefined.Sentinel.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = com.deemoun.PearCleanerRefined.Sentinel.plist; sourceTree = "<group>"; };
 		C7BB99282E8AF1CB007BBB81 /* PluginsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginsView.swift; sourceTree = "<group>"; };
 		C7BB992E2E8B225F007BBB81 /* FileSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSearchView.swift; sourceTree = "<group>"; };
 		C7C90DD22DA81C590056769A /* Lipo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lipo.swift; sourceTree = "<group>"; };
@@ -175,13 +175,13 @@
 		C73545FC2D849B7E00A3DC0C /* PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
 			attributesByRelativePath = {
-				com.deemoun.Refined.Helper.plist = (
+				com.deemoun.PearCleanerRefined.Helper.plist = (
 					CodeSignOnCopy,
 				);
 			};
 			buildPhase = C73545FA2D849B6900A3DC0C /* CopyFiles */;
 			membershipExceptions = (
-				com.deemoun.Refined.Helper.plist,
+				com.deemoun.PearCleanerRefined.Helper.plist,
 			);
 		};
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -266,7 +266,7 @@
 		C72893102AFD51EA00C8C1CD /* PearcleanerSentinel */ = {
 			isa = PBXGroup;
 			children = (
-				C7B3AB072D83900B00D829C5 /* com.deemoun.Refined.Sentinel.plist */,
+				C7B3AB072D83900B00D829C5 /* com.deemoun.PearCleanerRefined.Sentinel.plist */,
 				C78733BC2E674496008615F2 /* FileWatcher.swift */,
 				C72893112AFD51EA00C8C1CD /* main.swift */,
 			);
@@ -589,7 +589,7 @@
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = "$(APP_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined.Sentinel;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.PearCleanerRefined.Sentinel;
 				PRODUCT_NAME = RefinedSentinel;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -614,7 +614,7 @@
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = "$(APP_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined.Sentinel;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.PearCleanerRefined.Sentinel;
 				PRODUCT_NAME = RefinedSentinel;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -635,8 +635,8 @@
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = "$(APP_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined.Helper;
-				PRODUCT_NAME = RefinedHelper;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.PearCleanerRefined.Helper;
+				PRODUCT_NAME = PearCleanerRefinedHelper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -658,8 +658,8 @@
 				ARCHS = arm64;
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = "$(APP_VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined.Helper;
-				PRODUCT_NAME = RefinedHelper;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.PearCleanerRefined.Helper;
+				PRODUCT_NAME = PearCleanerRefinedHelper;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_VERSION = 5.0;
@@ -670,8 +670,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				APP_BUILD = 125;
-				APP_VERSION = 6.0.3;
+				APP_BUILD = 126;
+				APP_VERSION = 6.0.4;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -744,8 +744,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				APP_BUILD = 125;
-				APP_VERSION = 6.0.3;
+				APP_BUILD = 126;
+				APP_VERSION = 6.0.4;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -854,7 +854,7 @@
 					"-Xcc",
 					"-fmodule-map-file=$(SRCROOT)/Pearcleaner/Logic/AppsUpdater/PrivateFrameworks/StoreFoundation/module.modulemap",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.PearCleanerRefined;
 				EXECUTABLE_NAME = Refined;
 				PRODUCT_MODULE_NAME = Refined;
 				PRODUCT_NAME = "PearCleaner Refined";
@@ -916,7 +916,7 @@
 					"-Xcc",
 					"-fmodule-map-file=$(SRCROOT)/Pearcleaner/Logic/AppsUpdater/PrivateFrameworks/StoreFoundation/module.modulemap",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.PearCleanerRefined;
 				EXECUTABLE_NAME = Refined;
 				PRODUCT_MODULE_NAME = Refined;
 				PRODUCT_NAME = "PearCleaner Refined";

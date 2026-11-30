@@ -400,11 +400,11 @@ func getMDLSMetadata(for paths: [String]) -> [String: [String: Any]]? {
 
     // OPTIMIZATION: Process in parallel chunks
     let chunks = createOptimalChunks(from: paths, minChunkSize: 15, maxChunkSize: 50)
-    let queue = DispatchQueue(label: "com.deemoun.Refined.metadata", qos: .userInitiated, attributes: .concurrent)
+    let queue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.metadata", qos: .userInitiated, attributes: .concurrent)
     let group = DispatchGroup()
 
     var allResults: [String: [String: Any]] = [:]
-    let resultsQueue = DispatchQueue(label: "com.deemoun.Refined.metadata.results")
+    let resultsQueue = DispatchQueue(label: "com.deemoun.PearCleanerRefined.metadata.results")
 
     for chunk in chunks {
         group.enter()

@@ -172,22 +172,6 @@ struct PearCLI: ParsableCommand {
             // Call findPaths to get the Set of URLs
             let foundPaths = appPathFinder.findPathsCLI()
 
-            // Check if any file is protected (non-writable)
-            let protectedFiles = foundPaths.filter {
-                !FileManager.default.isWritableFile(atPath: $0.path)
-            }
-
-            // If protected files are found, echo message and exit
-            if !protectedFiles.isEmpty && !HelperToolManager.shared.isHelperToolInstalled {
-                printOS("Protected files detected. Please run this command with sudo:\n")
-                printOS("sudo refined uninstall-all \(path)")
-                printOS("\nProtected files:\n")
-                for file in protectedFiles {
-                    printOS(file.path)
-                }
-                Foundation.exit(1)
-            }
-
             try PearCLI.confirm("Quit this app and move the listed files to the Trash?", paths: Array(foundPaths))
             guard AppPathFinder(appInfo: appInfo, locations: PearCLI.locations).selectionStillSafe(Array(foundPaths)) else {
                 throw ValidationError("Cleanup selection changed. Scan the app again.")
@@ -272,6 +256,10 @@ struct PearCLI: ParsableCommand {
                 Foundation.exit(1)
             }
 
+            if action.lowercased() == "enable", !HelperToolManager.shared.supportsPrivilegedHelper {
+                printOS("The privileged helper requires a Developer ID signed release.")
+                Foundation.exit(1)
+            }
             try PearCLI.confirm("\(action.capitalized) the privileged helper?")
 
             // Check current status first

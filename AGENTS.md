@@ -1,6 +1,6 @@
 # Working on PearCleaner Refined
 
-This repository contains the Swift and SwiftUI app for Apple Silicon Macs running macOS 27. The display name is PearCleaner Refined. The built bundle is `PearCleaner Refined.app`, the bundle identifier is `com.deemoun.Refined`, and the CLI command is `refined`.
+This repository contains the Swift and SwiftUI app for Apple Silicon Macs running macOS 27. The display name is PearCleaner Refined. The built bundle is `PearCleaner Refined.app`, the bundle identifier is `com.deemoun.PearCleanerRefined`, and the CLI command is `refined`.
 
 ## Cleanup and privacy
 
