@@ -1,4 +1,4 @@
-Refined is a modified version of Pearcleaner, maintained by deemoun. The following license and Commons Clause condition apply to this fork.
+Refined is a modified version of Pearcleaner, maintained by Dmitry Yarygin. The following license and Commons Clause condition apply to this fork.
 
 “Commons Clause” License Condition v1.0
 

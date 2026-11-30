@@ -47,13 +47,19 @@ GitHub provides the Apple Silicon build machine through its `xcode-27` runner. T
 
 The release build and command-line startup have been verified on macOS 27.2.1 with Xcode 27.2. The privileged helper and end-to-end package removal still need runtime testing.
 
-## Privileged helper and startup connections
+## Privileged helper
 
 The optional privileged helper (`com.deemoun.Refined.Helper`) is a local macOS service that runs commands as root for Refined. It handles tasks such as moving protected files and managing system services. Enable or disable it in Helper settings. macOS manages approval, and the helper verifies the calling app’s signing identity. The unsigned local build supports browsing and update checks; testing helper operations requires a signed build.
 
-PearCleaner Refined’s updater reads [releases](https://api.github.com/repos/deemoun/PearCleaner-Refined/releases) and [announcements](https://api.github.com/repos/deemoun/PearCleaner-Refined/contents/announcements.json) from this repository. Checks are manual by default. In **Update Frequency**, use **Refresh** or **Announcement** to request information, or choose **Daily**, **Weekly**, or **Monthly** to enable automatic checks. With automatic checks enabled, launching between scheduled checks still fetches release notes. Choose **Never** under **Update Frequency** to disable both automatic requests.
+## Privacy
 
-**General → Load app updates on startup** is off by default and separately controls the launch scan for other installed apps. Opening Updates, scrolling, and selecting a result use local data. **Check Selected** lets you choose installed apps to check. **Check All** checks all eligible apps using the enabled sources. Inline notes appear with the result. Click **Load release notes** to contact the displayed publisher host for external notes. The update scan uses the App Store and the publishers’ Sparkle feeds, which can include other GitHub repositories.
+PearCleaner Refined has no telemetry or automatic crash reporting. App scans and cleanup run locally. Update checks are manual by default. When you check for updates, each host you contact can see your IP address and the time of the request.
+
+- **GitHub** receives requests for Refined’s releases and announcements in the `deemoun/PearCleaner-Refined` repository. Use **Refresh** or **Announcement** to check manually. Selecting **Daily**, **Weekly**, or **Monthly** enables automatic requests, including release notes and announcements on launches between scheduled checks. Choose **Never** to keep these checks manual.
+- **Apple** receives the bundle ID or App Store ID of each App Store app you check, along with the storefront country. **Check Selected** limits the lookup to your selection. **Check All** looks up all eligible apps for the enabled sources.
+- **App publishers** receive requests for their apps’ Sparkle update feeds, which can reveal which app you checked. Some publishers host their feeds on GitHub. Inline release notes come with the update result. Clicking **Load release notes** contacts the displayed host for external notes.
+
+Opening Updates, scrolling, and selecting a result use local data in manual mode. **General → Load app updates on startup** separately controls automatic checks for installed apps and is off by default.
 
 ## Confirming cleanup
 
