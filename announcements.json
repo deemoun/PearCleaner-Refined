@@ -1,4 +1,10 @@
 {
+  "6.0.2": {
+    "features": [
+      "The app is now packaged as PearCleaner Refined.app. This release fixes a startup crash and adds a Trash icon to cleanup confirmations."
+    ],
+    "caveats": []
+  },
   "6.0.1": {
     "features": [
       "Cleanup now checks ownership of extension containers and recent-document lists. The action is labeled Move to Trash."

@@ -1,5 +1,5 @@
-# PearCleaner Refined 6.0.1
+# PearCleaner Refined 6.0.2
 
-- Uninstall scans now include verified app-extension containers and the app’s recent-document list when ownership is clear.
-- The cleanup button shows **Move to Trash** and the size of the selection. Refined checks ownership again after confirmation.
-- The Support button in About opens this fork’s GitHub issues list.
+- Fixed a crash while looking up the cache and temporary folders during startup.
+- The app appears in Finder as **PearCleaner Refined.app**.
+- Move to Trash confirmations use a Trash icon. Helper and permission reminders can be dismissed at the top of the window.

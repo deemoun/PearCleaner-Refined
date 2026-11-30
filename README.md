@@ -4,7 +4,7 @@ PearCleaner Refined is an independent fork of [Pearcleaner by alienator88](https
 
 PearCleaner Refined uses the bundle ID `com.deemoun.Refined`, the URL scheme `refined://`, and the optional CLI command `refined`. It keeps its own preferences, helper, Sentinel agent, and undo history.
 
-[Release notes for 6.0.1](Builds/changes.md)
+[Release notes for 6.0.2](Builds/changes.md)
 
 ## Build from source
 
