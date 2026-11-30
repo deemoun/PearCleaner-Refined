@@ -1,4 +1,10 @@
+<img src="Pearcleaner/Resources/Glass.icon/Assets/cyber-pear.png" alt="PearCleaner Refined cyber pear logo" width="128">
+
 # PearCleaner Refined
+
+[![Open pull requests](https://img.shields.io/github/issues-pr/deemoun/PearCleaner-Refined)](https://github.com/deemoun/PearCleaner-Refined/pulls)
+[![Open issues](https://img.shields.io/github/issues/deemoun/PearCleaner-Refined)](https://github.com/deemoun/PearCleaner-Refined/issues)
+[![Commits on main](https://img.shields.io/github/commit-activity/t/deemoun/PearCleaner-Refined/main?label=commits%20on%20main)](https://github.com/deemoun/PearCleaner-Refined/commits/main)
 
 PearCleaner Refined is an independent fork of [Pearcleaner by alienator88](https://github.com/alienator88/Pearcleaner). This fork modernizes Pearcleaner for Apple Silicon Macs running macOS 27 Golden Gate. It brings app cleanup, installer receipt management, and App Store and Sparkle update checks to a single supported platform.
 
