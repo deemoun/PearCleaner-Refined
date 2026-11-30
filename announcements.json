@@ -1,4 +1,10 @@
 {
+  "6.0.3": {
+    "features": [
+      "Fixed the release packaging issue that caused macOS to report the downloaded app as damaged."
+    ],
+    "caveats": []
+  },
   "6.0.2": {
     "features": [
       "The app is now packaged as PearCleaner Refined.app. This release fixes a startup crash and adds a Trash icon to cleanup confirmations."
