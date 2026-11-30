@@ -16,10 +16,10 @@ cd PearCleaner-Refined
 ./scripts/build-release.sh
 ```
 
-The unsigned app is at `build/Build/Products/Release/Refined.app`. To check that the executable starts:
+The unsigned app is at `build/Build/Products/Release/PearCleaner Refined.app`. To check that the executable starts:
 
 ```sh
-./build/Build/Products/Release/Refined.app/Contents/MacOS/Refined --help
+"./build/Build/Products/Release/PearCleaner Refined.app/Contents/MacOS/Refined" --help
 ```
 
 Run `./scripts/test.sh` for the non-destructive cleanup tests. Fixtures live in a temporary directory.

@@ -129,7 +129,7 @@
 		C77020282EA94D0A00240D58 /* FuzzySearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuzzySearch.swift; sourceTree = "<group>"; };
 		C770B6EC2E78DF9D005A0ABD /* Glass.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Glass.icon; sourceTree = "<group>"; };
 		C770D7DA2CE7C9A100B3492A /* DevelopmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopmentView.swift; sourceTree = "<group>"; };
-		C77B90002AF18E2E009CC655 /* Refined.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Refined.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C77B90002AF18E2E009CC655 /* PearCleaner Refined.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PearCleaner Refined.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C77B90032AF18E2E009CC655 /* PearcleanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PearcleanerApp.swift; sourceTree = "<group>"; };
 		C77B90142AF18E7C009CC655 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C77B90152AF19377009CC655 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
@@ -307,7 +307,7 @@
 		C77B90012AF18E2E009CC655 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C77B90002AF18E2E009CC655 /* Refined.app */,
+				C77B90002AF18E2E009CC655 /* PearCleaner Refined.app */,
 				C728930F2AFD51EA00C8C1CD /* PearcleanerSentinel */,
 				C73545F02D849A1B00A3DC0C /* PearcleanerHelper */,
 			);
@@ -430,7 +430,7 @@
 				C707E2932EAF217200AAD817 /* Sparkle */,
 			);
 			productName = PeakPurge;
-			productReference = C77B90002AF18E2E009CC655 /* Refined.app */;
+			productReference = C77B90002AF18E2E009CC655 /* PearCleaner Refined.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -855,7 +855,9 @@
 					"-fmodule-map-file=$(SRCROOT)/Pearcleaner/Logic/AppsUpdater/PrivateFrameworks/StoreFoundation/module.modulemap",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined;
-				PRODUCT_NAME = Refined;
+				EXECUTABLE_NAME = Refined;
+				PRODUCT_MODULE_NAME = Refined;
+				PRODUCT_NAME = "PearCleaner Refined";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -915,7 +917,9 @@
 					"-fmodule-map-file=$(SRCROOT)/Pearcleaner/Logic/AppsUpdater/PrivateFrameworks/StoreFoundation/module.modulemap",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.deemoun.Refined;
-				PRODUCT_NAME = Refined;
+				EXECUTABLE_NAME = Refined;
+				PRODUCT_MODULE_NAME = Refined;
+				PRODUCT_NAME = "PearCleaner Refined";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;

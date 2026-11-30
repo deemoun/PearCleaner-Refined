@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          app=build/Build/Products/Release/Refined.app
+          app="build/Build/Products/Release/PearCleaner Refined.app"
           for binary in Refined RefinedHelper RefinedSentinel; do
             [[ "$(lipo -archs "$app/Contents/MacOS/$binary")" == arm64 ]]
           done
