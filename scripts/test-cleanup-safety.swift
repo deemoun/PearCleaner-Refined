@@ -59,6 +59,30 @@ enum CleanupSafetyTests {
         precondition(Set(inventory.map(\.appName)) == ["Short", "Pixelmator"])
         precondition(inventory.allSatisfy { $0.entitlements == ["group.fixture"] })
         let fixtureHome = root.resolvingSymlinksInPath()
+        let refinedID = "com.deemoun.PearCleanerRefined"
+        // macOS exposes the temporary directory through the /var symlink.
+        let physicalRoot = fixtureHome.path.hasPrefix("/var/") ? URL(fileURLWithPath: "/private" + fixtureHome.path) : fixtureHome
+        let running = physicalRoot.appendingPathComponent("Refined Test.app")
+        let contents = running.appendingPathComponent("Contents")
+        try fileManager.createDirectory(at: contents, withIntermediateDirectories: true)
+        try PropertyListSerialization.data(fromPropertyList: ["CFBundleIdentifier": refinedID, "CFBundlePackageType": "APPL"],
+                                           format: .xml, options: 0).write(to: contents.appendingPathComponent("Info.plist"))
+        let preference = fixtureHome.appendingPathComponent("Library/Preferences/" + refinedID + ".plist")
+        let metal = fixtureHome.appendingPathComponent("Library/Caches/com.apple.metal")
+        try fileManager.createDirectory(at: metal, withIntermediateDirectories: true)
+        try fileManager.createDirectory(at: preference.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data().write(to: preference)
+        let selfRecord = CleanupInventory(path: running, bundleIdentifier: refinedID, appName: "Refined", entitlements: [])
+        func selfItems(_ records: [CleanupInventory]?) -> Set<String> {
+            let policy = AppDataOwnership(app: running, bundleID: refinedID, inventory: records, home: fixtureHome)
+            return Set(policy.selfUninstallItems(app: running, inventory: records).map(\.path))
+        }
+        precondition(selfItems([selfRecord]) == [running.path, preference.path])
+        precondition(selfItems(nil) == [running.path])
+        precondition(selfItems([selfRecord, selfRecord]) == [running.path])
+        try fileManager.removeItem(at: preference)
+        try fileManager.createSymbolicLink(at: preference, withDestinationURL: metal)
+        precondition(selfItems([selfRecord]) == [running.path])
         let id = "org.fixture.Pixelmator"
         let pluginID = id + ".preview"
         let target = inventory.first { $0.bundleIdentifier == id }!

@@ -55,15 +55,7 @@ struct AppCommands: Commands {
             .keyboardShortcut("u", modifiers: .command)
 
             Button {
-                showCustomAlert(
-                    title: "Warning!",
-                    message: "PearCleaner Refined and all of its files will be cleanly removed, are you sure?",
-                    okText: "Uninstall",
-                    style: .warning,
-                    onOk: {
-                        uninstallRefined(appState: appState, locations: locations)
-                    }
-                )
+                uninstallRefined(locations: locations)
             } label: {
                 Label("Uninstall PearCleaner Refined", systemImage: "trash.fill")
             }

@@ -125,6 +125,21 @@ struct AppDataOwnership {
         }
     }
 
+    // Self-removal uses an allowlist independent of scanner matches and UI selection.
+    func selfUninstallItems(app: URL, inventory: [CleanupInventory]?) -> [URL] {
+        guard bundleID == "com.deemoun.PearCleanerRefined",
+              app.pathExtension == "app", Bundle(url: app)?.bundleIdentifier == bundleID,
+              Self.isType(app, .typeDirectory) else { return [] }
+        var items = [app]
+        guard let owners = inventory?.filter({ $0.bundleIdentifier.caseInsensitiveCompare(bundleID) == .orderedSame }),
+              owners.count == 1, owners[0].path.standardizedFileURL.path == app.standardizedFileURL.path else { return items }
+        let preferences = home.appendingPathComponent("Library/Preferences").appendingPathComponent(bundleID + ".plist")
+        if Self.isType(preferences, .typeRegular, beneath: home) { items.append(preferences) }
+        let list = recent.appendingPathComponent(bundleID + ".sfl4")
+        if verified.contains(list.path) { items.append(list) }
+        return items
+    }
+
     private static func validID(_ id: String) -> Bool {
         id.range(of: #"^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$"#, options: .regularExpression) != nil
     }

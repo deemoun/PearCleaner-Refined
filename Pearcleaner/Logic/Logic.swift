@@ -982,30 +982,48 @@ func removeApp(appState: AppState, withPath path: URL) async {
 //}
 
 // --- Pearcleaner Uninstall ---
-func uninstallRefined(appState: AppState, locations: Locations) {
+func uninstallRefined(locations: Locations) {
+    let app = Bundle.main.bundleURL
+    guard let target = AppInfoFetcher.getAppInfo(atPath: app) else { return }
 
-    // Unload Sentinel Monitor if running
-    launchctl(load: false)
-
-    // Get app info for Pearcleaner
-    let appInfo = AppInfoFetcher.getAppInfo(atPath: Bundle.main.bundleURL)
-
-    // Find application files for Pearcleaner
-    AppPathFinder(
-        appInfo: appInfo!, locations: locations, appState: appState,
-        completion: {
-            // Kill Pearcleaner and tell Finder to trash the files
-            let selectedItemsArray = Array(appState.selectedItems).filter {
-                !$0.path.contains(".Trash")
-            }
-            let result = FileManagerUndo.shared.deleteFiles(at: selectedItemsArray)
-
-            if result {
-                playTrashSound()
-            }
-            exit(0)
+    func review() -> [URL: [UInt64]] {
+        let inventory = try? CleanupInventory.load(folders: FolderSettingsManager.shared.folderPaths, entitlements: getEntitlements)
+        let ownership = AppDataOwnership(app: app, bundleID: target.bundleIdentifier, inventory: inventory)
+        let finder = AppPathFinder(appInfo: target, locations: locations)
+        var items: [URL: [UInt64]] = [:]
+        for url in ownership.selfUninstallItems(app: app, inventory: inventory) where finder.selectionStillSafe([url]) {
+            guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+                  let device = attributes[.systemNumber] as? NSNumber,
+                  let inode = attributes[.systemFileNumber] as? NSNumber else { continue }
+            items[url] = [device.uint64Value, inode.uint64Value]
         }
-    ).findPaths()
+        return items
+    }
+
+    let reviewed = review()
+    func notice(_ message: String) {
+        let alert = NSAlert()
+        alert.messageText = "Self-uninstall stopped"
+        alert.informativeText = message
+        alert.runModal()
+    }
+    guard reviewed[app] != nil else {
+        notice("The running app could not be verified or is excluded from cleanup.")
+        return
+    }
+    let urls = reviewed.keys.sorted { $0.path < $1.path }
+    let paths = urls.map(\.path).joined(separator: "\n\n")
+    guard confirmOperation("Move PearCleaner Refined to Trash?", message: "Only these items will be moved:\n\n" + paths, action: "Move to Trash") else { return }
+    guard review() == reviewed else {
+        notice("The files or their ownership changed. Review the list again.")
+        return
+    }
+    guard FileManagerUndo.shared.deleteFiles(at: urls) else {
+        notice("The move did not complete. Check the Trash before trying again.")
+        return
+    }
+    launchctl(load: false)
+    NSApp.terminate(nil)
 }
 
 // --- Load Plist file with SMAppService ---
